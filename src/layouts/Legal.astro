@@ -11,10 +11,50 @@ interface Props {
 }
 
 const { title, description, path, updated } = Astro.props;
+
+/*
+ * Table of contents. The page's own <h2> headings are its single source: each
+ * one gets an anchor id here, and the list beside the text links to them.
+ * Only attributes are added; the wording of the page is left exactly as written.
+ */
+const rendered = await Astro.slots.render('default');
+
+const decode = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/^\d+\.\s*/, '')
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const sections: { id: string; number?: string; label: string }[] = [];
+const usedIds = new Set<string>();
+
+const body = rendered.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (match, attributes = '', inner: string) => {
+  if (/\sid=/.test(attributes)) return match;
+  const text = decode(inner);
+  let id = slugify(text) || 'section';
+  for (let n = 2; usedIds.has(id); n++) id = `${slugify(text)}-${n}`;
+  usedIds.add(id);
+  const numbered = text.match(/^(\d+)\.\s+(.*)$/);
+  sections.push(numbered ? { id, number: numbered[1], label: numbered[2] } : { id, label: text });
+  return `<h2 id="${id}"${attributes}>${inner}</h2>`;
+});
 ---
 
 <Base title={`${title} | ${company.legalName}`} description={description} path={path}>
-  <section class="legal-hero theme-dark">
+  <section class="legal-hero">
     <div class="container">
       <p class="eyebrow">Legal</p>
       <h1>{title}</h1>
@@ -22,10 +62,28 @@ const { title, description, path, updated } = Astro.props;
     </div>
   </section>
 
-  <div class="legal-body theme-light">
-    <div class="container">
-      <article class="prose">
-        <slot />
+  <div class="legal-body">
+    <div class="container legal-layout">
+      {
+        sections.length > 1 && (
+          <nav class="toc no-print" aria-labelledby="toc-title">
+            <p id="toc-title" class="caption">On this page</p>
+            <ol role="list">
+              {sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>
+                    {section.number && <span class="toc__number">{section.number}</span>}
+                    <span>{section.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <article class="prose sheet">
+        <Fragment set:html={body} />
       </article>
     </div>
   </div>
@@ -33,16 +91,17 @@ const { title, description, path, updated } = Astro.props;
 
 <style>
   .legal-hero {
-    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
     background:
-      radial-gradient(48rem 24rem at 90% -20%, rgb(58 141 255 / 0.2), transparent 62%),
-      linear-gradient(180deg, var(--navy-975), var(--navy-900));
+      radial-gradient(40rem 22rem at 95% -30%, rgb(58 141 255 / 0.12), transparent 65%),
+      var(--paper);
   }
 
   h1 {
     margin-top: 1.25rem;
-    font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.5rem);
-    letter-spacing: -0.03em;
+    font-size: clamp(2.375rem, 1.3rem + 3.4vw, 3.75rem);
+    letter-spacing: -0.025em;
   }
 
   .legal-hero__meta {
@@ -53,7 +112,95 @@ const { title, description, path, updated } = Astro.props;
   }
 
   .legal-body {
-    padding-block: clamp(2.5rem, 6vw, 5rem);
-    background: var(--white);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+    background: var(--paper-deep);
+  }
+
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  /* Sticky contents list beside the text on wide screens. */
+  .toc {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + 1.5rem);
+    max-height: calc(100dvh - var(--header-h) - 3rem);
+    overflow-y: auto;
+    padding-block: 0.25rem;
+    overscroll-behavior: contain;
+  }
+
+  .toc ol {
+    margin-top: 0.875rem;
+    border-left: 1px solid var(--control-border);
+  }
+
+  .toc a {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: -1px;
+    padding: 0.35rem 0.5rem 0.35rem 0.875rem;
+    border-left: 2px solid transparent;
+    color: var(--text-body);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    border-left-color: var(--blue-700);
+    color: var(--text);
+  }
+
+  .toc__number {
+    flex: none;
+    min-width: 1.4em;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .prose {
+    max-width: 47rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  @media (max-width: 64rem) {
+    .legal-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .toc {
+      display: none;
+    }
+  }
+
+  /* Phones: the sheet runs edge to edge, so the text keeps a comfortable width. */
+  @media (max-width: 40rem) {
+    .legal-body {
+      padding-top: 0;
+    }
+
+    .prose {
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 2rem var(--gutter);
+      border-inline: 0;
+      border-top: 0;
+      border-radius: 0;
+    }
+  }
+
+  @media print {
+    .legal-layout {
+      display: block;
+    }
+
+    .prose {
+      padding: 0;
+      border: 0;
+    }
   }
 </style>

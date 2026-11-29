@@ -1,7 +1,10 @@
 /*
  * Global styles: reset, design tokens, base typography and the small set of
- * shared components (container, button, labels, prose).
+ * shared components (container, buttons, labels, sheets, prose).
  * Page- and component-specific styles live next to their markup.
+ *
+ * Design: a light, paper-toned "company record" with serif headings, one navy
+ * band per page for emphasis, and the azure of the logomark as the only accent.
  */
 
 @layer reset, tokens, base, components;
@@ -41,7 +44,8 @@
   }
 
   /* role="list" is set in the markup so screen readers keep list semantics. */
-  ul[role='list'] {
+  ul[role='list'],
+  ol[role='list'] {
     padding: 0;
     list-style: none;
   }
@@ -50,69 +54,82 @@
 /* ─────────────────────── Design tokens ─────────────────────── */
 @layer tokens {
   :root {
-    /* Navy: brand surfaces */
+    /* Paper: the light surfaces */
+    --paper: #f5f4ef;
+    --paper-deep: #ebe9e1;
+    --sheet: #fff;
+    --rule: #dedbd2;
+
+    /* Ink: text on paper */
+    --ink: #0b1728;
+    --ink-body: #3a4558;
+    --ink-muted: #5b6678;
+    /* Form-control borders: at least 3:1 against white and paper. */
+    --control-border: #7d8696;
+
+    /* Navy: the dark band and the footer */
     --navy-975: #050c18;
     --navy-950: #08111f;
     --navy-900: #0b1728;
     --navy-850: #0f1f36;
-    --navy-800: #132843;
 
-    /* Azure: the single accent */
+    /* Azure: the single accent (the logomark's colour) */
     --blue-300: #9ccaff;
     --blue-400: #6db0ff;
     --blue-500: #3a8dff;
     --blue-700: #1b5cc4;
+    --blue-800: #164ca3;
 
-    /* Cool greys */
-    --grey-50: #f7f9fc;
-    --grey-100: #eef2f7;
-    --grey-200: #e0e6ef;
+    /* Cool greys for text on navy */
     --grey-300: #c9d3e1;
     --grey-400: #a0aec2;
-    --grey-500: #7a8aa1;
-    --grey-600: #5a6a82;
-    --grey-700: #43526a;
+
+    --error: #b42318;
     --white: #fff;
 
     /* Type */
+    --font-display: 'Source Serif 4 Variable', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
     --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
     /* Layout */
-    --container: 72rem;
+    --container: 74rem;
     --gutter: clamp(1.25rem, 4vw, 2.5rem);
-    --header-h: 4.25rem;
-    --radius: 0.75rem;
+    --header-h: 4.5rem;
+    --radius: 0.625rem;
+    --radius-lg: 1rem;
   }
 
   /*
    * Surface themes. A section picks one and every component inside follows it.
-   * Contrast of each text/background pair is at least WCAG AA (most are AAA).
+   * Every text/background pair is at least WCAG AA (most are AAA).
    *
    * `color` is set on the theme element itself: it is inherited as a resolved
-   * value, so without this a light section would keep the dark theme's text colour.
+   * value, so without this a nested section would keep its parent's text colour.
    */
   :root,
-  .theme-dark {
-    --text: var(--white);
-    --text-body: var(--grey-300);
-    --text-muted: var(--grey-400);
-    --line: rgb(255 255 255 / 0.1);
-    --accent: var(--blue-500);
-    --accent-text: var(--blue-300);
-    --focus: var(--blue-300);
-    color: var(--text-body);
-  }
-
   .theme-light {
-    --text: var(--navy-900);
-    --text-body: var(--grey-700);
-    --text-muted: var(--grey-600);
-    --line: var(--grey-200);
+    --text: var(--ink);
+    --text-body: var(--ink-body);
+    --text-muted: var(--ink-muted);
+    --line: var(--rule);
     --accent: var(--blue-700);
     --accent-text: var(--blue-700);
     --focus: var(--blue-700);
     color: var(--text-body);
+    color-scheme: light;
+  }
+
+  .theme-dark {
+    --text: var(--white);
+    --text-body: var(--grey-300);
+    --text-muted: var(--grey-400);
+    --line: rgb(255 255 255 / 0.12);
+    --accent: var(--blue-500);
+    --accent-text: var(--blue-300);
+    --focus: var(--blue-300);
+    color: var(--text-body);
+    color-scheme: dark;
   }
 }
 
@@ -120,7 +137,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    /* The header is only sticky on wider screens (see SiteHeader.astro). */
+    scroll-padding-top: 1rem;
+  }
+
+  @media (min-width: 46rem) {
+    html {
+      scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -135,7 +159,8 @@
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--text-body);
-    background: var(--navy-975);
+    background: var(--paper);
+    accent-color: var(--blue-700);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -144,9 +169,10 @@
   h2,
   h3 {
     color: var(--text);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: 560;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -166,7 +192,7 @@
   }
 
   ::selection {
-    background: var(--blue-400);
+    background: var(--blue-300);
     color: var(--navy-975);
   }
 }
@@ -185,8 +211,8 @@
     z-index: 100;
     padding: 0.625rem 1rem;
     border-radius: 0.5rem;
-    background: var(--white);
-    color: var(--navy-950);
+    background: var(--navy-900);
+    color: var(--white);
     font-weight: 600;
     text-decoration: none;
     transform: translateY(-200%);
@@ -201,12 +227,12 @@
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
+    color: var(--accent-text);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent-text);
   }
 
   .eyebrow::before {
@@ -222,12 +248,12 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-muted);
   }
 
   .section-label span {
@@ -241,23 +267,50 @@
     background: var(--line);
   }
 
+  /* Small uppercase mono caption, used for <dt> labels in records. */
+  .caption {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  /* A white card on paper: forms, profiles, the legal text. */
+  .sheet {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    box-shadow:
+      0 1px 2px rgb(11 23 40 / 0.04),
+      0 18px 40px -28px rgb(11 23 40 / 0.22);
+  }
+
+  /*
+   * Buttons. The transparent border becomes a visible outline in Forced
+   * Colors mode, where backgrounds are replaced by system colours.
+   */
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    padding: 0.9rem 1.5rem;
-    border: 1px solid rgb(255 255 255 / 0.28);
+    min-height: 3rem;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid transparent;
     border-radius: var(--radius);
-    background: var(--blue-500);
-    color: var(--navy-950);
+    background: var(--blue-700);
+    color: var(--white);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      0 12px 28px -12px rgb(58 141 255 / 0.7);
     /*
      * Deliberately no background-color transition: the fill must never be
      * caught mid-fade by an automated screenshot (it was, once in ~20 headless
@@ -267,12 +320,33 @@
   }
 
   .button:hover {
-    background: var(--blue-400);
+    background: var(--blue-800);
     transform: translateY(-1px);
   }
 
   .button:active {
     transform: none;
+  }
+
+  .theme-dark .button {
+    background: var(--blue-400);
+    color: var(--navy-975);
+  }
+
+  .theme-dark .button:hover {
+    background: var(--blue-300);
+  }
+
+  /* Secondary: outlined, on either surface. */
+  .button.button--quiet {
+    border-color: var(--control-border);
+    background: transparent;
+    color: var(--text);
+  }
+
+  .button.button--quiet:hover {
+    border-color: var(--text);
+    background: transparent;
   }
 
   .button svg {
@@ -298,7 +372,6 @@
 
   /* Long-form text (legal pages). */
   .prose {
-    max-width: 44rem;
     color: var(--text-body);
   }
 
@@ -307,13 +380,32 @@
   }
 
   .prose h2 {
-    margin-top: 2.75rem;
-    font-size: 1.375rem;
-    letter-spacing: -0.01em;
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .prose h2 + * {
-    margin-top: 0.75rem;
+    margin-top: 0.875rem;
+  }
+
+  .prose h3 {
+    margin-top: 1.75rem;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .prose h3 + * {
+    margin-top: 0.5rem;
   }
 
   .prose ul {
@@ -326,11 +418,12 @@
   }
 
   .prose li::marker {
-    color: var(--text-muted);
+    color: var(--accent);
   }
 
   .prose a {
     color: var(--accent-text);
+    overflow-wrap: anywhere;
   }
 
   .prose strong {
@@ -339,17 +432,10 @@
   }
 
   .prose address {
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent);
+    background: var(--paper);
     font-style: normal;
-  }
-
-  .prose h3 {
-    margin-top: 1.75rem;
-    font-size: 1.0625rem;
-    letter-spacing: 0;
-  }
-
-  .prose h3 + * {
-    margin-top: 0.5rem;
   }
 
   .prose table {
@@ -407,9 +493,13 @@
 
   .site-header,
   .skip-link,
-  .hero__art,
+  .no-print,
   .eyebrow::before {
     display: none !important;
+  }
+
+  .section {
+    padding-block: 1.5rem;
   }
 
   /* Spell out where the main call to action leads. */

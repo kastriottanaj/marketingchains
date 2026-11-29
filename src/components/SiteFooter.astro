@@ -7,23 +7,38 @@ import { company, product, registeredAddress } from '../config/company';
   <div class="container">
     <div class="site-footer__top">
       <Brand size={28} />
-      <nav aria-label="Legal">
-        <ul role="list">
-          <li><a href="/terms">Terms &amp; Conditions</a></li>
-          <li><a href="/privacy">Privacy Policy</a></li>
-          <li><a href="/refund">Refund &amp; Cancellation</a></li>
-        </ul>
-      </nav>
+
+      <div class="site-footer__navs">
+        <nav aria-labelledby="footer-company">
+          <p id="footer-company" class="caption">Company</p>
+          <ul role="list">
+            <li><a href="/#platform">Platform</a></li>
+            <li><a href="/#how-we-operate">How We Operate</a></li>
+            <li><a href="/#leadership">Leadership</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-legal">
+          <p id="footer-legal" class="caption">Legal</p>
+          <ul role="list">
+            <li><a href="/terms">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/refund">Refund &amp; Cancellation</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
 
     {
       company.contactEmail && (
         <p class="site-footer__contact">
-          <span>Contact</span> <a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>
+          <span class="caption">Contact</span> <a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a>
         </p>
       )
     }
 
+    {/* The legal entity statement reviewers look for. Keep it word for word (see docs/terms-and-conditions.md). */}
     <p class="site-footer__legal">
       © {company.copyrightYear} {company.legalName}. All rights reserved. {product.name} is a proprietary software platform owned, operated, and billed entirely by {company.legalName}, a company legally registered in {company.jurisdiction}. Registered Address: {registeredAddress}.
     </p>
@@ -32,25 +47,32 @@ import { company, product, registeredAddress } from '../config/company';
 
 <style>
   .site-footer {
-    padding-block: clamp(2.5rem, 5vw, 3.5rem);
-    border-top: 1px solid var(--line);
-    background: var(--navy-975);
+    padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem);
+    background: var(--navy-950);
   }
 
   .site-footer__top {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 1.25rem 2rem;
-    padding-bottom: 1.75rem;
+    gap: 2rem 3rem;
+    padding-bottom: 2.25rem;
     border-bottom: 1px solid var(--line);
   }
 
-  ul {
+  .site-footer__navs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    gap: 2rem clamp(3rem, 8vw, 6rem);
+  }
+
+  ul {
+    margin-top: 0.875rem;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
   }
 
   a {
@@ -61,8 +83,13 @@ import { company, product, registeredAddress } from '../config/company';
     text-underline-offset: 0.3em;
   }
 
+  nav a {
+    text-decoration: none;
+  }
+
   a:hover {
     color: var(--white);
+    text-decoration: underline;
     text-decoration-color: currentColor;
   }
 
@@ -71,22 +98,13 @@ import { company, product, registeredAddress } from '../config/company';
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 0.875rem;
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
   }
 
-  .site-footer__contact span {
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  /* The legal entity statement reviewers look for: sized for easy reading. */
+  /* Sized for easy reading: this is the sentence reviewers look for. */
   .site-footer__legal {
     max-width: 62rem;
-    margin-top: 1.25rem;
+    margin-top: 1rem;
     color: var(--text-muted);
     font-size: 0.9375rem;
     line-height: 1.7;

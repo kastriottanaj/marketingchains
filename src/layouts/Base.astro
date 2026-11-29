@@ -4,8 +4,10 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { company } from '../config/company';
-// Preload the one font file every page needs, so text never flashes in a fallback face.
+// Preload the two font files every page needs (body text and headings), so
+// text never flashes in a fallback face.
 import plexSansLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import sourceSerifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -29,7 +31,7 @@ const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : unde
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#08111f" />
+    <meta name="theme-color" content="#f5f4ef" />
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
 
@@ -37,6 +39,7 @@ const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : unde
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={plexSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSerifLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={company.legalName} />
     <meta property="og:type" content="website" />
