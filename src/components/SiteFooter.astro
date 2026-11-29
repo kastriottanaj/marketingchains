@@ -9,13 +9,21 @@ import { company, product, registeredAddress } from '../config/company';
       <Brand size={28} />
 
       <div class="site-footer__navs">
+        <nav aria-labelledby="footer-offer">
+          <p id="footer-offer" class="caption">Products &amp; services</p>
+          <ul role="list">
+            <li><a href="/services">SEO, websites &amp; consulting</a></li>
+            <li><a href="/platform">Visifluent platform</a></li>
+            <li><a href="/training">Training &amp; courses</a></li>
+            <li><a href="/pricing">Pricing &amp; billing</a></li>
+          </ul>
+        </nav>
+
         <nav aria-labelledby="footer-company">
           <p id="footer-company" class="caption">Company</p>
           <ul role="list">
-            <li><a href="/#platform">Platform</a></li>
-            <li><a href="/#how-we-operate">How We Operate</a></li>
-            <li><a href="/#leadership">Leadership</a></li>
-            <li><a href="/#contact">Contact</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
           </ul>
         </nav>
 

@@ -1,0 +1,122 @@
+---
+// The same form and consent box as the home page (src/components/ContactForm.astro).
+// Contact facts come from src/config/company.ts. The address is the registered
+// agent's: call it the registered address, never an office.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { company, registeredAddress } from '../config/company';
+import { handleContactForm } from '../lib/contact-form';
+
+const contact = await handleContactForm(Astro, { path: '/contact', anchor: 'form' });
+if (contact instanceof Response) return contact;
+
+const email = company.contactEmail;
+---
+
+<Base
+  title={`Contact | ${company.legalName}`}
+  description="Contact Marketing Chains LLC about Visifluent, SEO and website services, or training and courses. We reply within two business days."
+  path="/contact"
+>
+  <PageHero eyebrow="Contact" title="Contact Us">
+    <p>
+      Questions about Visifluent, SEO and web services, or courses and training? Send us a message and we reply within two business days.
+    </p>
+  </PageHero>
+
+  <section id="form" class="section contact-page" aria-label="Contact form and details">
+    <div class="container contact-page__layout">
+      <div class="details">
+        <h2 class="caption">Contact details</h2>
+        <dl>
+          {
+            email && (
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${email}`}>{email}</a></dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Replies</dt>
+            <dd>Within two business days</dd>
+          </div>
+          <div>
+            <dt>Company</dt>
+            <dd>{company.legalName}, a limited liability company registered in {company.jurisdiction}</dd>
+          </div>
+          <div>
+            <dt>Registered address (for legal notices)</dt>
+            <dd>{registeredAddress}</dd>
+          </div>
+        </dl>
+
+        <h2 class="caption details__more-title">Before you write</h2>
+        <ul class="details__links" role="list">
+          <li><a href="/pricing">Pricing and billing</a></li>
+          <li><a href="/refund">Refund &amp; Cancellation Policy</a></li>
+          <li><a href="/privacy">How we handle your information</a></li>
+        </ul>
+      </div>
+
+      <ContactForm state={contact} action="/contact#form" labelledBy="form-title" title="Send us a message" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-page__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .details dl {
+    margin-top: 1rem;
+  }
+
+  .details dl > div {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .details dt {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .details dd {
+    margin-top: 0.25rem;
+    color: var(--text);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .details a {
+    color: var(--accent-text);
+  }
+
+  .details__more-title {
+    margin-top: 2.5rem;
+  }
+
+  .details__links {
+    margin-top: 0.75rem;
+  }
+
+  .details__links li + li {
+    margin-top: 0.5rem;
+  }
+
+  .details__links a {
+    font-weight: 500;
+  }
+
+  @media (max-width: 56rem) {
+    .contact-page__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,328 @@
+---
+// Every statement on this page restates a fact already published on the site:
+// sections 1 and 10 of /terms, the SEO and website services section of
+// /refund, and the home page. Do not add services, promises, or terms that
+// those pages do not make; if the offer changes, change /terms and /refund too.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { community, company, product } from '../config/company';
+
+const services = [
+  {
+    title: 'SEO',
+    text: 'Search engine optimization for businesses and private clients. The scope, timeline, and deliverables of each engagement are agreed in writing before work starts.',
+  },
+  {
+    title: 'Website design and development',
+    text: 'Websites designed and built for businesses and private clients. The proposal for each project sets out what is delivered and who owns the finished work.',
+  },
+  {
+    title: 'Consulting',
+    text: 'Consulting related to SEO and websites, under the same written terms as the rest of our work.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Tell us what you need.',
+    text: 'Send a message through the',
+    email: company.contactEmail,
+    after: '. We reply within two business days.',
+  },
+  {
+    title: 'Agree on a written proposal.',
+    text: 'Each engagement is described in a proposal, statement of work, or written agreement that sets out the scope, fees, timeline, and deliverables. Fees are in US dollars unless it says otherwise, and exclude taxes.',
+  },
+  {
+    title: 'Do the work together.',
+    text: 'You give us timely access and accurate information, and confirm that you have the right to the materials you give us. We keep non-public information you share with us confidential and use it only to do the work.',
+  },
+  {
+    title: 'Deliver, or stop at any time.',
+    text: 'Ownership of deliverables is set out in the proposal. Either side can end an engagement by written notice. Unless the proposal says otherwise, prepaid fees for work not yet started are refunded, and fees for completed work are not.',
+  },
+];
+---
+
+<Base
+  title={`Services | ${company.legalName}`}
+  description="SEO, website design and development, and related consulting from Marketing Chains LLC for businesses and private clients, plus the Visifluent platform and upcoming training and courses."
+  path="/services"
+>
+  <PageHero eyebrow="Services" title="SEO, websites, and consulting">
+    <p>
+      {company.legalName} provides SEO, website design and development, and related consulting to businesses and private clients. It also owns and operates the {product.name} platform and is launching training and courses. {company.legalName} sells and bills for all of them.
+    </p>
+    <Fragment slot="actions">
+      <a class="button" href="/contact">Contact Us</a>
+      <a class="button button--quiet" href="/pricing">Pricing and billing</a>
+    </Fragment>
+  </PageHero>
+
+  {/* ───────── What we offer ───────── */}
+  <section class="section" aria-labelledby="offer-title">
+    <div class="container">
+      <p class="section-label"><span>01</span> Offer</p>
+      <h2 id="offer-title" class="section-title">What we offer</h2>
+
+      <ul class="services" role="list">
+        {
+          services.map((service, i) => (
+            <li class="service sheet">
+              <span class="service__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="also-title caption">Also from {company.legalName}</h3>
+      <ul class="also" role="list">
+        <li class="also__item">
+          <div>
+            <h4>{product.name}</h4>
+            <p>
+              Our software-as-a-service platform audits websites, tracks daily Google keyword rankings, and monitors brand visibility across AI search models including ChatGPT, Perplexity, Claude, and Gemini. It has a Free plan and paid plans.
+            </p>
+          </div>
+          <a href="/platform">About the platform <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="also__item">
+          <div>
+            <h4>Training and courses</h4>
+            <p>
+              Launching soon in our community on Skool, {community.name}. Nothing is charged until they are available.
+            </p>
+          </div>
+          <a href="/training">About training and courses <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {/* ───────── How an engagement works ───────── */}
+  <section class="section process" aria-labelledby="process-title">
+    <div class="container">
+      <p class="section-label"><span>02</span> Process</p>
+      <div class="process__layout">
+        <div>
+          <h2 id="process-title" class="section-title">How an engagement works</h2>
+          <p class="process__intro">
+            Every SEO, website, or consulting engagement follows the same written terms, set out in section 10 of our <a href="/terms#seo-and-website-services-consulting">Terms &amp; Conditions</a>.
+          </p>
+        </div>
+        <ol class="steps" role="list">
+          {
+            steps.map((step, i) => (
+              <li>
+                <span class="steps__number" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  {/* One line on purpose: a line break here would put a space before the full stop. */}
+                  <p>{step.text}{step.email && <> <a href="/contact">contact form</a> or email <a href={`mailto:${step.email}`}>{step.email}</a></>}{step.after}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────── What we do not promise ───────── */}
+  <section class="section results theme-dark" aria-labelledby="results-title">
+    <div class="container results__layout">
+      <div>
+        <p class="section-label"><span>03</span> Results</p>
+        <h2 id="results-title" class="section-title">No guaranteed rankings</h2>
+      </div>
+      <p class="results__text">
+        Search rankings, traffic, and revenue depend on factors outside our control, including search engines and AI assistants. We do not guarantee any ranking, traffic, or business result. You remain responsible for your website’s content and for your business’s compliance with the law.
+      </p>
+    </div>
+  </section>
+
+  <ContactCta title="Tell us about your project." />
+</Base>
+
+<style>
+  .section-title {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  }
+
+  /* ───── Offer ───── */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .service {
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .service__number {
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .service h3 {
+    margin-top: 1.5rem;
+    font-size: 1.625rem;
+  }
+
+  .service p {
+    margin-top: 0.875rem;
+  }
+
+  .also-title {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .also {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .also__item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .also h4 {
+    color: var(--text);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .also p {
+    margin-top: 0.5rem;
+  }
+
+  .also a {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .also a:hover {
+    text-decoration: underline;
+  }
+
+  /* ───── Process ───── */
+  .process {
+    border-block: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .process__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .process__intro {
+    max-width: 28rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .process__intro a {
+    color: var(--accent-text);
+  }
+
+  .steps {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  /* The thread that links each step to the next. */
+  .steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 2.75rem 0.5rem;
+    inset-inline-start: calc(1.25rem - 1px);
+    width: 2px;
+    background: var(--control-border);
+    opacity: 0.45;
+  }
+
+  .steps__number {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .steps h3 {
+    padding-top: 0.35rem;
+    font-size: 1.375rem;
+  }
+
+  .steps p {
+    margin-top: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .steps a {
+    color: var(--accent-text);
+  }
+
+  /* ───── Results ───── */
+  .results {
+    background: var(--navy-950);
+  }
+
+  .results__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: end;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .results__text {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 64rem) {
+    .services {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .process__layout,
+    .results__layout,
+    .also {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

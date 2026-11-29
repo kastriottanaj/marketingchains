@@ -62,7 +62,7 @@ The site runs as two containers: the Node server, and [Caddy](https://caddyserve
 
 ### Contact form (email delivery)
 
-The contact form on the home page posts back to the site and emails each submission to the company mailbox through [Resend](https://resend.com). The email also serves as the consent record: it carries the timestamp, the exact consent wording shown, the IP address, and the browser. Until the variables below are set, the form shows a polite "could not send" message instead of pretending to succeed.
+The contact form (on the home page and on /contact) posts back to the page it is on and emails each submission to the company mailbox through [Resend](https://resend.com). The email also serves as the consent record: it carries the timestamp, the exact consent wording shown, the IP address, and the browser. Until the variables below are set, the form shows a polite "could not send" message instead of pretending to succeed.
 
 | Variable | Required | Meaning |
 | :-- | :-- | :-- |
@@ -70,7 +70,7 @@ The contact form on the home page posts back to the site and emails each submiss
 | `CONTACT_FROM` | yes | A sender on a domain verified in Resend, e.g. `Marketing Chains LLC <contact@visifluent.com>` |
 | `CONTACT_TO` | no | Where submissions go. Defaults to the contact email in `company.ts` |
 
-On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it asks for the key with hidden input, saves it to `.env`, and restarts the site. On Vercel, add them with `npx vercel env add RESEND_API_KEY production` (it prompts for the value) or in the project settings, then redeploy. For a Node server, set them in the environment before `npm start`. The SMS consent box is optional on purpose: carriers expect that SMS consent is not a condition of contacting you. To make it required, add `required` to the checkbox in `ContactSection.astro`.
+On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it asks for the key with hidden input, saves it to `.env`, and restarts the site. On Vercel, add them with `npx vercel env add RESEND_API_KEY production` (it prompts for the value) or in the project settings, then redeploy. For a Node server, set them in the environment before `npm start`. The SMS consent box is optional on purpose: carriers expect that SMS consent is not a condition of contacting you. To make it required, add `required` to the checkbox in `ContactForm.astro`.
 
 ## Where things live
 
@@ -78,8 +78,10 @@ On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it a
 | :-- | :-- |
 | [src/config/company.ts](src/config/company.ts) | Legal name, jurisdiction, registered address, copyright year, optional contact email |
 | [src/pages/index.astro](src/pages/index.astro) | The landing page: markup and its styles together |
+| [src/pages/services.astro](src/pages/services.astro), [src/pages/platform.astro](src/pages/platform.astro), [src/pages/training.astro](src/pages/training.astro), [src/pages/pricing.astro](src/pages/pricing.astro), [src/pages/about.astro](src/pages/about.astro) | Inner pages. They restate facts and terms from the legal pages, so update them together |
+| [src/pages/contact.astro](src/pages/contact.astro) | Contact page: details beside the same form as the home page |
 | [src/pages/terms.astro](src/pages/terms.astro), [src/pages/privacy.astro](src/pages/privacy.astro), [src/pages/refund.astro](src/pages/refund.astro) | Legal pages linked from the footer (`/refunds` redirects to `/refund`) |
-| [src/lib/contact.ts](src/lib/contact.ts), [src/components/ContactSection.astro](src/components/ContactSection.astro) | The contact form: validation, spam trap, consent wording, and email delivery |
+| [src/lib/contact.ts](src/lib/contact.ts), [src/lib/contact-form.ts](src/lib/contact-form.ts), [src/components/ContactForm.astro](src/components/ContactForm.astro) | The contact form (home page and /contact): validation, spam trap, consent wording, request handling, and email delivery |
 | [src/styles/global.css](src/styles/global.css) | Colour tokens, typography, shared components, print styles |
 | [src/middleware.ts](src/middleware.ts) | Security headers and CSP |
 

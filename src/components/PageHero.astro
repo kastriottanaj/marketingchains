@@ -1,0 +1,67 @@
+---
+/** The title block at the top of an inner page (Services, Pricing, About). */
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {Astro.slots.has('default') && <div class="page-hero__lede"><slot /></div>}
+    {Astro.slots.has('actions') && <div class="page-hero__actions no-print"><slot name="actions" /></div>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(42rem 26rem at 95% -20%, rgb(58 141 255 / 0.12), transparent 65%),
+      var(--paper);
+  }
+
+  /* The same faint ledger lines as the home page hero. */
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, rgb(11 23 40 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 23 40 / 0.045) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    -webkit-mask-image: radial-gradient(60% 90% at 85% 10%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(60% 90% at 85% 10%, #000 0%, transparent 100%);
+  }
+
+  h1 {
+    max-width: 22ch;
+    margin-top: 1.25rem;
+    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .page-hero__lede {
+    max-width: 42rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    line-height: 1.6;
+  }
+
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+</style>

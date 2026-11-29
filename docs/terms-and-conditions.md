@@ -25,7 +25,7 @@ None of the three guarantees rankings, traffic, or income. Section 12 covers ema
 
   > I agree to receive communications and service updates from Marketing Chains LLC via email or SMS at the contact details provided. Message and data rates may apply. Reply STOP to opt out. View our Terms & Conditions and Privacy Policy.
 
-  Section 12 describes this box. The Privacy Policy says each ticked box is recorded with the date and time, the wording shown, the IP address, and the browser, so a rebuilt form must keep recording those. Change the wording only together with section 12 and any SMS registration that quotes it.
+  Section 12 describes this box. The Privacy Policy says each ticked box is recorded with the date and time, the wording shown, the IP address, and the browser, so a rebuilt form must keep recording those. Change the wording only together with section 12 and any SMS registration that quotes it. The form appears on the home page (section 04) and on [/contact](https://marketingchains.com/contact). Both render [src/components/ContactForm.astro](../src/components/ContactForm.astro), and the stored copy of the wording is `consentText` in [src/lib/contact.ts](../src/lib/contact.ts), so the wording lives in exactly those two files.
 
 - **The same company facts everywhere**, matching the bank and Stripe applications:
   - Marketing Chains LLC, a company registered in Delaware, USA. Don’t suggest it has an office or staff in Delaware.
@@ -36,6 +36,12 @@ None of the three guarantees rankings, traffic, or income. Section 12 covers ema
   In the current code these all come from [src/config/company.ts](../src/config/company.ts).
 
 - **New pages can’t promise more than the Terms do.** No guaranteed rankings, traffic, or income, and no billing or refund terms other than the ones above. If a new Services, Pricing, or Courses page needs different terms, change the Terms and the Refund page at the same time.
+- **The pages that restate the Terms.** Since 29 November 2026, five pages repeat parts of the Terms in plain words, each linking to the section it restates. When one of those sections changes, change the matching page too; the source files say the same at the top.
+  - [/services](https://marketingchains.com/services): sections 1 and 10, and the Refund page’s defaults for SEO and website services.
+  - [/pricing](https://marketingchains.com/pricing): sections 8 to 11 and the Refund page.
+  - [/platform](https://marketingchains.com/platform): sections 2 to 8 and 13 (what Visifluent does, sign-in, connected services, plans), plus Privacy sections 2, 4, 6, 8, and 11.
+  - [/training](https://marketingchains.com/training): sections 1, 8, 9, and 11, the Refund page’s training section, and the training part of Privacy section 2. Update it with the others when the first paid course goes live.
+  - [/about](https://marketingchains.com/about): sections 8 to 11 and 20, plus Privacy sections 2 and 3.
 - **“Launching soon.”** Sections 1, 8, 9, and 11 say training and courses are not on sale yet. When the first paid course goes live, update those sections, the Refund and Privacy pages, and the home page together.
 - **Keep it in step.** Sections 2 to 9 match visifluent.com/terms (the version last updated 9 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes. Section 19 promises users an email before material changes.
 

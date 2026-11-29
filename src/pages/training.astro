@@ -1,0 +1,252 @@
+---
+// Restates /terms sections 1, 8, 9, and 11, the Training and courses section of
+// /refund, and the training part of /privacy section 2. Training and courses
+// are NOT on sale yet: keep "launching soon" until the first paid course goes
+// live, then update this page together with /terms, /refund, /privacy, /pricing,
+// and the home page (see docs/terms-and-conditions.md).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { community, company } from '../config/company';
+
+const terms = [
+  {
+    title: 'Payment',
+    text: 'You pay by credit card through Skool, which processes the payment with its payment provider, Stripe. We do not see or store card numbers.',
+  },
+  {
+    title: 'Refunds',
+    text: 'If you ask us within 14 days of your first payment, we refund that payment in full. After 14 days we do not refund a period you have already paid for. Refunds go back to the original card and usually take 5 to 10 business days.',
+  },
+  {
+    title: 'Renewal and cancelling',
+    text: 'Where a purchase renews, you can cancel at any time, and your access continues until the end of the period you paid for.',
+  },
+  {
+    title: 'Personal access',
+    text: 'Your access is for you only. You may not share your login or access, or copy, record, resell, or redistribute course materials. We license the materials to you for your own use and keep all rights in them.',
+  },
+  {
+    title: 'Community conduct',
+    text: 'Be respectful and do not post spam or unlawful content. We may remove members who break these rules.',
+  },
+  {
+    title: 'Delivery',
+    text: 'Training and courses are delivered online. Nothing is shipped, so there are no shipping charges or return procedures.',
+  },
+];
+---
+
+<Base
+  title={`Training & Courses | ${company.legalName}`}
+  description="Training and courses from Marketing Chains LLC, launching soon in the Skool community AI SEO - Marketing Hub: how payment, refunds, and access will work."
+  path="/training"
+>
+  <PageHero eyebrow="Training" title="Training and courses">
+    <p>
+      {company.legalName} is launching training and courses through its community on Skool, {community.name}. Nothing is charged until they are available.
+    </p>
+    <Fragment slot="actions">
+      <a class="button" href={community.url}>
+        Visit {community.name}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"></path>
+          <path d="M8 7h9v9"></path>
+        </svg>
+      </a>
+      <a class="button button--quiet" href="/contact">Contact Us</a>
+    </Fragment>
+  </PageHero>
+
+  {/* ───────── The community ───────── */}
+  <section class="section" aria-labelledby="community-title">
+    <div class="container split">
+      <div>
+        <p class="section-label"><span>01</span> Community</p>
+        <h2 id="community-title" class="section-title">Where it happens</h2>
+      </div>
+      <div class="community sheet">
+        <p class="caption">Community on Skool</p>
+        <h3>{community.name}</h3>
+        <p class="community__url"><a href={community.url}>{community.label}</a></p>
+        <ul class="community__facts" role="list">
+          <li>Training and courses are launching soon, and nothing is charged until they are available.</li>
+          <li>{company.legalName} sells and bills for its training and courses.</li>
+          <li>Skool’s own terms and privacy policy also apply to your account there.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────── How it will work ───────── */}
+  <section class="section how" aria-labelledby="how-title">
+    <div class="container">
+      <p class="section-label"><span>02</span> Terms</p>
+      <h2 id="how-title" class="section-title">How it will work</h2>
+      <p class="how__intro">
+        Once training and courses are available, the same billing, cancellation, and refund terms apply as for {company.legalName}’s Visifluent plans. They are set out in sections 8, 9, and 11 of our <a href="/terms#training-and-courses">Terms &amp; Conditions</a> and in our <a href="/refund#training-and-courses">Refund &amp; Cancellation Policy</a>.
+      </p>
+      <dl class="how__grid">
+        {
+          terms.map((item) => (
+            <div class="sheet">
+              <dt>{item.title}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  {/* ───────── Educational, no promises ───────── */}
+  <section class="section edu theme-dark" aria-labelledby="edu-title">
+    <div class="container split">
+      <div>
+        <p class="section-label"><span>03</span> Results</p>
+        <h2 id="edu-title" class="section-title">Training is educational</h2>
+      </div>
+      <p class="edu__text">
+        We do not promise any ranking, traffic, income, or business result, and your results depend on your own work and market.
+      </p>
+    </div>
+  </section>
+
+  {/* ───────── Your information ───────── */}
+  <section class="section" aria-labelledby="info-title">
+    <div class="container split">
+      <div>
+        <p class="section-label"><span>04</span> Privacy</p>
+        <h2 id="info-title" class="section-title">Your information</h2>
+      </div>
+      <div class="info">
+        <p>
+          When you buy and join, we receive the information Skool shares with community owners, such as your name, email address, and activity in the community. You pay by credit card at Skool’s checkout. Skool and its payment provider, Stripe, process the payment, and we do not see or store card numbers. Skool collects and uses your information under its own terms and privacy policy.
+        </p>
+        <p><a href="/privacy#information-we-collect">Privacy Policy, section 2</a></p>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta title="Questions about training and courses?" />
+</Base>
+
+<style>
+  .section-title {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  }
+
+  a {
+    color: var(--accent-text);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  /* ───── Community ───── */
+  .community {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .community h3 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+
+  .community__url {
+    margin-top: 0.5rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .community__facts {
+    margin-top: 1.25rem;
+  }
+
+  .community__facts li {
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ───── How it will work ───── */
+  .how {
+    border-block: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .how__intro {
+    max-width: 46rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .how__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .how__grid > div {
+    padding: 1.5rem;
+  }
+
+  .how dt {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 560;
+    line-height: 1.2;
+  }
+
+  .how dd {
+    margin-top: 0.625rem;
+  }
+
+  /* ───── Educational ───── */
+  .edu {
+    background: var(--navy-950);
+  }
+
+  .edu .split {
+    align-items: end;
+  }
+
+  .edu__text {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.55;
+  }
+
+  /* ───── Your information ───── */
+  .info p {
+    max-width: 40rem;
+    font-size: 1.0625rem;
+  }
+
+  .info p + p {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 64rem) {
+    .how__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .how__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

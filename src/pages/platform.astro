@@ -1,0 +1,332 @@
+---
+// Everything said here about Visifluent restates the published policies:
+// /terms sections 2 to 8 and 13, and /privacy sections 2, 4, 6, 8, and 11
+// (which mirror visifluent.com/terms and /privacy). The opening paragraph is
+// the user's approved wording from the home page. Do not describe features the
+// policies do not mention, and update this page when they change.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCta from '../components/ContactCta.astro';
+import OwnershipChain from '../components/OwnershipChain.astro';
+import { company, product } from '../config/company';
+
+const features = [
+  {
+    title: 'Website audits',
+    text: 'Audits your websites, including PageSpeed results, and suggests fixes. Its crawler, VisifluentAuditBot, reads only public web pages and follows each site’s robots.txt.',
+  },
+  {
+    title: 'Keyword rankings',
+    text: 'Tracks daily Google keyword rankings for the keywords you choose, together with your competitors.',
+  },
+  {
+    title: 'AI visibility',
+    text: 'Monitors brand visibility in AI answers across ChatGPT, Perplexity, Claude, Gemini, and Google AI Mode, and keeps the questions you track and the answers the AI engines give.',
+  },
+  {
+    title: 'SEO Assistant',
+    text: 'An AI assistant that answers with the Search Console, Analytics, and Merchant Center data you choose to connect.',
+  },
+  {
+    title: 'Shopping',
+    text: 'Shows product, problem, and performance data from Google Merchant Center.',
+  },
+  {
+    title: 'Reports and alerts',
+    text: 'Export reports as PDF or Word with your own report branding, schedule PDF reports by email, and get the alerts you turn on.',
+  },
+  {
+    title: 'Workspace',
+    text: 'Keep tasks, notes, files, content drafts, and knowledge-base documents in the same account as your websites.',
+  },
+  {
+    title: 'Teams and clients',
+    text: 'Invite teammates on plans with seats, and group your websites by client.',
+  },
+  {
+    title: 'IndexNow',
+    text: 'Submit the URLs you choose to the search engines that take part in IndexNow.',
+  },
+];
+
+const dataPoints = [
+  'You sign in with a Google account. Sign-in shares only your name, email address, profile picture, and Google’s account ID.',
+  'Search Console and Analytics are connected read-only, and Visifluent never changes anything in your accounts, your store, or on your website.',
+  'Visifluent’s use of information received from Google APIs follows the Google API Services User Data Policy, including its Limited Use requirements.',
+  'You keep ownership of the content you add. We do not use it for advertising, and we do not use it to train AI models.',
+  'Connection credentials and backups are stored encrypted.',
+  'Deleting your account removes your data and withdraws the Search Console, Analytics, and Merchant Center permissions at Google.',
+];
+---
+
+<Base
+  title={`Visifluent Platform | ${company.legalName}`}
+  description="Visifluent, the B2B SaaS platform owned, developed, operated, and billed by Marketing Chains LLC: website audits, daily Google keyword rankings, and brand visibility across AI search models."
+  path="/platform"
+>
+  <PageHero eyebrow="Platform" title={product.name}>
+    <p>
+      Marketing Chains LLC is the sole owner, developer, and operator of Visifluent (visifluent.com). Visifluent is an all-in-one B2B Software-as-a-Service (SaaS) platform built to audit websites, track daily Google keyword rankings, and monitor brand visibility across top AI search models including ChatGPT, Perplexity, Claude, and Gemini.
+    </p>
+    <Fragment slot="actions">
+      <a class="button" href={product.url}>
+        Visit Visifluent.com
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"></path>
+          <path d="M8 7h9v9"></path>
+        </svg>
+      </a>
+      <a class="button button--quiet" href="/pricing">Pricing and billing</a>
+    </Fragment>
+  </PageHero>
+
+  {/* ───────── Search engines and AI assistants ───────── */}
+  <section class="section" aria-labelledby="coverage-title">
+    <div class="container">
+      <p class="section-label"><span>01</span> Coverage</p>
+      <h2 id="coverage-title" class="section-title">Search engines and AI assistants</h2>
+      <div class="pillars">
+        <div class="pillar sheet">
+          <p class="caption">Search engines</p>
+          <h3>Google and Bing</h3>
+          <p>
+            {product.name} tracks daily Google keyword rankings and audits websites. It can also read your Google Search Console, Google Analytics 4, Google Merchant Center, and Bing Webmaster Tools data once you connect them. You can disconnect them in Settings.
+          </p>
+        </div>
+        <div class="pillar sheet">
+          <p class="caption">AI assistants</p>
+          <h3>ChatGPT, Perplexity, Claude, Gemini, and Google AI Mode</h3>
+          <p>
+            {product.name} monitors how these AI assistants answer the questions you track, so you can see where your brand appears in AI answers.
+          </p>
+        </div>
+      </div>
+      <p class="pillars__note">
+        The data comes from Google, Bing, DataForSEO, and AI providers. That data, and the answers the AI gives, can be incomplete, out of date, or wrong, so use your own judgment. We do not promise any ranking, traffic, or business result.
+      </p>
+    </div>
+  </section>
+
+  {/* ───────── Features ───────── */}
+  <section class="section features" aria-labelledby="features-title">
+    <div class="container">
+      <p class="section-label"><span>02</span> Features</p>
+      <h2 id="features-title" class="section-title">What {product.name} does</h2>
+      <ul class="feature-grid" role="list">
+        {
+          features.map((feature) => (
+            <li>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="features__note">
+        Current features, limits, and prices are on the <a href={product.pricingUrl}>{product.domain} pricing page</a>. Features marked “Planned” there are not built yet.
+      </p>
+    </div>
+  </section>
+
+  {/* ───────── Your data ───────── */}
+  <section class="section data theme-dark" aria-labelledby="data-title">
+    <div class="container data__layout">
+      <div>
+        <p class="section-label"><span>03</span> Your data</p>
+        <h2 id="data-title" class="section-title">How {product.name} treats your data</h2>
+        <p class="data__link">
+          <a href="/privacy#google-user-data">Privacy Policy, section 4</a> · <a href={product.privacyUrl}>{product.domain}/privacy</a>
+        </p>
+      </div>
+      <ul class="data__list" role="list">
+        {dataPoints.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {/* ───────── Plans and ownership ───────── */}
+  <section class="section" aria-labelledby="plans-title">
+    <div class="container plans__layout">
+      <div>
+        <p class="section-label"><span>04</span> Plans</p>
+        <h2 id="plans-title" class="section-title">Plans and ownership</h2>
+        <p class="plans__text">
+          {product.name} has a Free plan and paid plans. Paid plans are billed in advance, in US dollars, monthly or yearly, and renew automatically at the then-current price until you cancel. Paid plans may not yet be open to everyone, and nothing is charged unless you choose a paid plan and confirm the purchase.
+        </p>
+        <p class="plans__text">
+          {company.legalName} owns, develops, operates, and bills {product.name}.
+        </p>
+        <p class="plans__links">
+          <a href="/pricing">Pricing and billing <span aria-hidden="true">→</span></a>
+          <a href="/refund">Refund &amp; Cancellation Policy <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+      <OwnershipChain />
+    </div>
+  </section>
+
+  <ContactCta title={`Questions about ${product.name}?`} />
+</Base>
+
+<style>
+  .section-title {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  }
+
+  a {
+    color: var(--accent-text);
+  }
+
+  /* ───── Coverage ───── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .pillar {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .pillar h3 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  }
+
+  .pillar p:not(.caption) {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  .pillars__note {
+    max-width: 48rem;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* ───── Features ───── */
+  .features {
+    border-block: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 3vw, 3rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .feature-grid li {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--blue-700);
+  }
+
+  .feature-grid h3 {
+    font-size: 1.375rem;
+  }
+
+  .feature-grid p {
+    margin-top: 0.625rem;
+  }
+
+  .features__note {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* ───── Your data ───── */
+  .data {
+    background: var(--navy-950);
+  }
+
+  .data__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .data__link {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .data__list li {
+    position: relative;
+    padding: 1rem 0 1rem 2rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.0625rem;
+  }
+
+  .data__list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Check mark, drawn with borders so it needs no image. */
+  .data__list li::before {
+    content: '';
+    position: absolute;
+    top: 1.45rem;
+    left: 0.15rem;
+    width: 0.75rem;
+    height: 0.4rem;
+    border-bottom: 2px solid var(--blue-400);
+    border-left: 2px solid var(--blue-400);
+    transform: rotate(-45deg);
+  }
+
+  /* ───── Plans ───── */
+  .plans__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .plans__text {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .plans__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 1.75rem;
+  }
+
+  .plans__links a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .plans__links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 64rem) {
+    .feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .pillars,
+    .data__layout,
+    .plans__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

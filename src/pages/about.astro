@@ -1,0 +1,310 @@
+---
+// Company facts come from src/config/company.ts. The leadership paragraph is
+// the user's approved wording from the home page. Each commitment restates a
+// promise the legal pages already make and links to it; if one of those pages
+// changes, change the matching commitment here too.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCta from '../components/ContactCta.astro';
+import FounderCard from '../components/FounderCard.astro';
+import { community, company, founder, product, registeredAddress } from '../config/company';
+
+const commitments = [
+  {
+    title: 'Replies within two business days',
+    text: 'Questions about anything we sell get an answer within two business days.',
+    source: { label: 'Terms, section 20', href: '/terms#contact' },
+  },
+  {
+    title: '30 days’ notice of price changes',
+    text: `If a ${product.name} price changes, we email you at least 30 days before it applies to your next renewal, and you can cancel first.`,
+    source: { label: 'Terms, section 8', href: '/terms#paid-plans-billing-and-renewal' },
+  },
+  {
+    title: 'A full refund within 14 days',
+    text: 'If you ask within 14 days of your first payment for a plan, we refund that payment in full.',
+    source: { label: 'Refund & Cancellation Policy', href: '/refund#refunds' },
+  },
+  {
+    title: 'No guaranteed results',
+    text: 'Search rankings, traffic, and revenue depend on factors outside our control. We do not promise any ranking, traffic, income, or business result.',
+    source: { label: 'Terms, sections 10 and 11', href: '/terms#seo-and-website-services-consulting' },
+  },
+  {
+    title: 'Your phone number stays private',
+    text: 'We do not sell, rent, or share mobile phone numbers or opt-in consent data with third parties or affiliates for marketing or promotional purposes.',
+    source: { label: 'Privacy Policy, section 3', href: '/privacy#mobile-numbers-and-sms-consent' },
+  },
+  {
+    title: 'No tracking on this website',
+    text: 'This website does not set cookies and does not use analytics, advertising, or social-media tracking scripts.',
+    source: { label: 'Privacy Policy, section 2', href: '/privacy#information-we-collect' },
+  },
+];
+---
+
+<Base
+  title={`About | ${company.legalName}`}
+  description="Marketing Chains LLC is a limited liability company registered in Delaware, USA. It owns, develops, operates, and bills Visifluent, and provides SEO, website design and development, and related consulting."
+  path="/about"
+>
+  <PageHero eyebrow="About" title={`About ${company.legalName}`}>
+    <p>
+      {company.legalName} is a limited liability company registered in {company.jurisdiction}. It owns, develops, and operates {product.name}, and provides SEO, website design and development, and related consulting.
+    </p>
+  </PageHero>
+
+  {/* ───────── What the company does ───────── */}
+  <section class="section" aria-labelledby="company-title">
+    <div class="container split">
+      <div>
+        <p class="section-label"><span>01</span> Company</p>
+        <h2 id="company-title" class="section-title">What we do</h2>
+        <p class="lead">
+          We design, build, and operate advanced data platforms that help modern businesses maximize their visibility across search networks and generative AI engines.
+        </p>
+      </div>
+      <ul class="lines" role="list">
+        <li>
+          <span class="caption">Software</span>
+          <p>
+            <a href={product.url}>{product.name}</a>, a B2B software-as-a-service platform at {product.domain}, which {company.legalName} owns, develops, operates, and bills.
+          </p>
+        </li>
+        <li>
+          <span class="caption">Services</span>
+          <p>
+            <a href="/services">SEO, website design and development, and related consulting</a> for businesses and private clients.
+          </p>
+        </li>
+        <li>
+          <span class="caption">Training</span>
+          <p>
+            Training and courses in our community on Skool, <a href={community.url}>{community.name}</a>, launching soon.
+          </p>
+        </li>
+        <li class="lines__summary">
+          <p>{company.legalName} sells and bills for all of them.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {/* ───────── Leadership ───────── */}
+  <section class="section leadership" aria-labelledby="leadership-title">
+    <div class="container split split--center">
+      <div>
+        <p class="section-label"><span>02</span> Leadership</p>
+        <h2 id="leadership-title" class="section-title">Who runs the company</h2>
+        <p class="lead">
+          {founder.name} owns and runs {company.legalName}, a company registered in {company.jurisdiction}, and built {product.name} ({product.domain}), the platform that {company.legalName} owns and operates. {founder.name} does SEO and builds websites.
+        </p>
+      </div>
+      <FounderCard />
+    </div>
+  </section>
+
+  {/* ───────── Commitments ───────── */}
+  <section class="section" aria-labelledby="commitments-title">
+    <div class="container">
+      <p class="section-label"><span>03</span> Commitments</p>
+      <h2 id="commitments-title" class="section-title">What we commit to</h2>
+      <p class="commitments__intro">Each of these is part of our published terms and policies.</p>
+      <ul class="commitments" role="list">
+        {
+          commitments.map((item) => (
+            <li class="sheet">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <a href={item.source.href}>{item.source.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* ───────── Company record ───────── */}
+  <section class="section record-section" aria-labelledby="record-title">
+    <div class="container split">
+      <div>
+        <p class="section-label"><span>04</span> Record</p>
+        <h2 id="record-title" class="section-title">Company record</h2>
+      </div>
+      <dl class="record sheet">
+        <div>
+          <dt class="caption">Legal name</dt>
+          <dd>{company.legalName}</dd>
+        </div>
+        <div>
+          <dt class="caption">Entity type</dt>
+          <dd>Limited liability company</dd>
+        </div>
+        <div>
+          <dt class="caption">Registered in</dt>
+          <dd>{company.jurisdiction}</dd>
+        </div>
+        <div>
+          <dt class="caption">Registered address</dt>
+          <dd>{registeredAddress}</dd>
+        </div>
+        {
+          company.contactEmail && (
+            <div>
+              <dt class="caption">Email</dt>
+              <dd><a href={`mailto:${company.contactEmail}`}>{company.contactEmail}</a></dd>
+            </div>
+          )
+        }
+        <div>
+          <dt class="caption">Flagship product</dt>
+          <dd>{product.name} (<a href={product.url}>{product.domain}</a>)</dd>
+        </div>
+        <div>
+          <dt class="caption">Training community</dt>
+          <dd><a href={community.url}>{community.name}</a> on Skool</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <ContactCta />
+</Base>
+
+<style>
+  .section-title {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .split--center {
+    align-items: center;
+  }
+
+  .lead {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: 1.1875rem;
+    line-height: 1.7;
+  }
+
+  a {
+    color: var(--accent-text);
+  }
+
+  /* ───── What we do ───── */
+  .lines li {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .lines p {
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
+  }
+
+  .lines .lines__summary p {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ───── Leadership ───── */
+  .leadership {
+    border-block: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  /* ───── Commitments ───── */
+  .commitments__intro {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .commitments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .commitments li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+
+  .commitments h3 {
+    font-size: 1.3125rem;
+  }
+
+  .commitments p {
+    margin-top: 0.625rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .commitments a {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ───── Company record ───── */
+  .record-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .record {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .record > div {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.875rem;
+  }
+
+  .record > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .record dd {
+    color: var(--text);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .record dt {
+    padding-top: 0.2rem;
+  }
+
+  @media (max-width: 64rem) {
+    .commitments {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .commitments {
+      grid-template-columns: 1fr;
+    }
+
+    .record > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

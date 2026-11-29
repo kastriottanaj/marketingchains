@@ -1,0 +1,137 @@
+---
+/**
+ * Visifluent's ownership record, drawn as a chain: every role links back to the
+ * same legal entity. Used on the home page (navy band) and /platform (paper).
+ */
+import { company, product } from '../config/company';
+
+const rows = [
+  { role: 'Product', value: product.name, entity: false },
+  { role: 'Website', value: product.domain, entity: false },
+  { role: 'Owner', value: company.legalName, entity: true },
+  { role: 'Developer', value: company.legalName, entity: true },
+  { role: 'Operator', value: company.legalName, entity: true },
+  { role: 'Billed by', value: company.legalName, entity: true },
+];
+---
+
+<div class="ownership">
+  <h3 class="caption">Ownership &amp; operation</h3>
+  <dl class="chain">
+    {
+      rows.map((row) => (
+        <div class:list={[row.entity && 'chain__entity']}>
+          <dt>{row.role}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  /* Colours for the paper background; the navy band overrides them below. */
+  .ownership {
+    --node-fill: var(--sheet);
+    --node-ring: var(--control-border);
+    --entity: var(--blue-700);
+    --entity-line: rgb(27 92 196 / 0.45);
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+  }
+
+  :global(.theme-dark) .ownership {
+    --node-fill: var(--navy-900);
+    --node-ring: var(--grey-400);
+    --entity: var(--blue-400);
+    --entity-line: rgb(109 176 255 / 0.55);
+    background: rgb(255 255 255 / 0.035);
+  }
+
+  .ownership h3 {
+    color: var(--accent-text);
+  }
+
+  /*
+   * Each row draws its own node and its own piece of the connecting line, so
+   * the chain stays joined however tall a row becomes when its text wraps.
+   */
+  .chain {
+    margin-top: 1.25rem;
+  }
+
+  .chain > div {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.8rem 0 0.8rem 2rem;
+  }
+
+  .chain > div::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(0.4375rem - 1px);
+    width: 2px;
+    background: var(--line);
+  }
+
+  .chain > div:first-child::before {
+    inset-block-start: 50%;
+  }
+
+  .chain > div:last-child::before {
+    inset-block-end: 50%;
+  }
+
+  .chain > div::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--node-ring);
+    border-radius: 50%;
+    background: var(--node-fill);
+    transform: translateY(-50%);
+  }
+
+  .chain > .chain__entity::after {
+    border-color: var(--entity);
+    background: var(--entity);
+  }
+
+  .chain > .chain__entity + .chain__entity::before,
+  .chain > .chain__entity:has(+ .chain__entity)::before {
+    background: var(--entity-line);
+  }
+
+  .chain dt {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .chain dd {
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  @media print {
+    .chain > div::before,
+    .chain > div::after {
+      display: none;
+    }
+
+    .chain > div {
+      padding-left: 0;
+    }
+  }
+</style>
