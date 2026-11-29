@@ -6,9 +6,11 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  /** The page's "Last updated" date, from `legalPagesUpdated` in src/config/company.ts. */
+  updated: string;
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, updated } = Astro.props;
 ---
 
 <Base title={`${title} | ${company.legalName}`} description={description} path={path}>
@@ -16,7 +18,7 @@ const { title, description, path } = Astro.props;
     <div class="container">
       <p class="eyebrow">Legal</p>
       <h1>{title}</h1>
-      <p class="legal-hero__meta">Last updated: {company.legalPagesUpdated}</p>
+      <p class="legal-hero__meta">Last updated: {updated}</p>
     </div>
   </section>
 

@@ -85,7 +85,7 @@ On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it a
 
 ## Before going live
 
-1. **Have a lawyer review `/terms`, `/privacy`, and `/refund`.** They are drafts, not legal advice. They mirror the Terms and Privacy Policy published at visifluent.com (refund window, renewal, notice periods, liability cap, data handling), so **update both places together** when either changes (sections 8 to 11 of `/terms` and `/refund` repeat the same cancellation and refund terms), and bump `legalPagesUpdated` in `company.ts`. The terms for SEO and website services and for courses are defaults chosen for this site.
+1. **Have a lawyer review `/terms`, `/privacy`, and `/refund`.** They are drafts, not legal advice. They mirror the Terms and Privacy Policy published at visifluent.com (refund window, renewal, notice periods, liability cap, data handling), so **update both places together** when either changes (sections 8 to 11 of `/terms` and `/refund` repeat the same cancellation and refund terms), and change that page's date in `legalPagesUpdated` in `company.ts`. Word-for-word Markdown copies of the three pages, with notes for a redesign, are in `docs/`; update them too. The terms for SEO and website services and for courses are defaults chosen for this site.
 2. **Set the contact-form variables** above, send a real test message, and confirm it reaches the mailbox.
 3. **Check the contact email** in `company.ts` (`kastriot@marketingchains.com`, on the company's own domain). Make sure that mailbox really receives mail: it is shown publicly and is the default recipient of form notifications.
 4. **Set `SITE_URL`** when building for production (Docker does this from `SITE_DOMAIN`).

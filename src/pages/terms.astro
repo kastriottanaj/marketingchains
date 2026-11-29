@@ -3,8 +3,9 @@
 // Sections 2-9 mirror the Terms published at visifluent.com/terms (last updated
 // 9 November 2026): refund window, renewal, notice periods, liability cap,
 // governing law. Sections 10-12 (services, courses, SMS/A2P) are specific to
-// this site. Keep the documents in sync when any changes, and bump
-// `legalPagesUpdated` in src/config/company.ts.
+// this site. Keep the documents in sync when any changes, and change
+// `legalPagesUpdated.terms` in src/config/company.ts. A word-for-word copy for
+// the redesign is in docs/terms-and-conditions.md; update it too.
 import Legal from '../layouts/Legal.astro';
 import LegalContact from '../components/LegalContact.astro';
 import { community, company, founder, product, registeredAddress } from '../config/company';
@@ -14,6 +15,7 @@ import { community, company, founder, product, registeredAddress } from '../conf
   title="Terms & Conditions"
   description="Terms and conditions for Marketing Chains LLC: the Visifluent SaaS platform, SEO and web services, courses and training, SMS and email communications, refunds, and Delaware governing law."
   path="/terms"
+  updated={company.legalPagesUpdated.terms}
 >
   <h2>1. Who we are and what these Terms cover</h2>
   <p>

@@ -3,8 +3,9 @@
 // Mirrors the cancellation and refund terms published at visifluent.com/terms
 // (last updated 9 November 2026) and sections 8 to 11 of /terms on this site.
 // The terms for SEO and website services are defaults chosen for this site, not
-// taken from visifluent.com. Keep all three in sync, and bump
-// `legalPagesUpdated` in src/config/company.ts.
+// taken from visifluent.com. Keep all three in sync, and change
+// `legalPagesUpdated.refund` in src/config/company.ts. A word-for-word copy for
+// the redesign is in docs/refund-and-cancellation-policy.md; update it too.
 import Legal from '../layouts/Legal.astro';
 import LegalContact from '../components/LegalContact.astro';
 import { community, company, product } from '../config/company';
@@ -14,6 +15,7 @@ import { community, company, product } from '../config/company';
   title="Refund & Cancellation Policy"
   description="How to cancel a Visifluent subscription, refund terms for Visifluent, courses and SEO and website services, how long refunds take, and what to do about an incorrect charge."
   path="/refund"
+  updated={company.legalPagesUpdated.refund}
 >
   <h2>At a glance</h2>
   <ul>

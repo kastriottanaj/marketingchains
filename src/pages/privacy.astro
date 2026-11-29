@@ -3,8 +3,11 @@
 // The Visifluent parts mirror the Privacy Policy published at visifluent.com/privacy
 // (last updated 9 November 2026): data collected, Google data use, providers,
 // retention, deletion, rights. The contact-form and SMS parts are specific to
-// this site and must match src/lib/contact.ts. Keep the documents in sync when
-// any changes, and bump `legalPagesUpdated` in src/config/company.ts.
+// this site and must match src/lib/contact.ts. The Hetzner row and section 10
+// also cover this website's own server (Hetzner, Helsinki, Finland); update them
+// if the site moves. Keep the documents in sync when any changes, and change
+// `legalPagesUpdated.privacy` in src/config/company.ts. A word-for-word copy for
+// the redesign is in docs/privacy-policy.md; update it too.
 // The statement that THIS website sets no cookies and uses no trackers
 // describes this site as built; update it if you add analytics.
 import Legal from '../layouts/Legal.astro';
@@ -16,6 +19,7 @@ import { community, company, product, registeredAddress } from '../config/compan
   title="Privacy Policy"
   description="How Marketing Chains LLC handles personal information on its website, contact form, Visifluent platform, and courses: what we collect, who we share it with, retention, and your rights. Mobile numbers and SMS consent are never sold or shared for marketing."
   path="/privacy"
+  updated={company.legalPagesUpdated.privacy}
 >
   <h2>1. Who we are and what this policy covers</h2>
   <p>
@@ -110,8 +114,8 @@ import { community, company, product, registeredAddress } from '../config/compan
         <td>Email: delivers contact-form messages to us, and sends alerts, scheduled PDF reports, teammate invitations, and sign-up notices for {product.name}.</td>
       </tr>
       <tr>
-        <th scope="row">Hetzner (Germany)</th>
-        <td>Hosting and database for {product.name}.</td>
+        <th scope="row">Hetzner</th>
+        <td>Hosting: the server for this website (in Finland), and the servers and database for {product.name} (in Germany).</td>
       </tr>
       <tr>
         <th scope="row">Backblaze (EU)</th>
@@ -177,7 +181,7 @@ import { community, company, product, registeredAddress } from '../config/compan
 
   <h2>10. International processing</h2>
   <p>
-    {product.name}’s servers and database are in Germany (EU). Some of the providers above may process information in other countries, including the United States, under safeguards such as the European Commission’s standard contractual clauses. {company.legalName} is a U.S. company.
+    This website’s server is in Finland, and {product.name}’s servers and database are in Germany, both in the EU. Some of the providers above may process information in other countries, including the United States, under safeguards such as the European Commission’s standard contractual clauses. {company.legalName} is a U.S. company.
   </p>
 
   <h2>11. Security</h2>

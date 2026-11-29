@@ -20,8 +20,16 @@ export const company = {
    * Set it to undefined to hide it.
    */
   contactEmail: 'kastriot@marketingchains.com' as string | undefined,
-  /** Shown as "Last updated" on /terms and /privacy. Bump it when the text changes. */
-  legalPagesUpdated: 'November 11, 2026',
+  /**
+   * The "Last updated" date shown on each legal page. Change a page's date
+   * whenever its text changes, including through the values in this file
+   * (the contact email and the community name appear on all three pages).
+   */
+  legalPagesUpdated: {
+    terms: 'November 16, 2026',
+    privacy: 'November 29, 2026',
+    refund: 'November 16, 2026',
+  },
 } as const;
 
 export const product = {
