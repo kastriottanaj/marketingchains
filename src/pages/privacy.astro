@@ -12,6 +12,9 @@
 // (nothing loads before Accept, cookies only after it, the 12-month choice,
 // "Cookie settings" on every page) describes src/lib/analytics.ts,
 // src/components/CookieConsent.astro, and public/consent.js; change them together.
+// The purposes in section 5 match the GA4 stream's enhanced measurement (page
+// views, scrolls, outbound clicks, form interactions); if more is switched on
+// in Google Analytics, update section 5 first.
 // /about repeats the section 3 SMS promise and the section 5 analytics promise;
 // /platform restates sections 2, 4, 6, 8, and 11; /training the training part of
 // section 2. Update them when those sections change.
@@ -93,7 +96,7 @@ import { community, company, product, registeredAddress } from '../config/compan
   <h3>On this website</h3>
   <p>This website asks before it measures anything. A banner offers two choices of equal weight, Accept and Reject:</p>
   <ul>
-    <li>If you accept, Google Analytics loads and sets cookies whose names start with “_ga”, which last up to two years. We use it to count visits, to see which pages are read, and to learn how visitors find the website. Google signals and advertising features are turned off.</li>
+    <li>If you accept, Google Analytics loads and sets cookies whose names start with “_ga”, which last up to two years. We use it to count visits and to learn how visitors find the website, which pages they read, how far they scroll, which links to other websites they click, and whether they use the contact form. It never receives what you type into the form. Google signals and advertising features are turned off.</li>
     <li>If you reject, or do not choose, Google Analytics is not loaded, nothing is sent to Google, and no cookies are set.</li>
     <li>Your choice is saved in your browser’s local storage, not in a cookie, so that the banner does not ask again on every page. After 12 months it asks again.</li>
   </ul>
