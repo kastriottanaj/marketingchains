@@ -26,9 +26,9 @@ export const company = {
    * (the contact email and the community name appear on all three pages).
    */
   legalPagesUpdated: {
-    terms: 'November 16, 2026',
+    terms: 'November 30, 2026',
     privacy: 'November 30, 2026',
-    refund: 'November 16, 2026',
+    refund: 'November 30, 2026',
   },
 } as const;
 
@@ -55,12 +55,19 @@ export const founder = {
 /**
  * The training community on Skool, sold and billed by Marketing Chains LLC.
  * The name must match the community's name on Skool exactly, because banks and
- * payment reviewers compare the two. Update all three fields if it changes.
+ * payment reviewers compare the two. Update these fields if it changes.
+ *
+ * Membership is paid since November 2026: three tiers (Standard, Premium, VIP).
+ * `monthlyFromUsd` is the lowest monthly price Skool shows on the join button
+ * ("JOIN $19/month", checked 30 November 2026). The site says "from" this
+ * price; the price of each tier is shown on Skool before joining.
  */
 export const community = {
   name: 'AI SEO - Marketing Hub',
   url: 'https://www.skool.com/ai-seo-marketing-club-6607/about',
   label: 'skool.com/ai-seo-marketing-club-6607',
+  monthlyFromUsd: 19,
+  tiers: ['Standard', 'Premium', 'VIP'],
 } as const;
 
 /** "8 The Green STE R, Dover, DE 19901" */

@@ -2,13 +2,21 @@
 // Billing terms here restate sections 8, 9, 10 and 11 of /terms and the
 // Refund & Cancellation Policy (/refund), which in turn match visifluent.com/terms.
 // They must say the same thing: change all of them together (see the notes in
-// docs/refund-and-cancellation-policy.md). No prices are shown because none are
-// set here: Visifluent's live prices are on visifluent.com/pricing, services are
-// quoted per proposal, and training and courses are not on sale yet.
+// docs/refund-and-cancellation-policy.md).
+//
+// Prices shown here: the monthly SEO packages (src/config/packages.ts, also on
+// the home page) and the starting price of the Skool community (src/config/
+// company.ts). Visifluent's live prices stay on visifluent.com/pricing, and
+// website and consulting work is quoted per proposal.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { community, company, product } from '../config/company';
+import { formatUsd, seoPackages } from '../config/packages';
+
+const seoFrom = formatUsd(Math.min(...seoPackages.map((p) => p.price)));
+const trainingFrom = formatUsd(community.monthlyFromUsd);
+const tierList = `${community.tiers.slice(0, -1).join(', ')}, and ${community.tiers.at(-1)}`;
 
 const plans = [
   {
@@ -29,8 +37,8 @@ const plans = [
   {
     kind: 'Services',
     name: 'SEO and website services',
-    headline: 'Quoted per project',
-    sub: 'In a written proposal',
+    headline: `SEO from ${seoFrom} a month`,
+    sub: 'Websites and consulting quoted per project',
     points: [
       'Scope, fees, timeline, and deliverables set out in a proposal or written agreement',
       'Fees in US dollars unless the proposal says otherwise, excluding taxes',
@@ -44,8 +52,8 @@ const plans = [
   {
     kind: 'Training',
     name: 'Training and courses',
-    headline: 'Launching soon',
-    sub: 'Nothing is charged until they are available',
+    headline: `From ${trainingFrom} a month`,
+    sub: `${tierList} membership tiers on Skool`,
     points: [
       'Paid by credit card through Skool, which processes the payment with Stripe',
       'Full refund if you ask within 14 days of your first payment',
@@ -53,7 +61,7 @@ const plans = [
       'Access is personal and may not be shared or resold',
     ],
     note: `Sold and billed by ${company.legalName} through its Skool community, ${community.name}.`,
-    action: { label: 'About training and courses', href: '/training', quiet: true },
+    action: { label: 'Join on Skool', href: community.url, quiet: false },
   },
 ];
 
@@ -67,7 +75,7 @@ const glance = [
 const faqs = [
   {
     q: 'Which currency do you charge in?',
-    a: `US dollars. ${product.name} plans are billed in US dollars, and fees for SEO and website services are in US dollars unless the proposal says otherwise.`,
+    a: `US dollars. ${product.name} plans are billed in US dollars, fees for SEO and website services are in US dollars unless the proposal says otherwise, and memberships of ${community.name} are priced in US dollars on Skool.`,
   },
   {
     q: 'Are taxes included in the price?',
@@ -102,7 +110,7 @@ const faqs = [
 
 <Base
   title={`Pricing & Billing | ${company.legalName}`}
-  description="How Marketing Chains LLC prices and bills Visifluent subscriptions, SEO and website services, and training and courses: US dollars, billing in advance, automatic renewal, cancellation, and the 14-day refund."
+  description={`Prices and billing at Marketing Chains LLC: SEO packages from ${seoFrom} a month, training and courses from ${trainingFrom} a month, and Visifluent subscriptions. US dollars, cancellation, and the 14-day refund.`}
   path="/pricing"
 >
   <PageHero eyebrow="Pricing" title="Pricing and billing">
@@ -145,13 +153,47 @@ const faqs = [
     </div>
   </section>
 
+  {/* ───────── SEO packages ───────── */}
+  <section id="seo-packages" class="section packages-band" aria-labelledby="packages-title">
+    <div class="container">
+      <p class="section-label"><span>02</span> SEO packages</p>
+      <h2 id="packages-title" class="section-title">Monthly SEO packages</h2>
+      <p class="packages__intro">
+        Prices in US dollars per month, excluding taxes. Each engagement is confirmed in a written proposal that sets out its scope, timeline, and deliverables before work starts, and either side can end it by written notice.
+      </p>
+
+      <ul class="packages" role="list">
+        {
+          seoPackages.map((pkg) => (
+            <li class:list={['package', 'sheet', pkg.recommended && 'package--recommended']}>
+              <div class="package__head">
+                <h3>{pkg.name}</h3>
+                {pkg.recommended && <span class="package__badge">Recommended</span>}
+              </div>
+              <p class="package__price">
+                <span class="package__amount">{formatUsd(pkg.price)}</span>
+                <span class="package__period">/month</span>
+              </p>
+              <p class="package__summary">{pkg.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="packages__foot">
+        <p>Website design and development, and consulting, are quoted per project in a written proposal.</p>
+        <a class="button" href="/contact">Request a proposal</a>
+      </div>
+    </div>
+  </section>
+
   {/* ───────── Refunds at a glance ───────── */}
   <section class="section glance theme-dark" aria-labelledby="glance-title">
     <div class="container">
-      <p class="section-label"><span>02</span> Refunds</p>
+      <p class="section-label"><span>03</span> Refunds</p>
       <h2 id="glance-title" class="section-title">Cancellation and refunds at a glance</h2>
       <p class="glance__intro">
-        These terms apply to {product.name} plans and, in the same way, to training and courses once those are available.
+        These terms apply to {product.name} plans and, in the same way, to training and courses.
       </p>
       <dl class="glance__grid">
         {
@@ -171,7 +213,7 @@ const faqs = [
   <section class="section faq" aria-labelledby="faq-title">
     <div class="container faq__layout">
       <div>
-        <p class="section-label"><span>03</span> Questions</p>
+        <p class="section-label"><span>04</span> Questions</p>
         <h2 id="faq-title" class="section-title">Billing questions</h2>
       </div>
       <div class="faq__list">
@@ -282,6 +324,93 @@ const faqs = [
 
   .plans__terms a {
     color: var(--accent-text);
+  }
+
+  /* ───── SEO packages ───── */
+  .packages-band {
+    border-block: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .packages__intro {
+    max-width: 46rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .package {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .package--recommended {
+    border: 2px solid var(--blue-700);
+  }
+
+  .package__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .package h3 {
+    font-size: 1.5rem;
+  }
+
+  .package__badge {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--blue-700);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .package__price {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .package__amount {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .package__period {
+    color: var(--text-muted);
+  }
+
+  .package__summary {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .packages__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .packages__foot p {
+    max-width: 40rem;
   }
 
   /* ───── Refunds at a glance ───── */
@@ -404,7 +533,8 @@ const faqs = [
   }
 
   @media (max-width: 64rem) {
-    .plans {
+    .plans,
+    .packages {
       grid-template-columns: 1fr;
     }
 

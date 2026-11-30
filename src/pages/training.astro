@@ -1,13 +1,18 @@
 ---
 // Restates /terms sections 1, 8, 9, and 11, the Training and courses section of
 // /refund, and the training part of /privacy section 2. Training and courses
-// are NOT on sale yet: keep "launching soon" until the first paid course goes
-// live, then update this page together with /terms, /refund, /privacy, /pricing,
-// and the home page (see docs/terms-and-conditions.md).
+// are on sale since November 2026, as paid membership of the Skool community
+// (tiers and starting price in src/config/company.ts). If the offer changes,
+// update this page together with /terms, /refund, /privacy, /pricing, and the
+// home page (see docs/terms-and-conditions.md).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { community, company } from '../config/company';
+import { formatUsd } from '../config/packages';
+
+const priceFrom = formatUsd(community.monthlyFromUsd);
+const tierList = `${community.tiers.slice(0, -1).join(', ')}, and ${community.tiers.at(-1)}`;
 
 const terms = [
   {
@@ -39,12 +44,12 @@ const terms = [
 
 <Base
   title={`Training & Courses | ${company.legalName}`}
-  description="Training and courses from Marketing Chains LLC, launching soon in the Skool community AI SEO - Marketing Hub: how payment, refunds, and access will work."
+  description={`Training and courses from Marketing Chains LLC in the Skool community AI SEO - Marketing Hub, from ${priceFrom} a month: how payment, refunds, and access work.`}
   path="/training"
 >
   <PageHero eyebrow="Training" title="Training and courses">
     <p>
-      {company.legalName} is launching training and courses through its community on Skool, {community.name}. Nothing is charged until they are available.
+      {company.legalName} sells training and courses through its community on Skool, {community.name}. Membership starts at {priceFrom} a month.
     </p>
     <Fragment slot="actions">
       <a class="button" href={community.url}>
@@ -70,7 +75,7 @@ const terms = [
         <h3>{community.name}</h3>
         <p class="community__url"><a href={community.url}>{community.label}</a></p>
         <ul class="community__facts" role="list">
-          <li>Training and courses are launching soon, and nothing is charged until they are available.</li>
+          <li>Three membership tiers, {tierList}, from {priceFrom} a month. The price of each tier is shown on Skool before you join.</li>
           <li>{company.legalName} sells and bills for its training and courses.</li>
           <li>Skool’s own terms and privacy policy also apply to your account there.</li>
         </ul>
@@ -78,13 +83,13 @@ const terms = [
     </div>
   </section>
 
-  {/* ───────── How it will work ───────── */}
+  {/* ───────── How it works ───────── */}
   <section class="section how" aria-labelledby="how-title">
     <div class="container">
       <p class="section-label"><span>02</span> Terms</p>
-      <h2 id="how-title" class="section-title">How it will work</h2>
+      <h2 id="how-title" class="section-title">How it works</h2>
       <p class="how__intro">
-        Once training and courses are available, the same billing, cancellation, and refund terms apply as for {company.legalName}’s Visifluent plans. They are set out in sections 8, 9, and 11 of our <a href="/terms#training-and-courses">Terms &amp; Conditions</a> and in our <a href="/refund#training-and-courses">Refund &amp; Cancellation Policy</a>.
+        The same billing, cancellation, and refund terms apply as for {company.legalName}’s Visifluent plans. They are set out in sections 8, 9, and 11 of our <a href="/terms#training-and-courses">Terms &amp; Conditions</a> and in our <a href="/refund#training-and-courses">Refund &amp; Cancellation Policy</a>.
       </p>
       <dl class="how__grid">
         {
@@ -174,7 +179,7 @@ const terms = [
     border-top: 1px solid var(--line);
   }
 
-  /* ───── How it will work ───── */
+  /* ───── How it works ───── */
   .how {
     border-block: 1px solid var(--line);
     background: var(--paper-deep);

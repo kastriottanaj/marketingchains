@@ -1,6 +1,6 @@
 # Privacy Policy: reference for the redesign
 
-This file is the full text of the Privacy Policy page of Marketing Chains LLC, at [marketingchains.com/privacy](https://marketingchains.com/privacy), copied word for word on 29 November 2026 and updated on 30 November 2026, when the site added Google Analytics behind a cookie banner. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
+This file is the full text of the Privacy Policy page of Marketing Chains LLC, at [marketingchains.com/privacy](https://marketingchains.com/privacy), copied word for word on 29 November 2026 and updated on 30 November 2026, when the site added Google Analytics behind a cookie banner, began storing contact-form messages, and put training and courses on sale on Skool. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
 
 The two sections before the full text are notes for whoever builds the new site. They are not part of the policy. The code still marks the policy as a draft for a lawyer to review. The Terms & Conditions and the Refund & Cancellation Policy have matching files in this folder, and the site-wide checklist (footer text, consent box, company facts) is in [terms-and-conditions.md](terms-and-conditions.md).
 
@@ -10,7 +10,7 @@ The policy covers four places where Marketing Chains LLC handles personal inform
 
 - **This website** (section 2). There are no accounts or sign-ups. The contact form collects the name, email address, optional phone number, chosen service, and message. Every message is recorded with the date and time, the page, the IP address, the browser, and whether the consent box was ticked (with the wording shown). Messages are stored in a database on the website’s server, open only to the company (/admin), and emailed to the company mailbox. The website loads Google Analytics, and sets its cookies, only after a visitor clicks Accept in the cookie banner (section 5). It runs no advertising or social-media tracking.
 - **Visifluent** (sections 2, 4, and 5). Google sign-in, each customer’s content and teammates, the Google and Bing accounts they connect, Stripe payments, and visifluent.com’s own cookies. Google data follows Google’s Limited Use rules, and Visifluent never changes anything in a customer’s accounts.
-- **Training and courses on Skool** (section 2). Launching soon. Skool shares members’ names, email addresses, and community activity with the community owner, and Skool and Stripe handle the payments.
+- **Training and courses on Skool** (section 2). On sale since 30 November 2026. Skool shares members’ names, email addresses, and community activity with the community owner, and Skool and Stripe handle the payments.
 - **SEO and website services** (section 2). The contact details, business information, and access a client gives.
 
 Across all four, personal information is never sold, and mobile numbers and SMS consent are never sold or shared for marketing (section 3). Information goes only to the providers listed in section 7, or where the law requires it. Requests are answered within 30 days (section 9).
@@ -63,7 +63,7 @@ Our crawler, VisifluentAuditBot, reads only public web pages and follows each si
 
 #### In training and courses
 
-Training and courses are launching soon, and members join our community on Skool, [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about). When you buy and join, we receive the information Skool shares with community owners, such as your name, email address, and activity in the community. You pay by credit card at Skool’s checkout. Skool and its payment provider, Stripe, process the payment, and we do not see or store card numbers. Skool collects and uses your information under its own terms and privacy policy.
+Training and courses are provided in our community on Skool, [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about). When you buy and join, we receive the information Skool shares with community owners, such as your name, email address, and activity in the community. You pay by credit card at Skool’s checkout. Skool and its payment provider, Stripe, process the payment, and we do not see or store card numbers. Skool collects and uses your information under its own terms and privacy policy.
 
 #### For SEO and website services
 

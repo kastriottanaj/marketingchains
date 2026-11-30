@@ -1,6 +1,6 @@
 # Terms & Conditions: reference for the redesign
 
-This file is the full text of the Terms & Conditions page of Marketing Chains LLC, at [marketingchains.com/terms](https://marketingchains.com/terms), copied word for word on 29 November 2026. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
+This file is the full text of the Terms & Conditions page of Marketing Chains LLC, at [marketingchains.com/terms](https://marketingchains.com/terms), copied word for word on 29 November 2026 and updated on 30 November 2026, when training and courses went on sale on Skool. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
 
 The two sections before the full text are notes for whoever builds the new site. They are not part of the Terms. The code still marks the Terms as a draft for a lawyer to review. The Privacy Policy and the Refund & Cancellation Policy have matching files in this folder: [privacy-policy.md](privacy-policy.md) and [refund-and-cancellation-policy.md](refund-and-cancellation-policy.md).
 
@@ -10,7 +10,7 @@ Marketing Chains LLC sells and bills for three things. This is what the Terms sa
 
 - **Visifluent, the software platform at visifluent.com** (sections 2 to 9). A Free plan, plus paid plans that may not be open to everyone yet. Paid plans are billed in advance in US dollars, monthly or yearly, and renew automatically. Stripe takes the card payments, and price changes are emailed at least 30 days ahead. Customers can cancel at any time and keep access to the end of the period they paid for. A full refund is given if asked for within 14 days of the first payment; after that, a period already paid is not refunded.
 - **SEO and website services** (section 10). The proposal or agreement for each job sets the scope, fees, timeline, deliverables, and who owns the work. Fees are in US dollars unless it says otherwise, plus taxes. Either side can end the work by written notice. Unless the proposal says otherwise, prepaid fees for work not started are refunded and fees for finished work are not (this default is on the Refund page).
-- **Training and courses** (sections 8, 9, and 11). Launching soon, in the Skool community AI SEO - Marketing Hub, and nothing is charged until they are available. Members will pay by credit card through Skool, which uses Stripe, under the same billing and refund terms as Visifluent. Access is personal and may not be shared or resold.
+- **Training and courses** (sections 8, 9, and 11). On sale since 30 November 2026 as a paid membership of the Skool community AI SEO - Marketing Hub (Standard, Premium, and VIP tiers, from $19 a month). Members pay by credit card through Skool, which uses Stripe, under the same billing and refund terms as Visifluent. Access is personal and may not be shared or resold.
 
 None of the three guarantees rankings, traffic, or income. Section 12 covers email and SMS: messages go only to people who tick the consent box on the contact form, STOP opts out, and HELP gets help.
 
@@ -40,10 +40,10 @@ None of the three guarantees rankings, traffic, or income. Section 12 covers ema
   - [/services](https://marketingchains.com/services): sections 1 and 10, and the Refund page’s defaults for SEO and website services.
   - [/pricing](https://marketingchains.com/pricing): sections 8 to 11 and the Refund page.
   - [/platform](https://marketingchains.com/platform): sections 2 to 8 and 13 (what Visifluent does, sign-in, connected services, plans), plus Privacy sections 2, 4, 6, 8, and 11.
-  - [/training](https://marketingchains.com/training): sections 1, 8, 9, and 11, the Refund page’s training section, and the training part of Privacy section 2. Update it with the others when the first paid course goes live.
+  - [/training](https://marketingchains.com/training): sections 1, 8, 9, and 11, the Refund page’s training section, and the training part of Privacy section 2. Update it with the others when the training offer changes.
   - [/about](https://marketingchains.com/about): sections 8 to 11 and 20, plus Privacy sections 2 and 3.
 - **Blog and case studies.** [/blog](https://marketingchains.com/blog) and [/case-studies](https://marketingchains.com/case-studies) were created empty on 29 November 2026. Every case study shows a note that repeats the last two sentences of section 10’s “No guaranteed results” ([src/components/ResultsNote.astro](../src/components/ResultsNote.astro)); change both together. A case study may only name the services in sections 1 and 10, and the build enforces that. How to add entries, and the rules for results claims, are in [content-guide.md](content-guide.md).
-- **“Launching soon.”** Sections 1, 8, 9, and 11 say training and courses are not on sale yet. When the first paid course goes live, update those sections, the Refund and Privacy pages, and the home page together.
+- **Training is on sale.** Since 30 November 2026, sections 1, 8, 9, and 11 describe training and courses as a paid Skool membership. Section 11 points to the Pricing page for prices, so a new Skool price only needs `community.monthlyFromUsd` in [src/config/company.ts](../src/config/company.ts). If the offer itself changes, update those sections, the Refund and Privacy pages, /training, /pricing, and the home page together.
 - **Keep it in step.** Sections 2 to 9 match visifluent.com/terms (the version last updated 9 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes. Section 19 promises users an email before material changes.
 
 ## Full text of the page
@@ -53,7 +53,7 @@ Below is the body of [marketingchains.com/terms](https://marketingchains.com/ter
 - **Browser tab title:** Terms & Conditions | Marketing Chains LLC
 - **Search description:** Terms and conditions for Marketing Chains LLC: the Visifluent SaaS platform, SEO and web services, courses and training, SMS and email communications, refunds, and Delaware governing law.
 - **Page heading:** Terms & Conditions
-- **Under the heading:** Last updated: November 16, 2026
+- **Under the heading:** Last updated: November 30, 2026
 
 ### 1. Who we are and what these Terms cover
 
@@ -61,7 +61,7 @@ These Terms & Conditions (“Terms”) are an agreement between you and Marketin
 
 The Terms for the Visifluent service are also published at [visifluent.com/terms](https://visifluent.com/terms). The two documents are meant to say the same thing. If they ever differ, the version at visifluent.com governs your use of Visifluent.
 
-Marketing Chains LLC also provides SEO and website services, and is launching training and courses through its community on Skool, [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about) (skool.com/ai-seo-marketing-club-6607). Marketing Chains LLC sells and bills for all of them. SEO and website services are governed by section 10 and by the agreement or proposal for the work. Training and courses are governed by section 11, and Skool’s own terms and privacy policy also apply to your account there.
+Marketing Chains LLC also provides SEO and website services, and sells training and courses through its community on Skool, [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about) (skool.com/ai-seo-marketing-club-6607). Marketing Chains LLC sells and bills for all of them. SEO and website services are governed by section 10 and by the agreement or proposal for the work. Training and courses are governed by section 11, and Skool’s own terms and privacy policy also apply to your account there.
 
 ### 2. The Visifluent platform (software as a service)
 
@@ -106,11 +106,11 @@ Visifluent has a Free plan and paid plans. Current features, limits, and prices 
 - Payments are processed by Stripe. Your card details go to Stripe, and we do not see or store card numbers.
 - If a payment fails, your account may move to the Free plan. Your data is kept.
 
-Training and courses are launching soon, and nothing is charged until they are available. You pay for them by credit card through Skool, which processes the payment with its payment provider, Stripe. We do not see or store card numbers.
+You pay for training and courses by credit card through Skool, which processes the payment with its payment provider, Stripe. We do not see or store card numbers.
 
 ### 9. Cancelling, refunds, and disputes
 
-The same terms, in plain summary form, are on our [Refund & Cancellation Policy](/refund) page. They apply to Visifluent plans and, in the same way, to training and courses once those are available.
+The same terms, in plain summary form, are on our [Refund & Cancellation Policy](/refund) page. They apply to Visifluent plans and, in the same way, to training and courses.
 
 - You can cancel at any time in Settings or by emailing us. Your plan stays active until the end of the period you paid for, then moves to the Free plan. Cancelling does not delete your data.
 - If you ask us within 14 days of your first payment for a plan, we refund that payment in full.
@@ -134,7 +134,7 @@ We provide SEO, website design and development, and related consulting to busine
 
 ### 11. Training and courses
 
-Training and courses, including access to our Skool community [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about), are launching soon. Nothing is charged until they are available.
+Training and courses, including access to our Skool community [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about), are sold as a paid membership on Skool. Current prices are on our [Pricing & Billing](/pricing) page and are shown on Skool before you join.
 
 - **Personal access.** Your access is for you only. You may not share your login or access, or copy, record, resell, or redistribute course materials.
 - **License.** We license course materials to you for your own use. We keep all rights in them.

@@ -1,6 +1,6 @@
 # Refund & Cancellation Policy: reference for the redesign
 
-This file is the full text of the Refund & Cancellation Policy page of Marketing Chains LLC, at [marketingchains.com/refund](https://marketingchains.com/refund), copied word for word on 29 November 2026. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
+This file is the full text of the Refund & Cancellation Policy page of Marketing Chains LLC, at [marketingchains.com/refund](https://marketingchains.com/refund), copied word for word on 29 November 2026 and updated on 30 November 2026, when training and courses went on sale on Skool. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
 
 The two sections before the full text are notes for whoever builds the new site. They are not part of the policy. The code still marks the policy as a draft for a lawyer to review. The Terms & Conditions and the Privacy Policy have matching files in this folder, and the site-wide checklist (footer text, consent box, company facts) is in [terms-and-conditions.md](terms-and-conditions.md).
 
@@ -9,7 +9,7 @@ The two sections before the full text are notes for whoever builds the new site.
 The page is the plain-language version of the billing and refund terms in the Terms & Conditions, and covers all three things Marketing Chains LLC sells:
 
 - **Visifluent.** Customers can cancel at any time, in Settings or by email. The plan stays active to the end of the paid period, then moves to the Free plan. A full refund is given if asked for within 14 days of the first payment; after that, a period already paid is not refunded. Refunds go back to the original card and usually take 5 to 10 business days.
-- **Training and courses.** Launching soon, and nothing is charged until they are available. They are paid by credit card on Skool, under the same refund terms as Visifluent.
+- **Training and courses.** On sale since 30 November 2026 as a paid membership of the Skool community, from $19 a month. They are paid by credit card on Skool, under the same refund terms as Visifluent.
 - **SEO and website services.** Set by the proposal or agreement for the work. Unless it says otherwise, the client can end the work by written notice, prepaid fees for work not started are refunded, and fees for finished work are not.
 
 It also says that Visifluent, training, and courses are delivered online and nothing is shipped. Customers who think a charge is wrong should contact Marketing Chains first, which replies within two business days and refunds any charge made in error. A failed payment may move an account to the Free plan, and the data is kept.
@@ -19,7 +19,7 @@ It also says that Visifluent, training, and courses are delivered online and not
 - **The page address.** Keep /refund, and the redirect from /refunds, linked from the footer of every page (the footer link reads “Refund & Cancellation”). Payment reviewers such as Stripe look for refund, cancellation, and delivery terms, so keep the Delivery section too.
 - **The same rules as the Terms.** Most of this page repeats sections 8, 9, and 11 of the Terms. The defaults for SEO and website services appear only here, and section 10 of the Terms points to them. Change both pages together.
 - **Pricing and checkout pages.** If the redesign adds a pricing page or a buy button for Visifluent, a course, or a service, link this page next to it and keep what it says the same: billed in advance in US dollars, automatic renewal, 30 days’ notice of a price change, and a full refund within 14 days of the first payment. The [/pricing](https://marketingchains.com/pricing) page (added 29 November 2026) does this. It repeats this page’s “At a glance” list, its billing, delivery, and failed-payment sections, and its defaults for SEO and website services, and it links here. Change it whenever this page changes. [/services](https://marketingchains.com/services) also repeats the defaults for SEO and website services, and [/training](https://marketingchains.com/training) repeats the Training and courses section and the Delivery section.
-- **“Launching soon.”** The Training and courses section says nothing is charged yet. When the first paid course goes live, update this page together with the Terms, the Privacy Policy, and the home page.
+- **Training is on sale.** Since 30 November 2026 the Training and courses section describes a paid Skool membership. If the offer changes, update this page together with the Terms, the Privacy Policy, /training, /pricing, and the home page.
 - **Keep it in step.** The Visifluent terms here match visifluent.com/terms (the version last updated 9 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes.
 
 ## Full text of the page
@@ -29,7 +29,7 @@ Below is the body of [marketingchains.com/refund](https://marketingchains.com/re
 - **Browser tab title:** Refund & Cancellation Policy | Marketing Chains LLC
 - **Search description:** How to cancel a Visifluent subscription, refund terms for Visifluent, courses and SEO and website services, how long refunds take, and what to do about an incorrect charge.
 - **Page heading:** Refund & Cancellation Policy
-- **Under the heading:** Last updated: November 16, 2026
+- **Under the heading:** Last updated: November 30, 2026
 
 ### At a glance
 
@@ -56,7 +56,7 @@ Visifluent, training, and courses are delivered online. Nothing is shipped, so t
 
 ### Training and courses
 
-Training and courses are launching soon, and nothing is charged until they are available. Marketing Chains LLC sells them through its community on Skool, [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about), where you pay by credit card. Skool and its payment provider process the payment, and we do not see or store card numbers. The same terms apply as for Visifluent:
+Marketing Chains LLC sells training and courses through its community on Skool, [AI SEO - Marketing Hub](https://www.skool.com/ai-seo-marketing-club-6607/about), where you pay by credit card. Skool and its payment provider process the payment, and we do not see or store card numbers. The same terms apply as for Visifluent:
 
 - If you ask us within 14 days of your first payment, we refund that payment in full.
 - After 14 days we do not refund a period you have already paid for. Where a purchase renews, you can cancel at any time and your access continues until the end of the period you paid for.

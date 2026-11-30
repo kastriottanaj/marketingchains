@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { community, company, product } from '../config/company';
+import { formatUsd } from '../config/packages';
 
 const services = [
   {
@@ -47,12 +48,12 @@ const steps = [
 
 <Base
   title={`Services | ${company.legalName}`}
-  description="SEO, website design and development, and related consulting from Marketing Chains LLC for businesses and private clients, plus the Visifluent platform and upcoming training and courses."
+  description="SEO, website design and development, and related consulting from Marketing Chains LLC for businesses and private clients, plus the Visifluent platform and training and courses."
   path="/services"
 >
   <PageHero eyebrow="Services" title="SEO, websites, and consulting">
     <p>
-      {company.legalName} provides SEO, website design and development, and related consulting to businesses and private clients. It also owns and operates the {product.name} platform and is launching training and courses. {company.legalName} sells and bills for all of them.
+      {company.legalName} provides SEO, website design and development, and related consulting to businesses and private clients. It also owns and operates the {product.name} platform and sells training and courses in its community on Skool. {company.legalName} sells and bills for all of them.
     </p>
     <Fragment slot="actions">
       <a class="button" href="/contact">Contact Us</a>
@@ -93,7 +94,7 @@ const steps = [
           <div>
             <h4>Training and courses</h4>
             <p>
-              Launching soon in our community on Skool, {community.name}. Nothing is charged until they are available.
+              In our community on Skool, {community.name}: three membership tiers, from {formatUsd(community.monthlyFromUsd)} a month.
             </p>
           </div>
           <a href="/training">About training and courses <span aria-hidden="true">→</span></a>
