@@ -25,7 +25,7 @@ import { community, company, product } from '../config/company';
     <li>You can cancel at any time, in Settings or by email. Your plan stays active until the end of the period you paid for.</li>
     <li>If you ask within 14 days of your first payment for a plan, we refund that payment in full.</li>
     <li>After 14 days we do not refund a period you have already paid for, but you can cancel to stop the next renewal.</li>
-    <li>Refunds go back to the original card and usually take 5 to 10 business days.</li>
+    <li>Refunds go back to the card or account you paid with and usually take 5 to 10 business days, depending on your bank. Through Cash App Pay or Amazon Pay they can take up to two weeks.</li>
   </ul>
   <p>
     This policy is part of our <a href="/terms">Terms &amp; Conditions</a> and matches the terms published at <a href={product.termsUrl}>{product.domain}/terms</a>. It covers {product.name}, which {company.legalName} owns, operates, and bills, our training and courses, and our SEO and website services.
@@ -40,7 +40,7 @@ import { community, company, product } from '../config/company';
     <li>They renew automatically at the then-current price until you cancel.</li>
     <li>If we change a price, we email you at least 30 days before it applies to your next renewal, and you can cancel first.</li>
     <li>Prices exclude taxes. Sales tax or VAT is added where required and shown before you confirm.</li>
-    <li>Payments are processed by Stripe. Your card details go to Stripe, and we do not see or store card numbers.</li>
+    <li>Payments are processed by Stripe. You can pay by {product.paymentMethods}; Stripe’s checkout shows the ones that work where you are and on your device. Your card and bank details go to Stripe, and to Cash App or Amazon when you pay with them, and we do not see or store card or account numbers.</li>
   </ul>
 
   <h2>Delivery</h2>
@@ -79,13 +79,13 @@ import { community, company, product } from '../config/company';
   <ul>
     <li>If you ask us within 14 days of your first payment for a plan, we refund that payment in full.</li>
     <li>After 14 days we do not refund a period you have already paid for. You can still cancel to stop renewal.</li>
-    <li>Refunds go back to the original card and usually take 5 to 10 business days.</li>
+    <li>Refunds go back to the card or account you paid with and usually take 5 to 10 business days, depending on your bank. Through Cash App Pay or Amazon Pay they can take up to two weeks.</li>
     <li>To ask for a refund, email us (see Contact below).</li>
   </ul>
 
   <h2>Incorrect charges and disputes</h2>
   <p>
-    If you think you were charged incorrectly, contact us before disputing the charge with your bank. We reply within two business days and refund any charge that was our error.
+    If you think you were charged incorrectly, contact us before disputing the charge with your bank or payment app. We reply within two business days and refund any charge that was our error.
   </p>
 
   <h2>Failed payments</h2>

@@ -1,6 +1,6 @@
 # Terms & Conditions: reference for the redesign
 
-This file is the full text of the Terms & Conditions page of Marketing Chains LLC, at [marketingchains.com/terms](https://marketingchains.com/terms), copied word for word on 29 November 2026 and updated on 30 November 2026, when training and courses went on sale on Skool. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
+This file is the full text of the Terms & Conditions page of Marketing Chains LLC, at [marketingchains.com/terms](https://marketingchains.com/terms), copied word for word on 29 November 2026 and updated on 30 November 2026, when training and courses went on sale on Skool and sections 8 and 9 took in the ways to pay that visifluent.com/terms added on 22 November 2026. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
 
 The two sections before the full text are notes for whoever builds the new site. They are not part of the Terms. The code still marks the Terms as a draft for a lawyer to review. The Privacy Policy and the Refund & Cancellation Policy have matching files in this folder: [privacy-policy.md](privacy-policy.md) and [refund-and-cancellation-policy.md](refund-and-cancellation-policy.md).
 
@@ -8,7 +8,7 @@ The two sections before the full text are notes for whoever builds the new site.
 
 Marketing Chains LLC sells and bills for three things. This is what the Terms say about each.
 
-- **Visifluent, the software platform at visifluent.com** (sections 2 to 9). A Free plan, plus paid plans that may not be open to everyone yet. Paid plans are billed in advance in US dollars, monthly or yearly, and renew automatically. Stripe takes the card payments, and price changes are emailed at least 30 days ahead. Customers can cancel at any time and keep access to the end of the period they paid for. A full refund is given if asked for within 14 days of the first payment; after that, a period already paid is not refunded.
+- **Visifluent, the software platform at visifluent.com** (sections 2 to 9). A Free plan, plus paid plans that may not be open to everyone yet. Paid plans are billed in advance in US dollars, monthly or yearly, and renew automatically. Stripe takes the payments (card, Apple Pay, Google Pay, Link, Cash App Pay, or Amazon Pay), and price changes are emailed at least 30 days ahead. Customers can cancel at any time and keep access to the end of the period they paid for. A full refund is given if asked for within 14 days of the first payment; after that, a period already paid is not refunded.
 - **SEO and website services** (section 10). The proposal or agreement for each job sets the scope, fees, timeline, deliverables, and who owns the work. Fees are in US dollars unless it says otherwise, plus taxes. Either side can end the work by written notice. Unless the proposal says otherwise, prepaid fees for work not started are refunded and fees for finished work are not (this default is on the Refund page).
 - **Training and courses** (sections 8, 9, and 11). On sale since 30 November 2026 as a paid membership of the Skool community AI SEO - Marketing Hub (Standard, Premium, and VIP tiers, from $19 a month). Members pay by credit card through Skool, which uses Stripe, under the same billing and refund terms as Visifluent. Access is personal and may not be shared or resold.
 
@@ -44,7 +44,7 @@ None of the three guarantees rankings, traffic, or income. Section 12 covers ema
   - [/about](https://marketingchains.com/about): sections 8 to 11 and 20, plus Privacy sections 2 and 3.
 - **Blog and case studies.** [/blog](https://marketingchains.com/blog) and [/case-studies](https://marketingchains.com/case-studies) were created empty on 29 November 2026. Every case study shows a note that repeats the last two sentences of section 10’s “No guaranteed results” ([src/components/ResultsNote.astro](../src/components/ResultsNote.astro)); change both together. A case study may only name the services in sections 1 and 10, and the build enforces that. How to add entries, and the rules for results claims, are in [content-guide.md](content-guide.md).
 - **Training is on sale.** Since 30 November 2026, sections 1, 8, 9, and 11 describe training and courses as a paid Skool membership. Section 11 points to the Pricing page for prices, so new Skool prices only need the `community` tiers in [src/config/company.ts](../src/config/company.ts), which /pricing and /training list. If the offer itself changes, update those sections, the Refund and Privacy pages, /training, /pricing, and the home page together.
-- **Keep it in step.** Sections 2 to 9 match visifluent.com/terms (the version last updated 9 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes. Section 19 promises users an email before material changes.
+- **Keep it in step.** Sections 2 to 9 match visifluent.com/terms (the version last updated 22 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes. Section 19 promises users an email before material changes.
 
 ## Full text of the page
 
@@ -103,7 +103,7 @@ Visifluent has a Free plan and paid plans. Current features, limits, and prices 
 - They renew automatically at the then-current price until you cancel.
 - If we change a price, we email you at least 30 days before it applies to your next renewal, and you can cancel first.
 - Prices exclude taxes. Sales tax or VAT is added where required and shown before you confirm.
-- Payments are processed by Stripe. Your card details go to Stripe, and we do not see or store card numbers.
+- Payments are processed by Stripe. You can pay by card, Apple Pay, Google Pay, Link (which can also pay from a US bank account), Cash App Pay, or Amazon Pay; Stripe’s checkout shows the ones that work where you are and on your device. Your card and bank details go to Stripe, and to Cash App or Amazon when you pay with them, and we do not see or store card or account numbers.
 - If a payment fails, your account may move to the Free plan. Your data is kept.
 
 You pay for training and courses by credit card through Skool, which processes the payment with its payment provider, Stripe. We do not see or store card numbers.
@@ -115,8 +115,8 @@ The same terms, in plain summary form, are on our [Refund & Cancellation Policy]
 - You can cancel at any time in Settings or by emailing us. Your plan stays active until the end of the period you paid for, then moves to the Free plan. Cancelling does not delete your data.
 - If you ask us within 14 days of your first payment for a plan, we refund that payment in full.
 - After 14 days we do not refund a period you have already paid for, but you can cancel to stop the next renewal.
-- Refunds go back to the original card and usually take 5 to 10 business days.
-- If you think you were charged incorrectly, contact us before disputing the charge with your bank. We reply within two business days and refund any charge that was our error.
+- Refunds go back to the card or account you paid with and usually take 5 to 10 business days, depending on your bank. Through Cash App Pay or Amazon Pay they can take up to two weeks.
+- If you think you were charged incorrectly, contact us before disputing the charge with your bank or payment app. We reply within two business days and refund any charge that was our error.
 - If the law gives you a right to cancel or to a refund that these Terms do not, that right stays.
 - Deleting your account cancels a paid plan. The paid period is not refunded, except as described above.
 

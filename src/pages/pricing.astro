@@ -29,7 +29,7 @@ const plans = [
       'Renews automatically at the then-current price until you cancel',
       'Price changes emailed at least 30 days before your next renewal',
       'Sales tax or VAT added where required and shown before you confirm',
-      'Card payments processed by Stripe',
+      `Paid through Stripe: ${product.paymentMethods}`,
     ],
     note: 'Paid plans may not yet be open to everyone. Nothing is charged unless you choose a paid plan and confirm the purchase.',
     action: { label: `See ${product.name} pricing`, href: product.pricingUrl, quiet: false },
@@ -70,7 +70,7 @@ const glance = [
   { big: 'Any time', text: 'Cancel in Settings or by email. Your plan stays active until the end of the period you paid for.' },
   { big: '14 days', text: 'If you ask within 14 days of your first payment for a plan, we refund that payment in full.' },
   { big: 'After 14 days', text: 'We do not refund a period you have already paid for, but you can cancel to stop the next renewal.' },
-  { big: '5 to 10 days', text: 'Refunds go back to the original card and usually take 5 to 10 business days.' },
+  { big: '5 to 10 days', text: 'Refunds go back to the card or account you paid with and usually take 5 to 10 business days. Through Cash App Pay or Amazon Pay they can take up to two weeks.' },
 ];
 
 const faqs = [
@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: 'Who processes payments?',
-    a: `Stripe processes card payments for ${product.name} plans. Your card details go to Stripe, and we do not see or store card numbers. Training and courses are paid by credit card through Skool, which processes the payment with its payment provider, Stripe.`,
+    a: `Stripe processes payments for ${product.name} plans, by ${product.paymentMethods}. Your card and bank details go to Stripe, and to Cash App or Amazon when you pay with them, and we do not see or store card or account numbers. Training and courses are paid by credit card through Skool, which processes the payment with its payment provider, Stripe.`,
   },
   {
     q: 'Can prices change?',
@@ -104,7 +104,7 @@ const faqs = [
   },
   {
     q: 'What if I think a charge is wrong?',
-    a: 'Contact us before disputing the charge with your bank. We reply within two business days and refund any charge that was our error.',
+    a: 'Contact us before disputing the charge with your bank or payment app. We reply within two business days and refund any charge that was our error.',
   },
 ];
 ---

@@ -50,12 +50,14 @@ import { community, company, product, registeredAddress } from '../config/compan
   <h3>In {product.name}</h3>
   <ul>
     <li><strong>Google sign-in.</strong> Your name, email address, profile picture, and Google’s stable account ID. Sign-in shares only these; other connections are a separate, optional step.</li>
-    <li><strong>Your content.</strong> The websites you add, audit and PageSpeed results, tracked keywords, rankings and competitors, questions and answers from AI engines, tasks, notes, files, content drafts, knowledge-base documents, report branding, and your client groupings and settings.</li>
+    <li><strong>Your content.</strong> The websites you add, audit and PageSpeed results, tracked keywords, rankings and competitors, questions and answers from AI engines, the numbers you copy from ChatGPT’s Business Hub and where your profiles there stand, tasks, notes, files, content drafts, knowledge-base documents, report branding, and your client groupings and settings.</li>
     <li><strong>Teammates.</strong> On plans with seats, the email address you invite. Teammates can see and change everything in the owner’s account, and the owner sees a teammate’s Google name, email, photo, and last visit.</li>
     <li><strong>Connected services.</strong> Data from Google Search Console and Google Analytics 4 (both read-only), Google Merchant Center, and Bing Webmaster Tools, if you connect them. Connection credentials are stored encrypted.</li>
+    <li><strong>Connected AI assistants.</strong> If you let an AI assistant such as Claude, ChatGPT, or Cursor read your account through {product.name}’s MCP server: which assistant it is, where it returns you after you sign in, when you allowed it and when it last read anything, and the keys it uses, stored only as one-way hashes.</li>
     <li><strong>IndexNow.</strong> Per-site keys, hosts, and records of the URLs you submit. We keep only the newest thirty submissions per site.</li>
-    <li><strong>Payments.</strong> Card payments for paid plans are handled by Stripe. Your card details go to Stripe, and we do not see or store card numbers.</li>
-    <li><strong>Technical data and usage counters.</strong> Server logs that may include IP addresses and browser descriptions, kept for days, and daily usage counters tied to a one-way hash of your Google account ID (or to your IP address on public forms).</li>
+    <li><strong>Payments.</strong> Payments for paid plans are handled by Stripe, by {product.paymentMethods}. Your card and bank details go to Stripe, and to Cash App or Amazon when you pay with them, and we do not see or store card or account numbers.</li>
+    <li><strong>Technical data and usage counters.</strong> Server logs that may include IP addresses and browser descriptions, kept for days, and daily usage counters tied to a one-way hash of your Google account ID (or to your IP address on public forms and the free website tools).</li>
+    <li><strong>Free website tools.</strong> The address you type into the free SEO checker, broken link checker, or XML sitemap generator goes to our server, which reads that website’s public pages the way our audit crawler does. For the free website speed test, the page address goes from our server to Google’s PageSpeed Insights. You need no account, and we do not save the address or the result.</li>
     <li><strong>Waitlist and email list.</strong> The email address you give us if you join either.</li>
   </ul>
   <p>
@@ -85,9 +87,10 @@ import { community, company, product, registeredAddress } from '../config/compan
     {product.name}’s use of information received from Google APIs follows the Google API Services User Data Policy, including its Limited Use requirements.
   </p>
   <ul>
-    <li><strong>Search Console and Analytics</strong> are connected read-only, as separate permissions. Search Console data is used to show your data and to produce reports, opportunities, and suggestions; some results, such as before-and-after measurements, are saved. Analytics reports are fetched when you open the Dashboard or use the SEO Assistant, held in server memory for a few minutes, and not saved. We save only which property you chose for each website.</li>
-    <li><strong>Merchant Center</strong> offers no read-only permission, so {product.name} requests a permission that can manage product listings but only reads from it. Product, problem, and performance data is fetched for the Shopping page and the SEO Assistant and is not saved, except the text of tasks you create from a problem.</li>
+    <li><strong>Search Console and Analytics</strong> are connected read-only, as separate permissions. Search Console data is used to show your data and to produce reports, opportunities, and suggestions; some results, such as before-and-after measurements, are saved. Analytics reports are fetched when you open the Dashboard or the Business Hub tab of AI Visibility (there, only the visits ChatGPT sent you on the days you copied numbers for), or use the SEO Assistant, held in server memory for a few minutes, and not saved. We save only which property you chose for each website.</li>
+    <li><strong>Merchant Center</strong> offers no read-only permission, so {product.name} requests a permission that can manage product listings but only reads from it. Product, problem, and performance data is fetched for the Shopping page and the SEO Assistant and is not saved, except the text of tasks you create from a problem. It is also used to make the product file for ChatGPT that you can download on the Shopping page; {product.name} sends nothing to OpenAI, because you upload the file yourself.</li>
     <li><strong>Bing Webmaster Tools.</strong> We request only the sites listed under the login you connect.</li>
+    <li><strong>Connected AI assistants.</strong> If you connect an AI assistant through the MCP server, the Search Console, Analytics, and Merchant Center reports its tools ask for are sent to that assistant, at your direction, to answer you. Nothing is sent to it unless you connected it and it asks.</li>
   </ul>
   <p>
     {product.name} never changes anything in your accounts, your store, or on your website.
@@ -108,6 +111,7 @@ import { community, company, product, registeredAddress } from '../config/compan
     <li>Google Analytics, on public pages only. Without your consent it runs without cookies; with consent it sets cookies that last up to two years.</li>
     <li>LinkedIn Insight Tag, on public pages only and only after you consent.</li>
     <li>Local SEO maps load tiles from OpenStreetMap, which can see your IP address.</li>
+    <li>The free Open Graph generator loads the picture from the address you type, to show it in the preview. Your browser asks that website directly, so it sees your IP address. What you type is not sent to us.</li>
   </ul>
   <p>You can change your choices at any time through “Cookie settings” on the {product.domain} home page.</p>
 
@@ -140,7 +144,7 @@ import { community, company, product, registeredAddress } from '../config/compan
       </tr>
       <tr>
         <th scope="row">Google</th>
-        <td>Sign-in and the Search Console, Analytics, and Merchant Center data you choose to connect.</td>
+        <td>Sign-in, PageSpeed Insights tests, and the Search Console, Analytics, and Merchant Center data you choose to connect.</td>
       </tr>
       <tr>
         <th scope="row">Microsoft (Bing Webmaster Tools)</th>
@@ -152,11 +156,15 @@ import { community, company, product, registeredAddress } from '../config/compan
       </tr>
       <tr>
         <th scope="row">Anthropic and OpenAI</th>
-        <td>Power the AI features. They receive the text needed for each answer, which can include your Search Console, Analytics, or Merchant Center data when you use the SEO Assistant. OpenAI requests are sent with its storage option off.</td>
+        <td>Power the AI features, including Business Agent drafts. They receive the text needed for each answer, which can include your Search Console, Analytics, or Merchant Center data when you use the SEO Assistant, and, for a Business Agent draft or try, your documents, your business’s details from Local SEO, the agent’s texts, and the question you try. OpenAI requests are sent with its storage option off.</td>
+      </tr>
+      <tr>
+        <th scope="row">The AI assistant you connect, if any</th>
+        <td>An assistant such as Claude, ChatGPT, or Cursor reads your account through {product.name}’s MCP server, at your request. What its tools ask for, including the Search Console, Analytics, and Merchant Center reports of the websites it asks about, goes to the company that makes the assistant, under your own account with them, and their privacy policy covers it.</td>
       </tr>
       <tr>
         <th scope="row">Stripe</th>
-        <td>Card payments for paid plans and, through Skool, for training and courses.</td>
+        <td>Payments for paid plans, and card payments for training and courses through Skool. Cash App and Amazon also handle a payment when you pay with them.</td>
       </tr>
       <tr>
         <th scope="row">Skool</th>
@@ -184,13 +192,14 @@ import { community, company, product, registeredAddress } from '../config/compan
     <li>Consent records are kept for as long as the law and mobile-carrier rules require us to be able to prove your consent.</li>
     <li>Google Analytics keeps measurement data from this website and from public pages of {product.domain} for 14 months at most.</li>
     <li>Encrypted backups are kept for up to 30 days and then expire.</li>
+    <li>Connected AI assistants keep their access until you disconnect them or delete your account. The keys they use last an hour, or 60 days for the key that renews them.</li>
     <li>Server logs are kept for days. Daily usage counters last about a day.</li>
     <li>Waitlist and email-list entries are kept until we contact you about plans or you ask to be removed.</li>
   </ul>
 
   <h2>9. Your rights and choices</h2>
   <p>
-    In {product.name} you can delete your account, disconnect Google or Bing, turn off alerts, stop scheduled reports, and change your cookie choices. On this website, “Cookie settings” at the bottom of every page changes or withdraws your cookie choice. You can reply STOP to any text message to stop SMS, and unsubscribe from emails. You can also email us to ask for access to, correction of, export of, or deletion of your information, including your contact-form messages and consent record. We answer within 30 days.
+    In {product.name} you can delete your account, disconnect Google, Bing, or a connected AI assistant, turn off alerts, stop scheduled reports, and change your cookie choices. On this website, “Cookie settings” at the bottom of every page changes or withdraws your cookie choice. You can reply STOP to any text message to stop SMS, and unsubscribe from emails. You can also email us to ask for access to, correction of, export of, or deletion of your information, including your contact-form messages and consent record. We answer within 30 days.
   </p>
   <p>
     If you are in the EEA or the UK, you may also restrict or object to processing, receive your data in a portable format, withdraw consent, and complain to your data protection authority. If you live in California or another U.S. state with a privacy law, you may know, correct, and delete the information we hold about you, and we will not discriminate against you for doing so.

@@ -41,6 +41,12 @@ export const product = {
   privacyUrl: 'https://visifluent.com/privacy',
   pricingUrl: 'https://visifluent.com/pricing',
   crawlerUrl: 'https://visifluent.com/bot',
+  /**
+   * How a customer can pay for a paid plan: the methods Stripe's checkout offers
+   * on Visifluent's account, as visifluent.com/terms names them (updated
+   * 22 November 2026). Used by /terms, /refund, /privacy, and /pricing.
+   */
+  paymentMethods: 'card, Apple Pay, Google Pay, Link (which can also pay from a US bank account), Cash App Pay, or Amazon Pay',
 } as const;
 
 /** The person who runs the company, and the profiles linked from the Leadership section. */

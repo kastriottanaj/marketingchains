@@ -1,6 +1,6 @@
 # Refund & Cancellation Policy: reference for the redesign
 
-This file is the full text of the Refund & Cancellation Policy page of Marketing Chains LLC, at [marketingchains.com/refund](https://marketingchains.com/refund), copied word for word on 29 November 2026 and updated on 30 November 2026, when training and courses went on sale on Skool. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
+This file is the full text of the Refund & Cancellation Policy page of Marketing Chains LLC, at [marketingchains.com/refund](https://marketingchains.com/refund), copied word for word on 29 November 2026 and updated on 30 November 2026, when training and courses went on sale on Skool and its Visifluent parts took in the ways to pay that visifluent.com/terms added on 22 November 2026. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
 
 The two sections before the full text are notes for whoever builds the new site. They are not part of the policy. The code still marks the policy as a draft for a lawyer to review. The Terms & Conditions and the Privacy Policy have matching files in this folder, and the site-wide checklist (footer text, consent box, company facts) is in [terms-and-conditions.md](terms-and-conditions.md).
 
@@ -8,7 +8,7 @@ The two sections before the full text are notes for whoever builds the new site.
 
 The page is the plain-language version of the billing and refund terms in the Terms & Conditions, and covers all three things Marketing Chains LLC sells:
 
-- **Visifluent.** Customers can cancel at any time, in Settings or by email. The plan stays active to the end of the paid period, then moves to the Free plan. A full refund is given if asked for within 14 days of the first payment; after that, a period already paid is not refunded. Refunds go back to the original card and usually take 5 to 10 business days.
+- **Visifluent.** Customers can cancel at any time, in Settings or by email. The plan stays active to the end of the paid period, then moves to the Free plan. A full refund is given if asked for within 14 days of the first payment; after that, a period already paid is not refunded. Refunds go back to the card or account paid with and usually take 5 to 10 business days, or up to two weeks through Cash App Pay or Amazon Pay.
 - **Training and courses.** On sale since 30 November 2026 as a paid membership of the Skool community, from $19 a month. They are paid by credit card on Skool, under the same refund terms as Visifluent.
 - **SEO and website services.** Set by the proposal or agreement for the work. Unless it says otherwise, the client can end the work by written notice, prepaid fees for work not started are refunded, and fees for finished work are not.
 
@@ -20,7 +20,7 @@ It also says that Visifluent, training, and courses are delivered online and not
 - **The same rules as the Terms.** Most of this page repeats sections 8, 9, and 11 of the Terms. The defaults for SEO and website services appear only here, and section 10 of the Terms points to them. Change both pages together.
 - **Pricing and checkout pages.** If the redesign adds a pricing page or a buy button for Visifluent, a course, or a service, link this page next to it and keep what it says the same: billed in advance in US dollars, automatic renewal, 30 days’ notice of a price change, and a full refund within 14 days of the first payment. The [/pricing](https://marketingchains.com/pricing) page (added 29 November 2026) does this. It repeats this page’s “At a glance” list, its billing, delivery, and failed-payment sections, and its defaults for SEO and website services, and it links here. Change it whenever this page changes. [/services](https://marketingchains.com/services) also repeats the defaults for SEO and website services, and [/training](https://marketingchains.com/training) repeats the Training and courses section and the Delivery section.
 - **Training is on sale.** Since 30 November 2026 the Training and courses section describes a paid Skool membership. If the offer changes, update this page together with the Terms, the Privacy Policy, /training, /pricing, and the home page.
-- **Keep it in step.** The Visifluent terms here match visifluent.com/terms (the version last updated 9 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes.
+- **Keep it in step.** The Visifluent terms here match visifluent.com/terms (the version last updated 22 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes.
 
 ## Full text of the page
 
@@ -36,7 +36,7 @@ Below is the body of [marketingchains.com/refund](https://marketingchains.com/re
 - You can cancel at any time, in Settings or by email. Your plan stays active until the end of the period you paid for.
 - If you ask within 14 days of your first payment for a plan, we refund that payment in full.
 - After 14 days we do not refund a period you have already paid for, but you can cancel to stop the next renewal.
-- Refunds go back to the original card and usually take 5 to 10 business days.
+- Refunds go back to the card or account you paid with and usually take 5 to 10 business days, depending on your bank. Through Cash App Pay or Amazon Pay they can take up to two weeks.
 
 This policy is part of our [Terms & Conditions](/terms) and matches the terms published at [visifluent.com/terms](https://visifluent.com/terms). It covers Visifluent, which Marketing Chains LLC owns, operates, and bills, our training and courses, and our SEO and website services.
 
@@ -48,7 +48,7 @@ Visifluent has a Free plan and paid plans. Current plans and prices are on the [
 - They renew automatically at the then-current price until you cancel.
 - If we change a price, we email you at least 30 days before it applies to your next renewal, and you can cancel first.
 - Prices exclude taxes. Sales tax or VAT is added where required and shown before you confirm.
-- Payments are processed by Stripe. Your card details go to Stripe, and we do not see or store card numbers.
+- Payments are processed by Stripe. You can pay by card, Apple Pay, Google Pay, Link (which can also pay from a US bank account), Cash App Pay, or Amazon Pay; Stripe’s checkout shows the ones that work where you are and on your device. Your card and bank details go to Stripe, and to Cash App or Amazon when you pay with them, and we do not see or store card or account numbers.
 
 ### Delivery
 
@@ -80,12 +80,12 @@ Cancel at any time in Settings, or by emailing us (see Contact below). Your plan
 
 - If you ask us within 14 days of your first payment for a plan, we refund that payment in full.
 - After 14 days we do not refund a period you have already paid for. You can still cancel to stop renewal.
-- Refunds go back to the original card and usually take 5 to 10 business days.
+- Refunds go back to the card or account you paid with and usually take 5 to 10 business days, depending on your bank. Through Cash App Pay or Amazon Pay they can take up to two weeks.
 - To ask for a refund, email us (see Contact below).
 
 ### Incorrect charges and disputes
 
-If you think you were charged incorrectly, contact us before disputing the charge with your bank. We reply within two business days and refund any charge that was our error.
+If you think you were charged incorrectly, contact us before disputing the charge with your bank or payment app. We reply within two business days and refund any charge that was our error.
 
 ### Failed payments
 
