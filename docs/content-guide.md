@@ -89,6 +89,6 @@ The page builds itself from that template:
 
 1. Preview locally with `npx astro dev --background` and open http://localhost:4321/blog or /case-studies. Drafts show there with a red "Draft" label. On the live site they don't exist.
 2. If the build stops with "does not match collection schema", the message names the field to fix.
-3. Commit and deploy as usual (see the README). The new entry appears in its list, and the list page becomes visible to search engines.
+3. Commit and deploy as usual (see the README). The new entry appears in its list, and the list page becomes visible to search engines. Both the list page and the entry are added to the sitemap (/sitemap.xml) automatically, with the date the entry was published or last updated; drafts never are.
 
 When there are several case studies, "Case studies" can also move into the header menu, as MIK Group has "Resultate" there. On phones the menu then needs a third row, so check the header at 320 and 390 pixels wide.
