@@ -53,6 +53,13 @@ const migrations = [
      notes        TEXT NOT NULL DEFAULT ''
    );
    CREATE INDEX leads_by_date ON leads (created_at DESC);`,
+  // Admin password hash and the one-time setup link (src/lib/admin-setup.ts).
+  // IF NOT EXISTS: deploy/admin-setup-link.cjs may create it before the app does.
+  `CREATE TABLE IF NOT EXISTS admin_settings (
+     key        TEXT PRIMARY KEY,
+     value      TEXT NOT NULL,
+     updated_at TEXT NOT NULL
+   );`,
 ];
 
 function migrate(database: DatabaseSync) {

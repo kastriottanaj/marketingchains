@@ -1,6 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { analyticsId, analyticsOrigins } from './lib/analytics';
-import { adminConfigured, checkAdmin, isAdminPath } from './lib/admin-auth';
+import { checkAdmin, isAdminConfigured, isAdminPath } from './lib/admin-auth';
 
 /**
  * Security headers for every response served by the Node backend.
@@ -48,11 +48,17 @@ const createNonce = () => btoa(String.fromCharCode(...crypto.getRandomValues(new
 
 /**
  * The admin area (/admin) needs the admin password (src/lib/admin-auth.ts).
- * Without ADMIN_PASSWORD_HASH it answers 404, as if it did not exist.
+ * Until one is set, it only says so. /admin/setup is the exception: it checks
+ * its own one-time code (src/lib/admin-setup.ts) so a password can be chosen.
  */
+const ADMIN_SETUP_PATH = '/admin/setup';
+
 async function guardAdmin(request: Request, clientAddress: () => string): Promise<Response | undefined> {
-  if (!adminConfigured) {
-    return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  if (!isAdminConfigured()) {
+    return new Response(
+      'The admin area has no password yet. Open the one-time setup link (made with deploy/admin-setup-link.sh on the server) to choose one.',
+      { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+    );
   }
   let ip = 'unknown';
   try {
@@ -79,8 +85,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const nonce = analyticsId ? createNonce() : undefined;
   context.locals.cspNonce = nonce;
 
-  const admin = isAdminPath(context.url.pathname);
-  const response = (admin && (await guardAdmin(context.request, () => context.clientAddress))) || (await next());
+  // Decided by the page Astro matched (routePattern, e.g. /admin/leads/[id]),
+  // not only by how the URL is spelled, so no variant of the address skips
+  // the password. Only the setup page itself is exempt.
+  const admin = isAdminPath(context.routePattern) || isAdminPath(context.url.pathname.toLowerCase());
+  const guarded = admin && context.routePattern !== ADMIN_SETUP_PATH;
+  const response = (guarded && (await guardAdmin(context.request, () => context.clientAddress))) || (await next());
 
   // Admin pages hold personal data: never cache them, never index them.
   if (admin) {

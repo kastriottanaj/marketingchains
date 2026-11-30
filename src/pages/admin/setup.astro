@@ -1,0 +1,146 @@
+---
+// Choose (or reset) the admin password through a one-time link made with
+// deploy/admin-setup-link.sh. No sign-in needed here: the link's code is the
+// permission, it works once, and it expires after 30 minutes
+// (src/lib/admin-setup.ts). Cross-site posts are refused by Astro's origin check.
+import Admin from '../../layouts/Admin.astro';
+import { adminUser, passwordSetInEnv } from '../../lib/admin-auth';
+import { setPasswordWithToken, setupTokenValid } from '../../lib/admin-setup';
+
+let state: 'form' | 'invalid' | 'done' = 'form';
+let error = '';
+let token: unknown = Astro.url.searchParams.get('token');
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData().catch(() => undefined);
+  token = form?.get('token');
+  const password = String(form?.get('password') ?? '');
+  const confirm = String(form?.get('confirm') ?? '');
+  if (!setupTokenValid(token)) {
+    state = 'invalid';
+  } else if (password.length < 12) {
+    error = 'Use at least 12 characters.';
+  } else if (password.length > 200) {
+    error = 'Use at most 200 characters.';
+  } else if (password !== confirm) {
+    error = 'The two passwords are different.';
+  } else if (await setPasswordWithToken(token, password)) {
+    state = 'done';
+  } else {
+    state = 'invalid';
+  }
+  if (error) Astro.response.status = 400;
+} else if (!setupTokenValid(token)) {
+  state = 'invalid';
+}
+
+if (state === 'invalid') Astro.response.status = 404;
+const tokenValue = typeof token === 'string' ? token : '';
+---
+
+<Admin title="Set the admin password" bare>
+  <div class="setup">
+    {
+      state === 'done' && (
+        <>
+          <h1>Password saved</h1>
+          <p>
+            Sign in at <a href="/admin">/admin</a>. Your browser will ask for a user name and password: the user name is <strong>{adminUser}</strong>, and the password is the one you just chose.
+          </p>
+          <p class="small">This link no longer works. If you ever need to change the password, ask for a new link.</p>
+        </>
+      )
+    }
+    {
+      state === 'invalid' && (
+        <>
+          <h1>This link doesn’t work</h1>
+          <p>It may have expired (links last 30 minutes), or it was already used. Ask for a new one.</p>
+        </>
+      )
+    }
+    {
+      state === 'form' && (
+        <>
+          <h1>Choose the admin password</h1>
+          <p>
+            You will sign in to the admin area with the user name <strong>{adminUser}</strong> and this password. Use at least 12 characters; a password manager can create one for you.
+          </p>
+          {passwordSetInEnv && (
+            <p class="admin-notice admin-notice--error">
+              Note: this server also has a password in its .env file (ADMIN_PASSWORD_HASH), and that one takes precedence. Remove it there for the password chosen here to apply.
+            </p>
+          )}
+          {error && (
+            <p class="admin-notice admin-notice--error" role="alert">
+              {error}
+            </p>
+          )}
+          <form method="post" class="form">
+            <input type="hidden" name="token" value={tokenValue} />
+            <label for="setup-user">User name</label>
+            <input id="setup-user" type="text" name="username" value={adminUser} autocomplete="username" readonly />
+            <label for="setup-password">New password</label>
+            <input id="setup-password" type="password" name="password" autocomplete="new-password" required minlength="12" maxlength="200" autofocus />
+            <label for="setup-confirm">Type it again</label>
+            <input id="setup-confirm" type="password" name="confirm" autocomplete="new-password" required minlength="12" maxlength="200" />
+            <button class="button" type="submit">Save password</button>
+          </form>
+        </>
+      )
+    }
+  </div>
+</Admin>
+
+<style>
+  .setup {
+    max-width: 32rem;
+  }
+
+  .setup p {
+    margin-top: 1rem;
+  }
+
+  .setup a {
+    color: var(--accent-text);
+  }
+
+  .small {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .form {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .form label {
+    margin-top: 0.5rem;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .form input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: max(1rem, 1em);
+  }
+
+  .form input[readonly] {
+    background: var(--paper-deep);
+  }
+
+  .form .button {
+    justify-self: start;
+    margin-top: 1rem;
+    cursor: pointer;
+  }
+</style>

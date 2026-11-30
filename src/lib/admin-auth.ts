@@ -1,4 +1,5 @@
-import { createHash, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { getDb } from './db';
 
 /**
  * Password protection for /admin (checked in src/middleware.ts).
@@ -6,23 +7,30 @@ import { createHash, scrypt, timingSafeEqual } from 'node:crypto';
  * The browser asks for a user name and password (HTTP Basic authentication,
  * sent over HTTPS). No login page, no session, no cookie.
  *
- *   ADMIN_USER           user name, "admin" if unset
- *   ADMIN_PASSWORD_HASH  output of deploy/hash-password.mjs; without it the
- *                        admin area answers 404, as if it did not exist
+ * Where the password (an scrypt hash of it) comes from, first match wins:
+ *   1. ADMIN_PASSWORD_HASH in the server's .env (deploy/set-admin-password.sh)
+ *   2. the website's database, set in the browser through a one-time link
+ *      (deploy/admin-setup-link.sh and /admin/setup, src/lib/admin-setup.ts)
+ * With neither, the admin area only says it is not set up yet.
+ *
+ *   ADMIN_USER  user name, "admin" if unset
  *
  * After 10 wrong attempts from one IP address within 15 minutes, that address
  * gets 429 until the window ends. A correct password is remembered for
  * 15 minutes, so every click does not re-run the (deliberately slow) hash.
  */
 
-const user = process.env.ADMIN_USER?.trim() || 'admin';
-const stored = parseHash(process.env.ADMIN_PASSWORD_HASH?.trim());
+export const adminUser = process.env.ADMIN_USER?.trim() || 'admin';
 
-if (process.env.ADMIN_PASSWORD_HASH && !stored) {
-  console.warn('ADMIN_PASSWORD_HASH is not in the format made by deploy/hash-password.mjs, so /admin stays off.');
+const envHash = process.env.ADMIN_PASSWORD_HASH?.trim() || undefined;
+const fromEnv = parseHash(envHash);
+
+if (envHash && !fromEnv) {
+  console.warn('ADMIN_PASSWORD_HASH is not in the format made by deploy/hash-password.mjs, so it is ignored.');
 }
 
-export const adminConfigured = stored !== undefined;
+/** True when the password is set in .env, which the setup page cannot change. */
+export const passwordSetInEnv = fromEnv !== undefined;
 
 export const isAdminPath = (pathname: string) => pathname === '/admin' || pathname.startsWith('/admin/');
 
@@ -38,13 +46,41 @@ function parseHash(value: string | undefined): Stored | undefined {
   return { N, r, p, salt, key };
 }
 
+/** The current password hash (raw text and parsed), or undefined when none is set. */
+function currentHash(): { raw: string; parsed: Stored } | undefined {
+  if (fromEnv && envHash) return { raw: envHash, parsed: fromEnv };
+  try {
+    const row = getDb().prepare("SELECT value FROM admin_settings WHERE key = 'password_hash'").get() as { value: string } | undefined;
+    const parsed = parseHash(row?.value);
+    return parsed && row ? { raw: row.value, parsed } : undefined;
+  } catch (error) {
+    console.error('admin: could not read the password from the database', error instanceof Error ? error.message : 'unknown error');
+    return undefined;
+  }
+}
+
+export const isAdminConfigured = () => currentHash() !== undefined;
+
+const derive = (password: string, salt: Buffer, length: number, N: number, r: number, p: number) =>
+  new Promise<Buffer>((resolve, reject) =>
+    scrypt(password, salt, length, { N, r, p, maxmem: 64 * 1024 * 1024 }, (error, derived) => (error ? reject(error) : resolve(derived))),
+  );
+
+/** Same format as deploy/hash-password.mjs: scrypt.<N>.<r>.<p>.<salt>.<key> (base64url). */
+export async function hashPassword(password: string): Promise<string> {
+  const [N, r, p] = [16384, 8, 1];
+  const salt = randomBytes(16);
+  const key = await derive(password, salt, 32, N, r, p);
+  return `scrypt.${N}.${r}.${p}.${salt.toString('base64url')}.${key.toString('base64url')}`;
+}
+
 const sha256 = (value: string) => createHash('sha256').update(value).digest();
 const sameText = (a: string, b: string) => timingSafeEqual(sha256(a), sha256(b));
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILURES = 10;
 const failures = new Map<string, { count: number; until: number }>();
-const remembered = new Map<string, number>(); // sha256(Authorization header) -> expiry
+const remembered = new Map<string, number>(); // sha256(Authorization header + current hash) -> expiry
 
 function prune(now: number) {
   for (const [ip, entry] of failures) if (entry.until <= now) failures.delete(ip);
@@ -62,22 +98,19 @@ export async function checkAdmin(authorization: string | null, ip: string): Prom
     return { ok: false, reason: 'limited', retryAfter: Math.ceil((blocked.until - now) / 1000) };
   }
 
+  const stored = currentHash();
   if (stored && authorization?.startsWith('Basic ')) {
-    const cacheKey = sha256(authorization).toString('base64');
+    // Keyed on the hash too, so a new password ends every remembered sign-in.
+    const cacheKey = sha256(`${authorization}\n${stored.raw}`).toString('base64');
     if ((remembered.get(cacheKey) ?? 0) > now) return { ok: true };
 
     const decoded = Buffer.from(authorization.slice(6), 'base64').toString('utf8');
     const colon = decoded.indexOf(':');
     if (colon > 0) {
-      const givenUser = decoded.slice(0, colon);
-      const givenPassword = decoded.slice(colon + 1);
-      const key = await new Promise<Buffer>((resolve, reject) =>
-        scrypt(givenPassword, stored.salt, stored.key.length, { N: stored.N, r: stored.r, p: stored.p, maxmem: 64 * 1024 * 1024 }, (error, derived) =>
-          error ? reject(error) : resolve(derived),
-        ),
-      );
-      const userOk = sameText(givenUser, user);
-      if (timingSafeEqual(key, stored.key) && userOk) {
+      const { N, r, p, salt, key } = stored.parsed;
+      const given = await derive(decoded.slice(colon + 1), salt, key.length, N, r, p);
+      const userOk = sameText(decoded.slice(0, colon), adminUser);
+      if (timingSafeEqual(given, key) && userOk) {
         failures.delete(ip);
         remembered.set(cacheKey, now + WINDOW_MS);
         return { ok: true };
