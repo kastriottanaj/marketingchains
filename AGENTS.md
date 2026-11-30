@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Before committing
+
+After changing the words of any page (including through a component or `src/config/*` value it shows), run `npm run page-dates` and commit `src/config/page-dates.json` with the change. It dates each page in the sitemap; `npm run page-dates -- --check` reports without writing. See "Search engines and AI crawlers" in the README.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

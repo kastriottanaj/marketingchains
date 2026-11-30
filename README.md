@@ -18,6 +18,7 @@ Django was the other option. For this site it would add a second runtime and a s
 | `npm run build` | Production build into `dist/` |
 | `npm start` | Run the built server (`node ./dist/server/entry.mjs`) |
 | `npm run check` | Type-check the project |
+| `npm run page-dates` | Build, then update the day each page last changed its words, which the sitemap gives search engines (`-- --check` only reports). Run it before committing a change to any page's text |
 
 Requires Node.js 22.23.4 or newer.
 
@@ -99,6 +100,12 @@ Set `GA_MEASUREMENT_ID` (the web data stream's `G-…` ID) in the server's `.env
 
 Unset, the site has no banner and no JavaScript, and keeps the stricter policy. Privacy Policy sections 2, 5, 7, 8, and 9 and the commitment on `/about` describe this behaviour, so change them with the code. The code is in [src/lib/analytics.ts](src/lib/analytics.ts), [src/components/CookieConsent.astro](src/components/CookieConsent.astro), and [public/consent.js](public/consent.js).
 
+### Search engines and AI crawlers
+
+- **robots.txt** lets every crawler read the public pages and keeps all of them out of `/admin` and `/api/`. AI crawlers (search, on-request and training, as each company names them) are listed as welcome under the same rules, and `Content-Signal: search=yes, ai-input=yes, ai-train=yes` states that the pages may be indexed, used in AI answers and used for training, on purpose: the company sells search and AI visibility. Only Bytespider is asked to stay out. Search Console may mark the Content-Signal lines "Syntax not understood"; Google ignores them, and that is harmless. Change the policy in `src/lib/seo-files.ts`.
+- **The sitemap** at `/sitemap.xml` (the address in robots.txt and Search Console) is an index of one file per section: `/sitemap-pages.xml` (every top-level page, found automatically), `/sitemap-legal.xml`, and, once they have a published entry, `/sitemap-case-studies.xml` and `/sitemap-blog.xml`. Until then those two answer 404 and the index leaves them out, because their list pages are `noindex`.
+- **Dates (`<lastmod>`)** are only given when they are true, because Google stops trusting a sitemap's dates once it finds wrong ones. The legal pages use their "Last updated" date (`legalPagesUpdated` in `company.ts`); posts and case studies use their frontmatter; every other page uses `src/config/page-dates.json`, which `npm run page-dates` keeps by comparing a fingerprint of the words in each page's `<main>`. **After changing any page's text, run `npm run page-dates` and commit the file with the change.** A page missing from the file gets no date.
+
 ## Where things live
 
 | Path | Purpose |
@@ -115,7 +122,8 @@ Unset, the site has no banner and no JavaScript, and keeps the stricter policy. 
 | [src/styles/global.css](src/styles/global.css) | Colour tokens, typography, shared components, print styles |
 | [src/middleware.ts](src/middleware.ts) | Security headers and CSP |
 | [src/lib/analytics.ts](src/lib/analytics.ts), [src/components/CookieConsent.astro](src/components/CookieConsent.astro), [public/consent.js](public/consent.js) | Google Analytics behind the cookie banner (see "Analytics") |
-| [src/pages/sitemap.xml.ts](src/pages/sitemap.xml.ts), [src/pages/robots.txt.ts](src/pages/robots.txt.ts) | Sitemap and robots.txt for search engines. New top-level pages join the sitemap automatically |
+| [src/lib/seo-files.ts](src/lib/seo-files.ts), [src/pages/robots.txt.ts](src/pages/robots.txt.ts), [src/pages/sitemap.xml.ts](src/pages/sitemap.xml.ts), [src/pages/sitemap-[section].xml.ts](src/pages/sitemap-[section].xml.ts) | robots.txt and the sitemap (see "Search engines and AI crawlers") |
+| [src/config/page-dates.json](src/config/page-dates.json), [scripts/page-dates.mjs](scripts/page-dates.mjs) | The day each page last changed its words, kept by `npm run page-dates` |
 
 ## Before going live
 

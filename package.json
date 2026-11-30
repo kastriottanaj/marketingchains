@@ -13,6 +13,7 @@
     "start": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "page-dates": "astro build && node scripts/page-dates.mjs",
     "astro": "astro"
   },
   "dependencies": {
