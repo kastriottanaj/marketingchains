@@ -1,5 +1,5 @@
 ---
-/** Home page section 04: the intro beside the shared contact form. */
+/** Home page contact section: the intro beside the shared contact form. */
 import ContactForm from './ContactForm.astro';
 import { company } from '../config/company';
 import type { ContactState } from '../lib/contact';
@@ -13,21 +13,22 @@ const email = company.contactEmail;
 
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="container">
-    <p class="section-label"><span>04</span> Contact</p>
-
     <div class="contact__layout">
-      <div class="contact__intro">
-        <h2 id="contact-title">Contact Us</h2>
-        <p>
-          Questions about Visifluent, SEO and web services, or courses and training? Send us a message and we reply within two business days.
-        </p>
-        {
-          email && (
-            <p class="contact__direct">
-              Prefer email? Write to <a href={`mailto:${email}`}>{email}</a>.
-            </p>
-          )
-        }
+      <div>
+        <p class="pill">Contact</p>
+        <div class="contact__intro">
+          <h2 id="contact-title">Contact <span class="contact__accent">Us</span></h2>
+          <p>
+            Questions about Visifluent, SEO and web services, or courses and training? Send us a message and we reply within two business days.
+          </p>
+          {
+            email && (
+              <p class="contact__direct">
+                Prefer email? Write to <a href={`mailto:${email}`}>{email}</a>.
+              </p>
+            )
+          }
+        </div>
       </div>
 
       <ContactForm state={Astro.props.state} action="/#contact" labelledBy="contact-title" />
@@ -41,11 +42,16 @@ const email = company.contactEmail;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     align-items: start;
     gap: clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
   .contact h2 {
-    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+    margin-top: 1.125rem;
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  .contact__accent {
+    color: var(--accent-text);
   }
 
   .contact__intro p {
@@ -55,7 +61,7 @@ const email = company.contactEmail;
     line-height: 1.7;
   }
 
-  .contact__intro .contact__direct {
+  .contact__intro p.contact__direct {
     margin-top: 1rem;
     font-size: 1rem;
   }

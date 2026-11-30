@@ -1,12 +1,33 @@
 ---
+/*
+ * Home page. Layout and section order follow the reference agency structure
+ * (hero, services, team, concept, prices, results, FAQ, contact); the visual
+ * style follows visifluent.com's light theme (Archivo headings, Inter text,
+ * pill labels, two-tone headings, product-style cards).
+ *
+ * Keep word for word (reviewers compare them with the company's applications):
+ * the hero heading and lede, the platform heading and paragraph, both "How We
+ * Operate" statements, the leadership heading and paragraph, the company
+ * record, the contact intro and form. Everything else restates facts already
+ * on /services, /platform, /pricing and /terms, plus the SEO package prices in
+ * src/config/packages.ts. Motion is CSS only (the CSP allows no page scripts)
+ * and is skipped for visitors who ask for reduced motion.
+ */
+import { Image } from 'astro:assets';
+import '../styles/fonts-home.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Base from '../layouts/Base.astro';
 import ContactSection from '../components/ContactSection.astro';
 import FounderCard from '../components/FounderCard.astro';
 import OwnershipChain from '../components/OwnershipChain.astro';
+import founderPhoto from '../assets/kastriot-tanaj.webp';
 import { community, company, founder, product, registeredAddress } from '../config/company';
+import { formatUsd, seoPackages } from '../config/packages';
 import { handleContactForm } from '../lib/contact-form';
+import { listCaseStudies } from '../lib/content';
 
-// ── Contact form (section 04): posts back to this page. ───────────────────
+// ── Contact form: posts back to this page. ────────────────────────────────
 const contact = await handleContactForm(Astro, { path: '/', anchor: 'contact' });
 if (contact instanceof Response) return contact;
 
@@ -39,6 +60,100 @@ const person = {
   worksFor: { '@type': 'Organization', name: company.legalName },
 };
 
+// The results section appears by itself once a case study is published.
+const studies = (await listCaseStudies()).slice(0, 3);
+
+// Search engines and AI assistants Visifluent covers (see /platform).
+const engines = ['Google', 'Bing', 'ChatGPT', 'Perplexity', 'Claude', 'Gemini', 'Google AI Mode'];
+
+// Hero illustration: one example search, with made-up results (labelled as such).
+const aiAnswers = [
+  { engine: 'ChatGPT', status: 'Names you', kind: 'yes' },
+  { engine: 'Perplexity', status: 'Cites you', kind: 'cite' },
+  { engine: 'Claude', status: 'Not mentioned', kind: 'no' },
+  { engine: 'Gemini', status: 'Names you', kind: 'yes' },
+  { engine: 'Google AI Mode', status: 'Cites you', kind: 'cite' },
+];
+
+const services = [
+  {
+    icon: 'search',
+    title: 'SEO',
+    text: 'Get found in Google for the searches that bring you customers.',
+    points: ['Technical SEO and website audits', 'Keyword research and strategy', 'On-page and content optimization', 'Local SEO', 'Rank tracking and monthly reporting'],
+  },
+  {
+    icon: 'sparkle',
+    title: 'AI search visibility (GEO)',
+    text: 'Be named and cited when people ask ChatGPT, Perplexity, Claude, Gemini, and Google AI Mode.',
+    points: ['AI answer monitoring in Visifluent', 'Structured data (Schema.org)', 'Content that AI assistants can quote', 'Brand and authority signals', 'Citation tracking over time'],
+  },
+  {
+    icon: 'browser',
+    title: 'Websites',
+    text: 'Websites designed and built for businesses and private clients.',
+    points: ['Design and development', 'SEO-ready structure from day one', 'Page speed and mobile checks', 'Ownership agreed in your proposal'],
+  },
+];
+
+const moreLinks = [
+  { href: '/services', label: 'Services' },
+  { href: '/platform', label: 'Visifluent platform' },
+  { href: '/training', label: 'Training and courses' },
+  { href: '/pricing', label: 'Pricing and billing' },
+  { href: '/case-studies', label: 'Case studies' },
+  { href: '/about', label: 'About the company' },
+];
+
+// Restates /platform.
+const platformStats = [
+  { value: '5', label: 'AI assistants monitored', detail: 'ChatGPT, Perplexity, Claude, Gemini, and Google AI Mode' },
+  { value: 'Daily', label: 'Google keyword rankings', detail: 'For the keywords you choose, next to your competitors' },
+  { value: 'Read-only', label: 'Data connections', detail: 'Search Console and Analytics are never changed' },
+];
+
+// Restates "How an engagement works" on /services (Terms & Conditions, section 10).
+const steps = [
+  { title: 'Tell us what you need', text: 'Send a message through the form below or by email. We reply within two business days.' },
+  { title: 'Agree on a written proposal', text: 'The scope, fees, timeline, and deliverables are set out in writing before work starts.' },
+  { title: 'Do the work together', text: 'You give us access and accurate information. We keep the non-public information you share confidential.' },
+  { title: 'Deliver, or stop at any time', text: 'Ownership of deliverables is set out in the proposal. Either side can end an engagement by written notice.' },
+];
+
+const pricingNotes = [
+  'Prices in US dollars per month, excluding taxes',
+  'Scope and deliverables confirmed in a written proposal',
+  'Either side can end an engagement by written notice',
+];
+
+const priceList = seoPackages.map((p) => formatUsd(p.price));
+
+const faqs = [
+  {
+    q: 'What does Marketing Chains LLC do?',
+    a: `${company.legalName} provides SEO, website design and development, and related consulting to businesses and private clients. It also owns and operates ${product.name}, its software platform for website audits, keyword rankings, and AI visibility, and is launching training and courses.`,
+  },
+  {
+    q: 'What is AI search visibility (GEO)?',
+    a: `People also get answers from AI assistants such as ChatGPT, Perplexity, Claude, Gemini, and Google AI Mode, not only from Google’s results. AI search visibility, sometimes called GEO, is whether those assistants name or cite your business. ${product.name} monitors how they answer the questions you track.`,
+  },
+  {
+    q: 'How much does SEO cost?',
+    a: `Our monthly SEO packages are ${priceList.slice(0, -1).join(', ')}, and ${priceList.at(-1)} a month, in US dollars and excluding taxes. The scope, fees, timeline, and deliverables of each engagement are agreed in a written proposal before work starts.`,
+  },
+  {
+    q: 'Do you guarantee rankings?',
+    a: 'No. Search rankings, traffic, and revenue depend on factors outside our control, including search engines and AI assistants. We do not guarantee any ranking, traffic, or business result.',
+  },
+  {
+    q: 'Can I stop at any time?',
+    a: 'Yes. Either side can end an engagement by written notice. Unless the proposal says otherwise, prepaid fees for work not yet started are refunded, and fees for completed work are not.',
+  },
+  {
+    q: 'Who bills me?',
+    a: `${company.legalName} sells and bills for everything it offers: ${product.name} subscriptions, SEO and website services, and training and courses. Card payments for ${product.name} plans are processed by Stripe.`,
+  },
+];
 ---
 
 <Base
@@ -46,234 +161,1311 @@ const person = {
   description="Marketing Chains LLC designs, builds, and operates advanced data platforms for search and AI visibility. Sole owner and operator of Visifluent (visifluent.com)."
   path="/"
 >
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, person] })} />
+  <Fragment slot="head">
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, person] })} />
+  </Fragment>
 
-  {/* ───────── 1 · Hero & core mission ───────── */}
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero__layout">
-      <div class="hero__copy">
-        <p class="eyebrow">Corporate overview</p>
-        <h1 id="hero-title">
-          <span class="hero__kicker">Marketing Chains LLC:</span>
-          Building the Future of Search &amp; AI Analytics
-        </h1>
-        <p class="hero__lede">
-          We design, build, and operate advanced data platforms that help modern businesses maximize their visibility across search networks and generative AI engines.
-        </p>
-        <div class="hero__actions no-print">
-          <a class="button" href="#contact">Contact Us</a>
-          <a class="button button--quiet" href={product.url}>
-            Visit Visifluent.com
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M8 7h9v9"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      {/* Entity snapshot: restates facts from src/config/company.ts for a first-glance read. */}
-      <div class="record sheet">
-        <div class="record__head">
-          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#3a8dff"></rect>
-            <g transform="translate(16 16) rotate(-45)" fill="none" stroke="#08111f" stroke-width="2.4">
-              <rect x="-12" y="-4" width="13" height="8" rx="4"></rect>
-              <rect x="-1" y="-4" width="13" height="8" rx="4"></rect>
-            </g>
-          </svg>
-          <p class="caption">Company record</p>
-        </div>
-        <dl>
-          <div>
-            <dt class="caption">Legal entity</dt>
-            <dd>{company.legalName}</dd>
-          </div>
-          <div>
-            <dt class="caption">Registered in</dt>
-            <dd>{company.jurisdiction}</dd>
-          </div>
-          <div>
-            <dt class="caption">Registered address</dt>
-            <dd>{registeredAddress}</dd>
-          </div>
-          <div>
-            <dt class="caption">Flagship product</dt>
-            <dd>{product.name} (<a href={product.url}>{product.domain}</a>)</dd>
-          </div>
-          <div>
-            <dt class="caption">Revenue model</dt>
-            <dd>Subscriptions &amp; services</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  {/* ───────── 2 · Flagship product ───────── */}
-  <section id="platform" class="section platform theme-dark" aria-labelledby="platform-title">
-    <div class="container">
-      <p class="section-label"><span>01</span> Platform</p>
-
-      <div class="platform__layout">
-        <div class="platform__copy">
-          <h2 id="platform-title">Our Flagship Platform: Visifluent</h2>
-          <p>
-            Marketing Chains LLC is the sole owner, developer, and operator of Visifluent (visifluent.com). Visifluent is an all-in-one B2B Software-as-a-Service (SaaS) platform built to audit websites, track daily Google keyword rankings, and monitor brand visibility across top AI search models including ChatGPT, Perplexity, Claude, and Gemini.
+  <div class="home">
+    {/* ───────── Hero ───────── */}
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__layout">
+        <div class="hero__copy">
+          <p class="pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"></path></svg>
+            SEO · Websites · AI search visibility
           </p>
-          <div class="platform__actions">
-            <a class="button" href={product.url}>
-              Visit Visifluent.com
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7"></path>
-                <path d="M8 7h9v9"></path>
-              </svg>
+          <h1 id="hero-title">
+            <span class="hero__kicker">Marketing Chains LLC:</span>
+            Building the Future of <span class="accent hero__accent">Search &amp; AI Analytics</span>
+          </h1>
+          <p class="hero__lede">
+            We design, build, and operate advanced data platforms that help modern businesses maximize their visibility across search networks and generative AI engines.
+          </p>
+          <div class="actions no-print">
+            <a class="button" href="#contact">
+              Contact Us
+              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a class="button button--quiet no-print" href="/platform">Platform overview</a>
+            <a class="button button--quiet" href="#services">Discover services</a>
           </div>
+          <ul class="trust" role="list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+              Work directly with the owner
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg>
+              Registered in {company.jurisdiction}
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              Reply within two business days
+            </li>
+          </ul>
         </div>
 
-        <OwnershipChain />
+        {/* An illustration of what is measured. Made-up numbers, labelled as such. */}
+        <figure class="snapshot" aria-labelledby="snapshot-caption">
+          <div class="snapshot__frame">
+            <div class="snapshot__card">
+              <div class="snapshot__bar">
+                <span class="snapshot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="snapshot__title">Visibility snapshot</span>
+                <span class="snapshot__badge">Example data</span>
+              </div>
+
+              <p class="snapshot__query">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                family dentist austin
+              </p>
+
+              <div class="snapshot__block">
+                <p class="snapshot__label">Google results</p>
+                <dl class="snapshot__rows">
+                  <div>
+                    <dt>Your position</dt>
+                    <dd><span class="tag tag--yes">#4</span> <span class="snapshot__up">↑ 2 this week</span></dd>
+                  </div>
+                  <div>
+                    <dt>Page that ranks</dt>
+                    <dd>/family-dentistry</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="snapshot__block">
+                <p class="snapshot__label">AI answers</p>
+                <ul class="snapshot__ai" role="list">
+                  {
+                    aiAnswers.map((row) => (
+                      <li>
+                        <span>{row.engine}</span>
+                        <span class={`tag tag--${row.kind}`}>{row.status}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <p class="float float--top" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"></path></svg>
+              Google + 5 AI assistants
+            </p>
+            <p class="float float--bottom" aria-hidden="true">
+              <span class="float__icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>
+              </span>
+              <span>
+                <span class="float__caption">Moved up</span>
+                <span class="float__text">family dentist austin, #6 to #4</span>
+              </span>
+            </p>
+          </div>
+          <figcaption id="snapshot-caption">An example search with made-up results.</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
 
-  {/* ───────── 3 · Business & monetization model ───────── */}
-  <section id="how-we-operate" class="section operate" aria-labelledby="operate-title">
-    <div class="container">
-      <p class="section-label"><span>02</span> Operations</p>
-
-      <div class="operate__layout">
-        <h2 id="operate-title">How We Operate</h2>
-
-        <ul class="operate__list" role="list">
-          <li>
-            <div class="operate__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
-              </svg>
-            </div>
-            <p>
-              <strong>B2B SaaS Delivery:</strong> Our entity provides instant cloud-based software tools directly to business clients globally.
-            </p>
-          </li>
-          <li>
-            <div class="operate__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 1l4 4-4 4"></path>
-                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                <path d="M7 23l-4-4 4-4"></path>
-                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-              </svg>
-            </div>
-            <p>
-              <strong>Transparent Monetization:</strong> Marketing Chains LLC generates revenue through transparent, recurring monthly and annual software subscription models, and through SEO and website services, with training and courses ({community.name} on Skool) launching soon. Marketing Chains LLC sells and bills for all of them.
-            </p>
-          </li>
+      <div class="container engines">
+        <p>Visibility across the search engines and AI assistants your customers use</p>
+        <ul role="list">
+          {engines.map((engine) => <li>{engine}</li>)}
         </ul>
       </div>
+    </section>
 
-      <ul class="more-links no-print" role="list">
-        <li><a href="/services">Our services <span aria-hidden="true">→</span></a></li>
-        <li><a href="/training">Training and courses <span aria-hidden="true">→</span></a></li>
-        <li><a href="/pricing">Pricing and billing <span aria-hidden="true">→</span></a></li>
-        <li><a href="/about">About the company <span aria-hidden="true">→</span></a></li>
-      </ul>
-    </div>
-  </section>
+    {/* ───────── Services ───────── */}
+    <section id="services" class="section band-white" aria-labelledby="services-title">
+      <div class="container">
+        <div class="head reveal">
+          <p class="pill">Our services</p>
+          <h2 id="services-title">Found in Google. <span class="accent">Named by AI.</span></h2>
+          <p>SEO, AI search visibility, and websites, from the company that builds {product.name}. Whether people search or ask an AI assistant, we work on both.</p>
+        </div>
 
-  {/* ───────── 4 · Leadership ───────── */}
-  <section id="leadership" class="section leadership" aria-labelledby="leadership-title">
-    <div class="container">
-      <p class="section-label"><span>03</span> Leadership</p>
+        <ul class="services stagger" role="list">
+          {
+            services.map((service) => (
+              <li class="service">
+                <span class="icon-tile" aria-hidden="true">
+                  {service.icon === 'search' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                  )}
+                  {service.icon === 'sparkle' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z" /><path d="M18 14v6M15 17h6" /></svg>
+                  )}
+                  {service.icon === 'browser' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" /></svg>
+                  )}
+                </span>
+                <h3>{service.title}</h3>
+                <p class="service__text">{service.text}</p>
+                <ul class="checks" role="list">
+                  {service.points.map((point) => (
+                    <li>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
 
-      <div class="leadership__layout">
-        <div class="leadership__copy">
-          <h2 id="leadership-title">Who runs the company</h2>
-          <p>
+        <nav class="link-row no-print" aria-label="More about Marketing Chains LLC">
+          <ul role="list">
+            {moreLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </nav>
+        <p class="center no-print">
+          <a class="button" href="/services">
+            Discover all services
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    {/* ───────── Flagship product ───────── */}
+    <section id="platform" class="section" aria-labelledby="platform-title">
+      <div class="container">
+        <div class="split">
+          <div class="platform__copy">
+            <p class="pill">Our platform</p>
+            <h2 id="platform-title">Our Flagship Platform: <span class="accent">Visifluent</span></h2>
+            <p class="platform__text">
+              Marketing Chains LLC is the sole owner, developer, and operator of Visifluent (visifluent.com). Visifluent is an all-in-one B2B Software-as-a-Service (SaaS) platform built to audit websites, track daily Google keyword rankings, and monitor brand visibility across top AI search models including ChatGPT, Perplexity, Claude, and Gemini.
+            </p>
+            <div class="actions">
+              <a class="button" href={product.url}>
+                Visit Visifluent.com
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </a>
+              <a class="button button--quiet no-print" href="/platform">Platform overview</a>
+            </div>
+          </div>
+
+          <OwnershipChain />
+        </div>
+
+        <ul class="stats stagger" role="list">
+          {
+            platformStats.map((stat) => (
+              <li>
+                <p class="stats__value">{stat.value}</p>
+                <p class="stats__label">{stat.label}</p>
+                <p class="stats__detail">{stat.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    {/* ───────── Leadership ───────── */}
+    <section id="leadership" class="section band-white" aria-labelledby="leadership-title">
+      <div class="container">
+        <div class="head reveal">
+          <p class="pill">Leadership</p>
+          <h2 id="leadership-title">Who runs <span class="accent">the company</span></h2>
+          <p class="leadership__copy">
             {founder.name} owns and runs {company.legalName}, a company registered in {company.jurisdiction}, and built {product.name} ({product.domain}), the platform that {company.legalName} owns and operates. {founder.name} does SEO and builds websites.
           </p>
         </div>
 
-        <FounderCard />
-      </div>
-    </div>
-  </section>
+        <div class="founder reveal">
+          <div class="founder__copy">
+            <figure class="founder__quote">
+              <blockquote>
+                <p>“I built {product.name} so anyone with a website can see where they stand in Google and in AI answers, and know <span class="accent">what to fix first</span>.”</p>
+              </blockquote>
+              <figcaption><strong>{founder.name}</strong>, Founder of {product.name}</figcaption>
+            </figure>
+            <FounderCard />
+          </div>
 
-  {/* ───────── 5 · Contact ───────── */}
-  <ContactSection state={contact} />
+          <div class="founder__media">
+            <svg class="founder__arc" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <path pathLength="1" d="M40 330C60 170 170 70 330 60"></path>
+              <path pathLength="1" d="M300 34l34 26-30 32"></path>
+            </svg>
+            <Image
+              src={founderPhoto}
+              alt={founder.name}
+              widths={[360, 540, 720, 1080]}
+              sizes="(min-width: 64rem) 30rem, 90vw"
+              loading="eager"
+              fetchpriority="low"
+              class="founder__photo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ───────── How an engagement works ───────── */}
+    <section id="process" class="section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="head reveal">
+          <p class="pill">How we work</p>
+          <h2 id="process-title">How an engagement <span class="accent">works</span></h2>
+          <p>Four steps, the same for every SEO, website, or consulting engagement, as set out in section 10 of our <a href="/terms#seo-and-website-services-consulting">Terms &amp; Conditions</a>.</p>
+        </div>
+
+        <ol class="steps stagger" role="list">
+          {
+            steps.map((step, i) => (
+              <li>
+                <span class="steps__number" aria-hidden="true">{i + 1}</span>
+                <div class="steps__card">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    {/* ───────── Prices ───────── */}
+    <section id="pricing" class="section band-white" aria-labelledby="pricing-title">
+      <div class="container split split--pricing">
+        <div class="pricing__copy reveal">
+          <p class="pill">Prices</p>
+          <h2 id="pricing-title">SEO packages, <span class="accent">in US dollars.</span></h2>
+          <p class="pricing__intro">
+            Three monthly SEO packages. Each one is confirmed in a written proposal that sets out its scope, timeline, and deliverables before work starts.
+          </p>
+          <ul class="checks checks--large" role="list">
+            {
+              pricingNotes.map((note) => (
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>
+                  {note}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="actions no-print">
+            <a class="button" href="#contact">
+              Request a proposal
+              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="button button--quiet" href="/pricing">Pricing and billing</a>
+          </div>
+        </div>
+
+        <ul class="packages stagger" role="list">
+          {
+            seoPackages.map((pkg) => (
+              <li class:list={['package', pkg.recommended && 'package--recommended']}>
+                <div class="package__head">
+                  <h3>{pkg.name}</h3>
+                  {pkg.recommended && <span class="package__badge">Recommended</span>}
+                </div>
+                <p class="package__price">
+                  <span class="package__amount">{formatUsd(pkg.price)}</span>
+                  <span class="package__period">/month</span>
+                </p>
+                <p class="package__summary">{pkg.summary}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    {/* ───────── Business & monetization model ───────── */}
+    <section id="how-we-operate" class="section" aria-labelledby="operate-title">
+      <div class="container split split--operate">
+        <div>
+          <p class="pill">Operations</p>
+          <h2 id="operate-title">How We <span class="accent">Operate</span></h2>
+
+          <ul class="operate__list" role="list">
+            <li>
+              <div class="icon-tile" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+              </div>
+              <p>
+                <strong>B2B SaaS Delivery:</strong> Our entity provides instant cloud-based software tools directly to business clients globally.
+              </p>
+            </li>
+            <li>
+              <div class="icon-tile" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 1l4 4-4 4"></path>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <path d="M7 23l-4-4 4-4"></path>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+              <p>
+                <strong>Transparent Monetization:</strong> Marketing Chains LLC generates revenue through transparent, recurring monthly and annual software subscription models, and through SEO and website services, with training and courses ({community.name} on Skool) launching soon. Marketing Chains LLC sells and bills for all of them.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        {/* Entity snapshot: restates facts from src/config/company.ts for a first-glance read. */}
+        <div class="record">
+          <div class="record__head">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#3a8dff"></rect>
+              <g transform="translate(16 16) rotate(-45)" fill="none" stroke="#08111f" stroke-width="2.4">
+                <rect x="-12" y="-4" width="13" height="8" rx="4"></rect>
+                <rect x="-1" y="-4" width="13" height="8" rx="4"></rect>
+              </g>
+            </svg>
+            <p class="record__title">Company record</p>
+          </div>
+          <dl>
+            <div>
+              <dt>Legal entity</dt>
+              <dd>{company.legalName}</dd>
+            </div>
+            <div>
+              <dt>Registered in</dt>
+              <dd>{company.jurisdiction}</dd>
+            </div>
+            <div>
+              <dt>Registered address</dt>
+              <dd>{registeredAddress}</dd>
+            </div>
+            <div>
+              <dt>Flagship product</dt>
+              <dd>{product.name} (<a href={product.url}>{product.domain}</a>)</dd>
+            </div>
+            <div>
+              <dt>Revenue model</dt>
+              <dd>Subscriptions &amp; services</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    {/* ───────── Results: only once a case study is published ───────── */}
+    {
+      studies.length > 0 && (
+        <section id="results" class="section band-white" aria-labelledby="results-title">
+          <div class="container">
+            <div class="head reveal">
+              <p class="pill">Results</p>
+              <h2 id="results-title">
+                Documented <span class="accent">results</span>
+              </h2>
+              <p>Case studies with the starting point, the work done, and the numbers, each with its source.</p>
+            </div>
+            <ul class="studies stagger" role="list">
+              {studies.map((study) => {
+                const headline = study.data.results[0];
+                return (
+                  <li class="study">
+                    <p class="study__client">{study.data.client}</p>
+                    <p class="study__value">{headline.value}</p>
+                    <p class="study__label">{headline.label}</p>
+                    <p class="study__source">
+                      {headline.source}, {study.data.period}
+                    </p>
+                    <ul class="study__tags" role="list" aria-label="Services">
+                      {study.data.services.map((service) => (
+                        <li>{service}</li>
+                      ))}
+                    </ul>
+                    <a class="study__link" href={`/case-studies/${study.id}`}>
+                      Read the case study<span class="visually-hidden">: {study.data.title}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="center no-print">
+              <a class="button" href="/case-studies">
+                View all case studies
+              </a>
+            </p>
+          </div>
+        </section>
+      )
+    }
+
+    {/* ───────── FAQ ───────── */}
+    <section id="faq" class="section band-white" aria-labelledby="faq-title">
+      <div class="container split split--faq">
+        <div class="reveal">
+          <p class="pill">FAQ</p>
+          <h2 id="faq-title">Questions, <span class="accent">answered.</span></h2>
+          <p class="faq__intro">Anything else? Ask us below and we reply within two business days.</p>
+          <p class="faq__more no-print"><a href="/pricing#faq-title">Billing questions <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="faq">
+          {
+            faqs.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* ───────── Contact ───────── */}
+    <ContactSection state={contact} />
+  </div>
 </Base>
 
 <style>
-  /* ───── Hero ───── */
+  /* ═════════════ Design tokens for this page ═════════════ */
+  .home {
+    --font-display: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    /* Small labels are uppercase sans here, as on visifluent.com. */
+    --font-mono: var(--font-sans);
+    --blue-50: #eef4ff;
+    --blue-100: #dce8fd;
+    --green-700: #13753a;
+    --green-50: #e6f4ec;
+    --grey-chip: #eceae4;
+    --shadow-card: 0 1px 2px rgb(11 23 40 / 0.04), 0 12px 32px -18px rgb(11 23 40 / 0.18);
+    --shadow-lift: 0 2px 4px rgb(11 23 40 / 0.05), 0 24px 48px -24px rgb(11 23 40 / 0.28);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: var(--font-sans);
+  }
+
+  .home :global(h1),
+  .home :global(h2),
+  .home :global(h3) {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .accent {
+    color: var(--blue-700);
+  }
+
+  .center {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .button .arrow {
+    transition: transform 0.15s ease;
+  }
+
+  .button:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Centered section heading block (the .pill label is in global.css). */
+  .head {
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .head h2,
+  .split h2 {
+    margin-top: 1.125rem;
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  .head > p:not(.pill) {
+    margin-top: 1.125rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .head a {
+    color: var(--accent-text);
+  }
+
+  .band-white {
+    border-block: 1px solid var(--line);
+    background: var(--sheet);
+  }
+
+  .band-white + .band-white {
+    border-top: 0;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  .icon-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--blue-50);
+    color: var(--blue-700);
+  }
+
+  .checks {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .checks svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--blue-700);
+  }
+
+  /* ═════════════ Hero ═════════════ */
   .hero {
     position: relative;
     isolation: isolate;
     overflow: clip;
     background:
-      radial-gradient(44rem 30rem at 92% -10%, rgb(58 141 255 / 0.12), transparent 65%),
+      radial-gradient(38rem 26rem at 88% 8%, rgb(58 141 255 / 0.16), transparent 70%),
+      radial-gradient(30rem 22rem at 6% 0%, rgb(110 214 190 / 0.14), transparent 70%),
+      radial-gradient(34rem 20rem at 0% 100%, rgb(255 170 170 / 0.12), transparent 70%),
       var(--paper);
   }
 
-  /* Faint ledger lines that fade out towards the edges. */
+  /* Faint grid lines that fade out towards the edges. */
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
     background-image:
-      linear-gradient(to right, rgb(11 23 40 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(11 23 40 / 0.045) 1px, transparent 1px);
-    background-position: center top;
-    background-size: 4rem 4rem;
-    -webkit-mask-image: radial-gradient(70% 85% at 80% 20%, #000 0%, transparent 100%);
-    mask-image: radial-gradient(70% 85% at 80% 20%, #000 0%, transparent 100%);
+      linear-gradient(to right, rgb(11 23 40 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 23 40 / 0.05) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    -webkit-mask-image: radial-gradient(60% 70% at 70% 30%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(60% 70% at 70% 30%, #000 0%, transparent 100%);
   }
 
   .hero__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
-    gap: clamp(2.5rem, 6vw, 6rem);
-    padding-block: clamp(3.5rem, 9vw, 7.5rem);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 3.5rem);
   }
 
   h1 {
     margin-top: 1.5rem;
-    font-size: clamp(2.6rem, 1.4rem + 4vw, 4.75rem);
-    font-weight: 540;
-    line-height: 1.03;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.375rem, 1.5rem + 2.9vw, 3.625rem);
+    line-height: 1.04;
   }
 
-  /* The company name leads the headline as a smaller sans-serif line. */
   .hero__kicker {
     display: block;
-    margin-bottom: 0.55em;
-    color: var(--accent-text);
+    margin-bottom: 0.6em;
+    color: var(--text-muted);
     font-family: var(--font-sans);
-    font-size: 0.4em;
+    font-size: max(1rem, 0.32em);
     font-weight: 600;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
+  }
+
+  .hero__accent {
+    display: block;
   }
 
   .hero__lede {
-    max-width: 38rem;
-    margin-top: 1.75rem;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
     line-height: 1.6;
   }
 
-  .hero__actions {
+  .trust {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2.25rem;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
   }
 
-  /* Company record card */
+  .trust li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .trust svg {
+    flex: none;
+    color: var(--blue-700);
+  }
+
+  /* ── Hero illustration ── */
+  .snapshot {
+    position: relative;
+    max-width: 28rem;
+    margin-inline: auto;
+    padding-top: 1.25rem;
+  }
+
+  .snapshot__frame {
+    position: relative;
+  }
+
+  .snapshot::before {
+    content: '';
+    position: absolute;
+    inset: 10% -8% 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(58 141 255 / 0.22), transparent);
+    filter: blur(8px);
+  }
+
+  .snapshot__card {
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
+    background: var(--sheet);
+    box-shadow: var(--shadow-lift);
+    font-size: 0.875rem;
+  }
+
+  .snapshot__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .snapshot__dots {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .snapshot__dots i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+
+  .snapshot__title {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .snapshot__badge {
+    margin-inline-start: auto;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--grey-chip);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .snapshot__query {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 1rem 0;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid var(--blue-500);
+    border-radius: 0.625rem;
+    box-shadow: 0 0 0 4px rgb(58 141 255 / 0.14);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .snapshot__query svg {
+    color: var(--blue-700);
+  }
+
+  .snapshot__block {
+    margin: 1rem 1rem 0;
+    padding-bottom: 0.25rem;
+  }
+
+  .snapshot__block + .snapshot__block {
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .snapshot__block:last-child {
+    padding-bottom: 1rem;
+  }
+
+  .snapshot__label {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+
+  .snapshot__rows > div,
+  .snapshot__ai li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.4rem;
+  }
+
+  .snapshot__rows {
+    margin-top: 0.375rem;
+  }
+
+  .snapshot__rows dt {
+    color: var(--text-muted);
+  }
+
+  .snapshot__rows dd {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .snapshot__up {
+    margin-inline-start: 0.25rem;
+    color: var(--green-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .snapshot__ai {
+    margin-top: 0.375rem;
+  }
+
+  .snapshot__ai li + li {
+    border-top: 1px dashed var(--line);
+  }
+
+  .snapshot__ai li > span:first-child {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.125rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .tag--yes {
+    background: var(--green-50);
+    color: var(--green-700);
+  }
+
+  .tag--cite {
+    background: var(--blue-50);
+    color: var(--blue-800);
+  }
+
+  .tag--no {
+    background: var(--grey-chip);
+    color: var(--ink-muted);
+  }
+
+  .float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--sheet);
+    box-shadow: var(--shadow-lift);
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .float--top {
+    inset-block-start: -1.25rem;
+    inset-inline-start: -1.75rem;
+    border-radius: 999px;
+  }
+
+  .float--top svg {
+    color: var(--blue-700);
+  }
+
+  .float--bottom {
+    inset-block-end: -1.75rem;
+    inset-inline-end: -2.25rem;
+    padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+  }
+
+  .float__icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--green-50);
+    color: var(--green-700);
+  }
+
+  .float__caption {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .float__text {
+    display: block;
+  }
+
+  .snapshot figcaption {
+    margin-top: 2.75rem;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  /* ── Engines strip ── */
+  .engines {
+    padding-block: 1.75rem clamp(2.5rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .engines p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .engines ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .engines li {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.75);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* ═════════════ Services ═════════════ */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .service {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out),
+      border-color 0.25s;
+  }
+
+  .service:hover {
+    border-color: rgb(27 92 196 / 0.35);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-4px);
+  }
+
+  .service h3 {
+    margin-top: 1.25rem;
+    font-size: 1.375rem;
+  }
+
+  .service__text {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .service .checks {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .link-row ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.75rem;
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .link-row a {
+    color: var(--text-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .link-row a:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+
+  /* ═════════════ Platform ═════════════ */
+  .platform__text {
+    max-width: 38rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    border-block: 1px solid var(--line);
+  }
+
+  .stats li {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+
+  .stats li + li {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .stats__value {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .stats__label {
+    margin-top: 0.375rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .stats__detail {
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  /* ═════════════ Leadership ═════════════ */
+  .founder {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: linear-gradient(150deg, var(--paper) 0%, var(--sheet) 70%);
+  }
+
+  .founder__quote blockquote p {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .founder__quote figcaption {
+    margin-top: 1rem;
+    color: var(--text-muted);
+  }
+
+  .founder__quote figcaption strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .founder__copy :global(.profile) {
+    margin-top: 1.75rem;
+  }
+
+  .founder__media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 22rem;
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(80% 60% at 70% 30%, rgb(58 141 255 / 0.28), transparent 70%),
+      linear-gradient(160deg, var(--blue-100), var(--blue-50));
+  }
+
+  .founder__arc {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    stroke: var(--blue-500);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.55;
+    view-timeline: --arc;
+  }
+
+  .founder__media :global(.founder__photo) {
+    width: min(100%, 28rem);
+    height: auto;
+    margin-top: 2rem;
+  }
+
+  /* ═════════════ Process ═════════════ */
+  .steps {
+    --gap: 1.25rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    view-timeline: --steps;
+  }
+
+  /* The thread between the numbers: grey track, blue progress on top. */
+  .steps::before,
+  .steps::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(1.25rem - 1px);
+    inset-inline: calc((100% - 3 * var(--gap)) / 8);
+    height: 2px;
+    background: var(--rule);
+  }
+
+  .steps::after {
+    background: var(--blue-700);
+    transform-origin: left center;
+  }
+
+  .steps li {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .steps__number {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--blue-700);
+    box-shadow: 0 0 0 6px var(--paper);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+
+  .steps__card {
+    flex: 1;
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
+  }
+
+  .steps h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .steps p {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  /* ═════════════ Prices ═════════════ */
+  .split--pricing {
+    align-items: start;
+  }
+
+  .pricing__intro {
+    max-width: 32rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .checks--large {
+    margin-top: 1.5rem;
+  }
+
+  .checks--large li {
+    font-size: 1rem;
+  }
+
+  .packages {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .package {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
+  }
+
+  .package:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateX(-4px);
+  }
+
+  .package--recommended {
+    border: 2px solid var(--blue-700);
+    background: linear-gradient(135deg, var(--blue-50), var(--sheet) 60%);
+  }
+
+  .package__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .package h3 {
+    font-size: 1.375rem;
+  }
+
+  .package__badge {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--blue-700);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .package__price {
+    grid-row: span 2;
+    color: var(--text);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .package__amount {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .package__period {
+    margin-inline-start: 0.125rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .package__summary {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* ═════════════ How we operate ═════════════ */
+  .split--operate {
+    align-items: start;
+  }
+
+  .operate__list {
+    margin-top: 2rem;
+  }
+
+  .operate__list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .operate__list p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .operate__list strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+
   .record {
     padding: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
   }
 
   .record__head {
@@ -287,173 +1479,501 @@ const person = {
     flex: none;
   }
 
-  .record__head .caption {
+  .record__title {
     color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
   }
 
   .record dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
     padding-block: 0.875rem;
     border-top: 1px solid var(--line);
   }
 
+  .record dt {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
   .record dd {
-    margin-top: 0.25rem;
     color: var(--text);
-    font-weight: 500;
-    line-height: 1.45;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: right;
   }
 
   .record a {
     color: var(--accent-text);
   }
 
-  /* ───── Flagship product ───── */
-  .platform {
-    background:
-      radial-gradient(46rem 28rem at 100% 0%, rgb(58 141 255 / 0.16), transparent 62%),
-      linear-gradient(160deg, var(--navy-900), var(--navy-950));
-  }
-
-  .platform__layout {
+  /* ═════════════ Results ═════════════ */
+  .studies {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: start;
-    gap: clamp(2.5rem, 6vw, 6rem);
-    margin-top: clamp(2rem, 4vw, 3rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
 
-  .platform h2 {
-    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
-  }
-
-  .platform__copy p {
-    max-width: 38rem;
-    margin-top: 1.5rem;
-    font-size: 1.1875rem;
-    line-height: 1.7;
-  }
-
-  .platform__actions {
+  .study {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2.25rem;
+    flex-direction: column;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
   }
 
-  /* ───── How we operate ───── */
-  .operate__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-    align-items: start;
-    gap: clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(2rem, 4vw, 3rem);
+  .study:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-4px);
   }
 
-  .operate h2 {
-    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  .study__client {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
   }
 
-  .operate__list li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-block: 2rem;
-    border-top: 1px solid var(--line);
+  .study__value {
+    margin-top: 0.5rem;
+    color: var(--blue-700);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
   }
 
-  .operate__list li:first-child {
-    padding-top: 0.25rem;
-    border-top: 0;
-  }
-
-  .operate__icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.75rem;
-    background: var(--navy-900);
-    color: var(--blue-400);
-  }
-
-  .operate__list p {
-    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
-    line-height: 1.6;
-  }
-
-  .operate__list strong {
+  .study__label {
+    margin-top: 0.375rem;
     color: var(--text);
-    font-weight: 600;
+    font-weight: 500;
   }
 
-  .more-links {
+  .study__source {
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .study__tags {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.5rem 2rem;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    gap: 0.375rem;
+    margin-top: 1rem;
   }
 
-  .more-links a {
+  .study__tags li {
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.375rem;
+    background: var(--grey-chip);
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .study__link {
+    margin-top: auto;
+    padding-top: 1.25rem;
     color: var(--accent-text);
     font-weight: 600;
     text-decoration: none;
   }
 
-  .more-links a:hover {
+  /* The whole card is clickable through the link. */
+  .study__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .study__link:hover {
     text-decoration: underline;
   }
 
-  /* ───── Leadership ───── */
-  .leadership {
-    border-block: 1px solid var(--line);
-    background: var(--paper-deep);
+  /* ═════════════ FAQ ═════════════ */
+  .split--faq {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
   }
 
-  .leadership__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  .faq__intro {
+    max-width: 22rem;
+    margin-top: 1.125rem;
+    font-size: 1.0625rem;
+  }
+
+  .faq__more {
+    margin-top: 1.25rem;
+  }
+
+  .faq__more a {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .faq__more a:hover {
+    text-decoration: underline;
+  }
+
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq details:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq summary {
+    display: flex;
     align-items: center;
-    gap: clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(2rem, 4vw, 3rem);
+    gap: 0.875rem;
+    padding-block: 1.25rem;
+    color: var(--text);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
   }
 
-  .leadership h2 {
-    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  .faq summary::-webkit-details-marker {
+    display: none;
   }
 
-  .leadership__copy p {
-    max-width: 36rem;
-    margin-top: 1.5rem;
-    font-size: 1.1875rem;
-    line-height: 1.7;
+  /* A plus sign before the question that turns into a cross when open. */
+  .faq summary::before {
+    content: '';
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background:
+      linear-gradient(currentColor, currentColor) center / 0.625rem 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 0.625rem no-repeat,
+      var(--blue-50);
+    color: var(--blue-700);
   }
 
-  /* ───── Responsive ───── */
+  .faq details[open] > summary::before {
+    rotate: 45deg;
+  }
+
+  .faq summary:hover {
+    color: var(--accent-text);
+  }
+
+  .faq details > p {
+    padding: 0 0 1.25rem 2.375rem;
+    max-width: 42rem;
+  }
+
+  /* Open and close smoothly where the browser can size to "auto". */
+  .faq details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .faq details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  /* ═════════════ Responsive ═════════════ */
   @media (max-width: 64rem) {
     .hero__layout,
-    .platform__layout {
+    .split,
+    .split--faq,
+    .founder {
       grid-template-columns: 1fr;
     }
 
-    .record {
+    .snapshot {
+      width: 100%;
+    }
+
+    .services {
+      grid-template-columns: 1fr;
       max-width: 36rem;
+      margin-inline: auto;
+    }
+
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+
+    .steps::before,
+    .steps::after {
+      display: none;
+    }
+
+    /* Photo first when stacked, so the card opens with a face, not a list. */
+    .founder__media {
+      order: -1;
+      min-height: 0;
+      max-width: 30rem;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .founder__media :global(.founder__photo) {
+      width: min(80%, 22rem);
     }
   }
 
-  @media (max-width: 56rem) {
-    .operate__layout,
-    .leadership__layout {
+  @media (max-width: 40rem) {
+    .stats {
       grid-template-columns: 1fr;
     }
-  }
 
-  @media (max-width: 30rem) {
+    .stats li + li {
+      border-inline-start: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .float--top {
+      inset-inline-start: -0.5rem;
+    }
+
+    .float--bottom {
+      inset-inline-end: -0.5rem;
+    }
+
+    .package {
+      grid-template-columns: 1fr;
+    }
+
+    .package__price {
+      grid-row: auto;
+      text-align: left;
+    }
+
     .operate__list li {
       grid-template-columns: 1fr;
       gap: 1rem;
+    }
+
+    .record dl > div {
+      display: block;
+    }
+
+    .record dd {
+      margin-top: 0.25rem;
+      text-align: left;
+    }
+  }
+
+  /* ═════════════ Motion ═════════════
+   * Kept small and quiet: the hero illustration settles in once, sections
+   * rise as they scroll into view, the process thread and the founder arc
+   * draw themselves, cards lift on hover, and FAQ answers slide open.
+   * Nothing loops. The hero text itself never animates, so it is crisp at
+   * first paint and in screenshots. Visitors who ask for reduced motion get
+   * a static page; browsers without scroll-driven animations show
+   * everything in its final state.
+   */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .snapshot__card {
+      animation: rise 0.8s var(--ease-out) 0.1s backwards;
+    }
+
+    .snapshot__ai .tag {
+      animation: pop 0.45s var(--ease-out) backwards;
+    }
+
+    .snapshot__ai li:nth-child(1) .tag { animation-delay: 0.5s; }
+    .snapshot__ai li:nth-child(2) .tag { animation-delay: 0.6s; }
+    .snapshot__ai li:nth-child(3) .tag { animation-delay: 0.7s; }
+    .snapshot__ai li:nth-child(4) .tag { animation-delay: 0.8s; }
+    .snapshot__ai li:nth-child(5) .tag { animation-delay: 0.9s; }
+
+    .float--top {
+      animation: pop 0.5s var(--ease-out) 0.75s backwards;
+    }
+
+    .float--bottom {
+      animation: pop 0.5s var(--ease-out) 1s backwards;
+    }
+
+    .faq summary::before {
+      transition: rotate 0.25s var(--ease-out);
+    }
+
+    .faq details::details-content {
+      transition:
+        block-size 0.3s var(--ease-out),
+        content-visibility 0.3s allow-discrete;
+    }
+
+    /*
+     * Scroll-driven effects use `forwards`, never `backwards`/`both`: an
+     * element is only hidden while it is actually entering the screen.
+     * Before that it renders normally, so a full-page screenshot (taken
+     * without scrolling, as review tools do) shows every section. Each effect
+     * starts at "entry 0%", the moment the element's edge reaches the bottom
+     * of the screen, so the switch to the hidden state is never seen. The
+     * stagger is built into the keyframes for the same reason.
+     *
+     * Longhands only, never the `animation` shorthand: the build's CSS
+     * minifier folds a shorthand plus `animation-timeline` into
+     * `animation: … view()`, which browsers reject, and the effect is lost.
+     */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .reveal,
+      .stagger > li,
+      .steps::after,
+      .founder__arc path {
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+      }
+
+      .reveal,
+      .stagger > li {
+        animation-name: reveal;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+
+      .stagger > li:nth-child(2) { animation-name: reveal-2; }
+      .stagger > li:nth-child(3) { animation-name: reveal-3; }
+      .stagger > li:nth-child(4) { animation-name: reveal-4; }
+
+      .steps::after {
+        animation-name: grow-x;
+        animation-timeline: --steps;
+        animation-range: entry 0% cover 50%;
+      }
+
+      .founder__arc path {
+        stroke-dasharray: 1;
+        animation-name: draw;
+        animation-timeline: --arc;
+        animation-range: entry 0% cover 55%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button:hover .arrow,
+    .service:hover,
+    .package:hover,
+    .study:hover {
+      transform: none;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /* The same rise, starting a little later: the 2nd, 3rd and 4th card of a row. */
+  @keyframes reveal-2 {
+    0%,
+    15% {
+      opacity: 0;
+      translate: 0 28px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @keyframes reveal-3 {
+    0%,
+    28% {
+      opacity: 0;
+      translate: 0 28px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @keyframes reveal-4 {
+    0%,
+    40% {
+      opacity: 0;
+      translate: 0 28px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ═════════════ Print ═════════════ */
+  @media print {
+    .snapshot,
+    .engines,
+    .founder__media {
+      display: none;
+    }
+
+    .hero__layout,
+    .split,
+    .founder {
+      grid-template-columns: 1fr;
+    }
+
+    .faq details > p {
+      padding-left: 0;
     }
   }
 </style>
