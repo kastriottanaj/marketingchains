@@ -1,0 +1,130 @@
+---
+/**
+ * The paid membership tiers of the Skool community, with their prices and
+ * benefits as set on Skool (src/config/company.ts). Used on /pricing and
+ * /training. The note restates the training terms in /refund.
+ */
+import { community } from '../config/company';
+import { formatUsd } from '../config/packages';
+---
+
+<ul class="tiers" role="list">
+  {
+    community.tiers.map((tier) => (
+      <li class="tier sheet">
+        <h3>{tier.name}</h3>
+        <p class="tier__price">
+          <span class="tier__amount">{formatUsd(tier.monthlyUsd)}</span>
+          <span class="tier__period">/month</span>
+        </p>
+        <p class="tier__yearly">or {formatUsd(tier.yearlyUsd)} a year</p>
+        <ul class="tier__benefits" role="list">
+          {tier.benefits.map((benefit) => (
+            <li>{benefit}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>
+
+<div class="tiers__foot">
+  <p>
+    Prices in US dollars, paid by credit card through Skool. Paying yearly costs the same as 10 months. If you ask us within 14 days of your first payment, we refund that payment in full.
+  </p>
+  <a class="button no-print" href={community.url}>
+    Join on Skool
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7"></path>
+      <path d="M8 7h9v9"></path>
+    </svg>
+  </a>
+</div>
+
+<style>
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .tier {
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .tier h3 {
+    font-size: 1.5rem;
+  }
+
+  .tier__price {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .tier__amount {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .tier__period,
+  .tier__yearly {
+    color: var(--text-muted);
+  }
+
+  .tier__yearly {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .tier__benefits {
+    margin-top: 1.25rem;
+  }
+
+  .tier__benefits li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .tier__benefits li + li {
+    margin-top: 0.625rem;
+  }
+
+  /* Check mark, drawn with borders so it needs no image. */
+  .tier__benefits li::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0.1rem;
+    width: 0.65rem;
+    height: 0.35rem;
+    border-bottom: 2px solid var(--blue-700);
+    border-left: 2px solid var(--blue-700);
+    transform: rotate(-45deg);
+  }
+
+  .tiers__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .tiers__foot p {
+    max-width: 44rem;
+  }
+
+  @media (max-width: 64rem) {
+    .tiers {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

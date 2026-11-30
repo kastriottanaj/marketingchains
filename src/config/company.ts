@@ -57,18 +57,52 @@ export const founder = {
  * The name must match the community's name on Skool exactly, because banks and
  * payment reviewers compare the two. Update these fields if it changes.
  *
- * Membership is paid since November 2026: three tiers (Standard, Premium, VIP).
- * `monthlyFromUsd` is the lowest monthly price Skool shows on the join button
- * ("JOIN $19/month", checked 30 November 2026). The site says "from" this
- * price; the price of each tier is shown on Skool before joining.
+ * Membership is paid since November 2026, in three tiers. The tiers, prices
+ * (US dollars), and benefits below are copied from the community's Skool
+ * settings as of 30 November 2026; keep them identical to Skool. They are shown
+ * on /pricing and /training, and the lowest monthly price is the "from" price
+ * on /pricing, /services, and /about.
  */
+export interface CommunityTier {
+  name: string;
+  monthlyUsd: number;
+  yearlyUsd: number;
+  benefits: readonly string[];
+}
+
+const communityTiers: readonly CommunityTier[] = [
+  {
+    name: 'Standard',
+    monthlyUsd: 19,
+    yearlyUsd: 190,
+    benefits: ['SEO Basics course', 'WordPress Basics course', 'Visifluent website audit training', 'Essential SEO templates and checklists', 'Monthly live group Q&A'],
+  },
+  {
+    name: 'Premium',
+    monthlyUsd: 39,
+    yearlyUsd: 390,
+    benefits: ['Everything in Standard', 'Advanced SEO course', 'Advanced WordPress course', 'Full templates and resource library', 'Additional monthly practical workshop', 'Group website reviews during workshops'],
+  },
+  {
+    name: 'VIP',
+    monthlyUsd: 79,
+    yearlyUsd: 790,
+    benefits: ['Everything in Premium', 'Monthly private 30-minute coaching call', 'Personal SEO action plan', 'Priority support within 2 business days'],
+  },
+];
+
 export const community = {
   name: 'AI SEO - Marketing Hub',
   url: 'https://www.skool.com/ai-seo-marketing-club-6607/about',
   label: 'skool.com/ai-seo-marketing-club-6607',
-  monthlyFromUsd: 19,
-  tiers: ['Standard', 'Premium', 'VIP'],
+  tiers: communityTiers,
 } as const;
+
+/** The lowest monthly membership price (19), for "from $19 a month". */
+export const communityMonthlyFrom = Math.min(...communityTiers.map((tier) => tier.monthlyUsd));
+
+/** "Standard, Premium, and VIP" */
+export const communityTierNames = `${communityTiers.slice(0, -1).map((tier) => tier.name).join(', ')}, and ${communityTiers.at(-1)?.name}`;
 
 /** "8 The Green STE R, Dover, DE 19901" */
 export const registeredAddress = `${company.address.street}, ${company.address.city}, ${company.address.region} ${company.address.postalCode}`;

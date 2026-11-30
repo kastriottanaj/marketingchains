@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
-import { community, company, product } from '../config/company';
+import { community, communityMonthlyFrom, company, product } from '../config/company';
 import { formatUsd } from '../config/packages';
 
 const services = [
@@ -94,7 +94,7 @@ const steps = [
           <div>
             <h4>Training and courses</h4>
             <p>
-              In our community on Skool, {community.name}: three membership tiers, from {formatUsd(community.monthlyFromUsd)} a month.
+              In our community on Skool, {community.name}: three membership tiers, from {formatUsd(communityMonthlyFrom)} a month.
             </p>
           </div>
           <a href="/training">About training and courses <span aria-hidden="true">→</span></a>

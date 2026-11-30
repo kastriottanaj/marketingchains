@@ -5,18 +5,18 @@
 // docs/refund-and-cancellation-policy.md).
 //
 // Prices shown here: the monthly SEO packages (src/config/packages.ts, also on
-// the home page) and the starting price of the Skool community (src/config/
-// company.ts). Visifluent's live prices stay on visifluent.com/pricing, and
+// the home page) and the Skool community's membership tiers (src/config/
+// company.ts, also on /training). Visifluent's live prices stay on visifluent.com/pricing, and
 // website and consulting work is quoted per proposal.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
-import { community, company, product } from '../config/company';
+import SkoolTiers from '../components/SkoolTiers.astro';
+import { community, communityMonthlyFrom, communityTierNames, company, product } from '../config/company';
 import { formatUsd, seoPackages } from '../config/packages';
 
 const seoFrom = formatUsd(Math.min(...seoPackages.map((p) => p.price)));
-const trainingFrom = formatUsd(community.monthlyFromUsd);
-const tierList = `${community.tiers.slice(0, -1).join(', ')}, and ${community.tiers.at(-1)}`;
+const trainingFrom = formatUsd(communityMonthlyFrom);
 
 const plans = [
   {
@@ -53,8 +53,9 @@ const plans = [
     kind: 'Training',
     name: 'Training and courses',
     headline: `From ${trainingFrom} a month`,
-    sub: `${tierList} membership tiers on Skool`,
+    sub: `${communityTierNames} membership tiers on Skool`,
     points: [
+      'Billed monthly or yearly, in US dollars',
       'Paid by credit card through Skool, which processes the payment with Stripe',
       'Full refund if you ask within 14 days of your first payment',
       'Where a purchase renews, cancel at any time; access continues to the end of the period you paid for',
@@ -187,10 +188,22 @@ const faqs = [
     </div>
   </section>
 
+  {/* ───────── Training memberships ───────── */}
+  <section id="training-memberships" class="section" aria-labelledby="memberships-title">
+    <div class="container">
+      <p class="section-label"><span>03</span> Training</p>
+      <h2 id="memberships-title" class="section-title">Training and courses memberships</h2>
+      <p class="packages__intro">
+        Membership of our Skool community, {community.name}, in three tiers. Each tier includes everything in the one before it.
+      </p>
+      <SkoolTiers />
+    </div>
+  </section>
+
   {/* ───────── Refunds at a glance ───────── */}
   <section class="section glance theme-dark" aria-labelledby="glance-title">
     <div class="container">
-      <p class="section-label"><span>03</span> Refunds</p>
+      <p class="section-label"><span>04</span> Refunds</p>
       <h2 id="glance-title" class="section-title">Cancellation and refunds at a glance</h2>
       <p class="glance__intro">
         These terms apply to {product.name} plans and, in the same way, to training and courses.
@@ -213,7 +226,7 @@ const faqs = [
   <section class="section faq" aria-labelledby="faq-title">
     <div class="container faq__layout">
       <div>
-        <p class="section-label"><span>04</span> Questions</p>
+        <p class="section-label"><span>05</span> Questions</p>
         <h2 id="faq-title" class="section-title">Billing questions</h2>
       </div>
       <div class="faq__list">
