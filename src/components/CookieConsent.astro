@@ -1,0 +1,157 @@
+---
+/**
+ * Cookie banner for Google Analytics. Rendered only when GA_MEASUREMENT_ID is
+ * set (src/lib/analytics.ts). It starts hidden; public/consent.js shows it to
+ * visitors who have not chosen yet, and loads Google Analytics only after they
+ * click Accept. Without JavaScript the banner never appears and nothing loads.
+ *
+ * Accept and Reject look the same on purpose: refusing must be as easy as
+ * agreeing. "Cookie settings" in the footer reopens the banner. The wording
+ * must match Privacy Policy section 5.
+ *
+ * It is the last element on the page and sticks to the bottom of the screen,
+ * so it rests below the footer at the end of the page instead of covering it.
+ */
+import { analyticsId } from '../lib/analytics';
+
+const nonce = Astro.locals.cspNonce;
+---
+
+{
+  analyticsId && (
+    <>
+      <section
+        id="cookie-consent"
+        class="consent theme-dark no-print"
+        aria-labelledby="cookie-consent-title"
+        tabindex="-1"
+        data-measurement-id={analyticsId}
+        hidden
+      >
+        <div class="container consent__inner">
+          <div class="consent__text">
+            <h2 id="cookie-consent-title" class="consent__title">Analytics cookies</h2>
+            <p>
+              May we use Google Analytics cookies to measure visits? Nothing loads unless you accept.
+              <a href="/privacy#cookies-and-similar-technologies">Privacy Policy</a>
+            </p>
+            <p class="consent__current" data-consent-current hidden></p>
+          </div>
+          <div class="consent__actions">
+            <button type="button" class="button" data-consent="granted">Accept</button>
+            <button type="button" class="button" data-consent="denied">Reject</button>
+          </div>
+        </div>
+      </section>
+      <script is:inline type="module" src="/consent.js" nonce={nonce}></script>
+    </>
+  )
+}
+
+<style>
+  .consent {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    padding-block: 0.875rem;
+    /* The border keeps the bar visible in Forced Colors mode. */
+    border-top: 1px solid var(--line);
+    background: var(--navy-900);
+    box-shadow: 0 -0.5rem 1.5rem rgb(5 12 24 / 0.18);
+  }
+
+  /* Focused when opened from "Cookie settings". Drawn inside, so the screen edge cannot clip it. */
+  .consent:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+    border-radius: 0;
+  }
+
+  .consent__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .consent__text {
+    flex: 1 1 28rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .consent__title {
+    display: inline;
+    margin-right: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: inherit;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .consent__title + p {
+    display: inline;
+  }
+
+  .consent__text a {
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+
+  .consent__current {
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+  }
+
+  .consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  /* Smaller than the page's buttons, so the bar stays compact on phones. */
+  .consent .button {
+    min-width: 7rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.25rem;
+  }
+
+  /*
+   * Phones: the sentence already says "Google Analytics cookies", so the title
+   * is left to screen readers, and the bar keeps to about three lines of text.
+   */
+  @media (max-width: 30rem) {
+    .consent {
+      padding-block: 0.625rem;
+    }
+
+    .consent__inner {
+      gap: 0.5rem;
+    }
+
+    .consent__text {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .consent__title {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .consent__actions {
+      width: 100%;
+    }
+
+    .consent .button {
+      flex: 1;
+    }
+  }
+</style>

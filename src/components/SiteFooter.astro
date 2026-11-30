@@ -1,6 +1,7 @@
 ---
 import Brand from './Brand.astro';
 import { company, product, registeredAddress } from '../config/company';
+import { analyticsId } from '../lib/analytics';
 ---
 
 <footer class="site-footer theme-dark">
@@ -41,6 +42,14 @@ import { company, product, registeredAddress } from '../config/company';
             <li><a href="/terms">Terms &amp; Conditions</a></li>
             <li><a href="/privacy">Privacy Policy</a></li>
             <li><a href="/refund">Refund &amp; Cancellation</a></li>
+            {
+              /* Reopens the cookie banner. Hidden until public/consent.js runs. */
+              analyticsId && (
+                <li data-consent-settings hidden>
+                  <button type="button" class="site-footer__button">Cookie settings</button>
+                </li>
+              )
+            }
           </ul>
         </nav>
       </div>
@@ -107,6 +116,24 @@ import { company, product, registeredAddress } from '../config/company';
     color: var(--white);
     text-decoration: underline;
     text-decoration-color: currentColor;
+  }
+
+  /* "Cookie settings" is a button (it opens the banner) styled like the links beside it. */
+  .site-footer__button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--grey-300);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .site-footer__button:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
   .site-footer__contact {

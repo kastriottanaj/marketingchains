@@ -72,6 +72,16 @@ The contact form (on the home page and on /contact) posts back to the page it is
 
 On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it asks for the key with hidden input, saves it to `.env`, and restarts the site. On Vercel, add them with `npx vercel env add RESEND_API_KEY production` (it prompts for the value) or in the project settings, then redeploy. For a Node server, set them in the environment before `npm start`. The SMS consent box is optional on purpose: carriers expect that SMS consent is not a condition of contacting you. To make it required, add `required` to the checkbox in `ContactForm.astro`.
 
+### Analytics (Google Analytics 4)
+
+Set `GA_MEASUREMENT_ID` (the web data stream's `G-…` ID) in the server's `.env`, then run `docker compose up -d` (the value is read when the server starts, so no rebuild is needed). With it set:
+
+- A cookie banner offers Accept and Reject, in the same style. Nothing is requested from Google and no cookies are set until a visitor clicks Accept. The choice is kept in the browser's local storage for 12 months, and "Cookie settings" in the footer reopens the banner. Withdrawing consent deletes the `_ga` cookies.
+- Google signals and advertising storage stay off in the code. In GA itself, keep Google signals off and set data retention to 14 months or less, as the Privacy Policy says.
+- The Content Security Policy gets a fresh nonce on every page. Only the banner script (`public/consent.js`) carries it, and `'strict-dynamic'` lets that script add Google's. Google's measurement endpoints are allowed for images and connections.
+
+Unset, the site has no banner and no JavaScript, and keeps the stricter policy. Privacy Policy sections 2, 5, 7, 8, and 9 and the commitment on `/about` describe this behaviour, so change them with the code. The code is in [src/lib/analytics.ts](src/lib/analytics.ts), [src/components/CookieConsent.astro](src/components/CookieConsent.astro), and [public/consent.js](public/consent.js).
+
 ## Where things live
 
 | Path | Purpose |
@@ -86,6 +96,8 @@ On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it a
 | [src/lib/contact.ts](src/lib/contact.ts), [src/lib/contact-form.ts](src/lib/contact-form.ts), [src/components/ContactForm.astro](src/components/ContactForm.astro) | The contact form (home page and /contact): validation, spam trap, consent wording, request handling, and email delivery |
 | [src/styles/global.css](src/styles/global.css) | Colour tokens, typography, shared components, print styles |
 | [src/middleware.ts](src/middleware.ts) | Security headers and CSP |
+| [src/lib/analytics.ts](src/lib/analytics.ts), [src/components/CookieConsent.astro](src/components/CookieConsent.astro), [public/consent.js](public/consent.js) | Google Analytics behind the cookie banner (see "Analytics") |
+| [src/pages/sitemap.xml.ts](src/pages/sitemap.xml.ts), [src/pages/robots.txt.ts](src/pages/robots.txt.ts) | Sitemap and robots.txt for search engines. New top-level pages join the sitemap automatically |
 
 ## Before going live
 
@@ -93,4 +105,4 @@ On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it a
 2. **Set the contact-form variables** above, send a real test message, and confirm it reaches the mailbox.
 3. **Check the contact email** in `company.ts` (`kastriot@marketingchains.com`, on the company's own domain). Make sure that mailbox really receives mail: it is shown publicly and is the default recipient of form notifications.
 4. **Set `SITE_URL`** when building for production (Docker does this from `SITE_DOMAIN`).
-5. **If you add analytics or any script**, update the privacy policy (it states that the site sets no cookies and uses no trackers) and loosen the CSP in `src/middleware.ts` to match. If you actually send text messages, register the campaign with your SMS provider and keep the consent wording in `src/lib/contact.ts` identical to what you registered.
+5. **If you add another script or anything loaded from another company**, update the privacy policy (sections 2, 5, and 7 list exactly what the site loads: Google Analytics, only after Accept) and the CSP in `src/middleware.ts` to match. If you actually send text messages, register the campaign with your SMS provider and keep the consent wording in `src/lib/contact.ts` identical to what you registered.

@@ -3,6 +3,7 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { company } from '../config/company';
 // Preload the two font files every page needs (body text and headings), so
 // text never flashes in a fallback face.
@@ -57,5 +58,7 @@ const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : unde
       <slot />
     </main>
     <SiteFooter />
+    {/* Must stay the last element: it sticks to the bottom of the screen. */}
+    <CookieConsent />
   </body>
 </html>

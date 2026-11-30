@@ -27,7 +27,7 @@ export const company = {
    */
   legalPagesUpdated: {
     terms: 'November 16, 2026',
-    privacy: 'November 29, 2026',
+    privacy: 'November 30, 2026',
     refund: 'November 16, 2026',
   },
 } as const;

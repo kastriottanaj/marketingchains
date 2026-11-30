@@ -8,9 +8,11 @@
 // if the site moves. Keep the documents in sync when any changes, and change
 // `legalPagesUpdated.privacy` in src/config/company.ts. A word-for-word copy for
 // the redesign is in docs/privacy-policy.md; update it too.
-// The statement that THIS website sets no cookies and uses no trackers
-// describes this site as built; update it if you add analytics.
-// /about repeats the section 3 SMS promise and the section 2 no-cookies sentence;
+// What sections 2, 5, 7, 8, and 9 say about THIS website's Google Analytics
+// (nothing loads before Accept, cookies only after it, the 12-month choice,
+// "Cookie settings" on every page) describes src/lib/analytics.ts,
+// src/components/CookieConsent.astro, and public/consent.js; change them together.
+// /about repeats the section 3 SMS promise and the section 5 analytics promise;
 // /platform restates sections 2, 4, 6, 8, and 11; /training the training part of
 // section 2. Update them when those sections change.
 import Legal from '../layouts/Legal.astro';
@@ -38,7 +40,7 @@ import { community, company, product, registeredAddress } from '../config/compan
     This website has no accounts or sign-ups. If you use the contact form, we collect what you enter: your name, email address, optional phone number, the service you are interested in, and your message. If you tick the consent box, we also keep a record of your consent: the date and time, the wording you saw, your IP address, and your browser type. We use this information only to answer you and to keep proof of your consent.
   </p>
   <p>
-    Like most web servers, the infrastructure that hosts this website may also record standard log data such as your IP address, browser type, the page requested, and the time of the request. This website does not set cookies and does not use analytics, advertising, or social-media tracking scripts.
+    Like most web servers, the infrastructure that hosts this website may also record standard log data such as your IP address, browser type, the page requested, and the time of the request. This website uses Google Analytics only if you accept it in the cookie banner (see section 5), and it does not use advertising or social-media tracking scripts.
   </p>
 
   <h3>In {product.name}</h3>
@@ -88,7 +90,15 @@ import { community, company, product, registeredAddress } from '../config/compan
   </p>
 
   <h2>5. Cookies and similar technologies</h2>
-  <p>This website sets no cookies. On {product.domain}:</p>
+  <h3>On this website</h3>
+  <p>This website asks before it measures anything. A banner offers two choices of equal weight, Accept and Reject:</p>
+  <ul>
+    <li>If you accept, Google Analytics loads and sets cookies whose names start with “_ga”, which last up to two years. We use it to count visits, to see which pages are read, and to learn how visitors find the website. Google signals and advertising features are turned off.</li>
+    <li>If you reject, or do not choose, Google Analytics is not loaded, nothing is sent to Google, and no cookies are set.</li>
+    <li>Your choice is saved in your browser’s local storage, not in a cookie, so that the banner does not ask again on every page. After 12 months it asks again.</li>
+  </ul>
+  <p>You can change your choice at any time through “Cookie settings” at the bottom of every page. If you withdraw your consent, the Google Analytics cookies are deleted.</p>
+  <h3>On {product.domain}</h3>
   <ul>
     <li>Essential: a secure, HTTP-only sign-in cookie, short-lived sign-in state cookies (about ten minutes), and browser local storage for interface preferences.</li>
     <li>Google Analytics, on public pages only. Without your consent it runs without cookies; with consent it sets cookies that last up to two years.</li>
@@ -150,7 +160,7 @@ import { community, company, product, registeredAddress } from '../config/compan
       </tr>
       <tr>
         <th scope="row">Google Analytics and LinkedIn</th>
-        <td>Measurement on public pages of {product.domain}; LinkedIn only with your consent.</td>
+        <td>Measurement on this website, only if you accept analytics cookies, and on public pages of {product.domain}. LinkedIn is used only on {product.domain}, and only with your consent.</td>
       </tr>
       <tr>
         <th scope="row">IndexNow participants</th>
@@ -168,7 +178,7 @@ import { community, company, product, registeredAddress } from '../config/compan
     <li>Deleting your account in Settings removes your data and withdraws the Search Console, Analytics, and Merchant Center permissions at Google.</li>
     <li>Contact-form messages are kept for as long as we need to answer you and follow up.</li>
     <li>Consent records are kept for as long as the law and mobile-carrier rules require us to be able to prove your consent.</li>
-    <li>Google Analytics keeps public-page measurement data for 14 months at most.</li>
+    <li>Google Analytics keeps measurement data from this website and from public pages of {product.domain} for 14 months at most.</li>
     <li>Encrypted backups are kept for up to 30 days and then expire.</li>
     <li>Server logs are kept for days. Daily usage counters last about a day.</li>
     <li>Waitlist and email-list entries are kept until we contact you about plans or you ask to be removed.</li>
@@ -176,7 +186,7 @@ import { community, company, product, registeredAddress } from '../config/compan
 
   <h2>9. Your rights and choices</h2>
   <p>
-    In {product.name} you can delete your account, disconnect Google or Bing, turn off alerts, stop scheduled reports, and change your cookie choices. You can reply STOP to any text message to stop SMS, and unsubscribe from emails. You can also email us to ask for access to, correction of, export of, or deletion of your information, including your contact-form messages and consent record. We answer within 30 days.
+    In {product.name} you can delete your account, disconnect Google or Bing, turn off alerts, stop scheduled reports, and change your cookie choices. On this website, “Cookie settings” at the bottom of every page changes or withdraws your cookie choice. You can reply STOP to any text message to stop SMS, and unsubscribe from emails. You can also email us to ask for access to, correction of, export of, or deletion of your information, including your contact-form messages and consent record. We answer within 30 days.
   </p>
   <p>
     If you are in the EEA or the UK, you may also restrict or object to processing, receive your data in a portable format, withdraw consent, and complain to your data protection authority. If you live in California or another U.S. state with a privacy law, you may know, correct, and delete the information we hold about you, and we will not discriminate against you for doing so.

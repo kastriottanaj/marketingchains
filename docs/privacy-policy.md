@@ -1,6 +1,6 @@
 # Privacy Policy: reference for the redesign
 
-This file is the full text of the Privacy Policy page of Marketing Chains LLC, at [marketingchains.com/privacy](https://marketingchains.com/privacy), copied word for word on 29 November 2026. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
+This file is the full text of the Privacy Policy page of Marketing Chains LLC, at [marketingchains.com/privacy](https://marketingchains.com/privacy), copied word for word on 29 November 2026 and updated on 30 November 2026, when the site added Google Analytics behind a cookie banner. Use it to rebuild the page in the new design. It is a snapshot: if the live page changes first, update this file too.
 
 The two sections before the full text are notes for whoever builds the new site. They are not part of the policy. The code still marks the policy as a draft for a lawyer to review. The Terms & Conditions and the Refund & Cancellation Policy have matching files in this folder, and the site-wide checklist (footer text, consent box, company facts) is in [terms-and-conditions.md](terms-and-conditions.md).
 
@@ -8,7 +8,7 @@ The two sections before the full text are notes for whoever builds the new site.
 
 The policy covers four places where Marketing Chains LLC handles personal information:
 
-- **This website** (section 2). There are no accounts or sign-ups. The contact form collects the name, email address, optional phone number, chosen service, and message. A ticked consent box is recorded with the date and time, the wording shown, the IP address, and the browser. The website sets no cookies and runs no analytics, advertising, or social-media tracking.
+- **This website** (section 2). There are no accounts or sign-ups. The contact form collects the name, email address, optional phone number, chosen service, and message. A ticked consent box is recorded with the date and time, the wording shown, the IP address, and the browser. The website loads Google Analytics, and sets its cookies, only after a visitor clicks Accept in the cookie banner (section 5). It runs no advertising or social-media tracking.
 - **Visifluent** (sections 2, 4, and 5). Google sign-in, each customer’s content and teammates, the Google and Bing accounts they connect, Stripe payments, and visifluent.com’s own cookies. Google data follows Google’s Limited Use rules, and Visifluent never changes anything in a customer’s accounts.
 - **Training and courses on Skool** (section 2). Launching soon. Skool shares members’ names, email addresses, and community activity with the community owner, and Skool and Stripe handle the payments.
 - **SEO and website services** (section 2). The contact details, business information, and access a client gives.
@@ -18,10 +18,10 @@ Across all four, personal information is never sold, and mobile numbers and SMS 
 ## Keep these when you redesign
 
 - **The page address.** Keep /privacy, linked from the footer of every page and from the consent box on the contact form.
-- **No cookies and no trackers, unless the policy changes first.** Sections 2 and 5 say this website sets no cookies and runs no analytics, advertising, or social-media tracking. That is true today: the site loads nothing from other companies’ servers. If the redesign adds analytics, a chat widget, embedded videos or maps, a booking tool, a newsletter signup, or fonts loaded from Google, update sections 2, 5, and 7 before it goes live. Tracking cookies also need a consent banner for visitors from the EU and the UK. The same applies to blog posts and case studies: images must be local files, and embeds are not allowed (see [content-guide.md](content-guide.md)).
+- **Google Analytics only after Accept, and nothing else from other companies.** Sections 2, 5, 7, 8, and 9 describe the cookie banner exactly. Before a visitor clicks Accept, the site loads nothing from other companies’ servers and sets no cookies. After Accept it loads Google Analytics, which sets “_ga” cookies for up to two years, with Google signals and advertising features off. Reject, or no choice, loads nothing. The choice is kept in local storage for 12 months, “Cookie settings” in the footer of every page reopens the banner, and withdrawing consent deletes the cookies. Accept and Reject must keep the same weight. The code is src/lib/analytics.ts, src/components/CookieConsent.astro, and public/consent.js, switched on by GA_MEASUREMENT_ID on the server. If the redesign adds anything else that loads from other companies (a chat widget, embedded videos or maps, a booking tool, a newsletter signup, or fonts loaded from Google), update sections 2, 5, and 7 before it goes live, and put it behind the banner if it sets cookies. The same applies to blog posts and case studies: images must be local files, and embeds are not allowed (see [content-guide.md](content-guide.md)).
 - **The contact form’s fields and consent record.** Section 2 lists exactly what the form collects and what the consent record holds. The same form appears on the home page and on /contact, from one component. If the new form asks for more, or stops recording consent, change section 2 to match.
 - **The providers table (section 7).** Every company that receives visitors’ information has to be listed. If form messages go through something other than Resend, or the new site adds a tool, add it to the table. The Hetzner row and section 10 say this website runs on a Hetzner server in Finland; if the site moves to another host, change both.
-- **The SMS promise (section 3).** Keep the sentence that mobile numbers and opt-in consent data are never sold, rented, or shared for marketing. SMS (A2P) reviews look for it, and the page’s search description repeats it. The [/about](https://marketingchains.com/about) page (added 29 November 2026) repeats it word for word, and also repeats section 2’s no-cookies sentence. Update /about if either changes. [/platform](https://marketingchains.com/platform) restates sections 2, 4, 6, 8, and 11 for Visifluent (Google sign-in, read-only connections, Limited Use, encryption, deletion), and [/training](https://marketingchains.com/training) repeats the training part of section 2. Update them when those sections change.
+- **The SMS promise (section 3).** Keep the sentence that mobile numbers and opt-in consent data are never sold, rented, or shared for marketing. SMS (A2P) reviews look for it, and the page’s search description repeats it. The [/about](https://marketingchains.com/about) page (added 29 November 2026) repeats it word for word, and also restates section 5’s promise that Google Analytics loads only after Accept. Update /about if either changes. [/platform](https://marketingchains.com/platform) restates sections 2, 4, 6, 8, and 11 for Visifluent (Google sign-in, read-only connections, Limited Use, encryption, deletion), and [/training](https://marketingchains.com/training) repeats the training part of section 2. Update them when those sections change.
 - **Cross-references.** Section 3 points to section 12 of the Terms. If the Terms are renumbered, update the reference.
 - **Keep it in step.** The Visifluent parts match visifluent.com/privacy (the version last updated 9 November 2026), so a change to either should be made to both. Each legal page has its own “Last updated” date; change it whenever that page’s wording changes. Section 13 promises an email before changes that matter.
 
@@ -32,7 +32,7 @@ Below is the body of [marketingchains.com/privacy](https://marketingchains.com/p
 - **Browser tab title:** Privacy Policy | Marketing Chains LLC
 - **Search description:** How Marketing Chains LLC handles personal information on its website, contact form, Visifluent platform, and courses: what we collect, who we share it with, retention, and your rights. Mobile numbers and SMS consent are never sold or shared for marketing.
 - **Page heading:** Privacy Policy
-- **Under the heading:** Last updated: November 29, 2026
+- **Under the heading:** Last updated: November 30, 2026
 
 ### 1. Who we are and what this policy covers
 
@@ -46,7 +46,7 @@ This policy covers this website, the Visifluent service, and our training and co
 
 This website has no accounts or sign-ups. If you use the contact form, we collect what you enter: your name, email address, optional phone number, the service you are interested in, and your message. If you tick the consent box, we also keep a record of your consent: the date and time, the wording you saw, your IP address, and your browser type. We use this information only to answer you and to keep proof of your consent.
 
-Like most web servers, the infrastructure that hosts this website may also record standard log data such as your IP address, browser type, the page requested, and the time of the request. This website does not set cookies and does not use analytics, advertising, or social-media tracking scripts.
+Like most web servers, the infrastructure that hosts this website may also record standard log data such as your IP address, browser type, the page requested, and the time of the request. This website uses Google Analytics only if you accept it in the cookie banner (see section 5), and it does not use advertising or social-media tracking scripts.
 
 #### In Visifluent
 
@@ -87,7 +87,17 @@ Visifluent never changes anything in your accounts, your store, or on your websi
 
 ### 5. Cookies and similar technologies
 
-This website sets no cookies. On visifluent.com:
+#### On this website
+
+This website asks before it measures anything. A banner offers two choices of equal weight, Accept and Reject:
+
+- If you accept, Google Analytics loads and sets cookies whose names start with “_ga”, which last up to two years. We use it to count visits, to see which pages are read, and to learn how visitors find the website. Google signals and advertising features are turned off.
+- If you reject, or do not choose, Google Analytics is not loaded, nothing is sent to Google, and no cookies are set.
+- Your choice is saved in your browser’s local storage, not in a cookie, so that the banner does not ask again on every page. After 12 months it asks again.
+
+You can change your choice at any time through “Cookie settings” at the bottom of every page. If you withdraw your consent, the Google Analytics cookies are deleted.
+
+#### On visifluent.com
 
 - Essential: a secure, HTTP-only sign-in cookie, short-lived sign-in state cookies (about ten minutes), and browser local storage for interface preferences.
 - Google Analytics, on public pages only. Without your consent it runs without cookies; with consent it sets cookies that last up to two years.
@@ -115,7 +125,7 @@ We share information only with the providers that help us run the website and ou
 | Anthropic and OpenAI | Power the AI features. They receive the text needed for each answer, which can include your Search Console, Analytics, or Merchant Center data when you use the SEO Assistant. OpenAI requests are sent with its storage option off. |
 | Stripe | Card payments for paid plans and, through Skool, for training and courses. |
 | Skool | Hosts the training community and course content and processes member payments. Skool’s own terms and privacy policy apply to your account and activity there. |
-| Google Analytics and LinkedIn | Measurement on public pages of visifluent.com; LinkedIn only with your consent. |
+| Google Analytics and LinkedIn | Measurement on this website, only if you accept analytics cookies, and on public pages of visifluent.com. LinkedIn is used only on visifluent.com, and only with your consent. |
 | IndexNow participants | Receive the URLs you choose to submit. |
 
 None of these providers receives mobile numbers or opt-in consent data for its own marketing. We may also disclose information where the law requires it or to protect our rights.
@@ -126,14 +136,14 @@ None of these providers receives mobile numbers or opt-in consent data for its o
 - Deleting your account in Settings removes your data and withdraws the Search Console, Analytics, and Merchant Center permissions at Google.
 - Contact-form messages are kept for as long as we need to answer you and follow up.
 - Consent records are kept for as long as the law and mobile-carrier rules require us to be able to prove your consent.
-- Google Analytics keeps public-page measurement data for 14 months at most.
+- Google Analytics keeps measurement data from this website and from public pages of visifluent.com for 14 months at most.
 - Encrypted backups are kept for up to 30 days and then expire.
 - Server logs are kept for days. Daily usage counters last about a day.
 - Waitlist and email-list entries are kept until we contact you about plans or you ask to be removed.
 
 ### 9. Your rights and choices
 
-In Visifluent you can delete your account, disconnect Google or Bing, turn off alerts, stop scheduled reports, and change your cookie choices. You can reply STOP to any text message to stop SMS, and unsubscribe from emails. You can also email us to ask for access to, correction of, export of, or deletion of your information, including your contact-form messages and consent record. We answer within 30 days.
+In Visifluent you can delete your account, disconnect Google or Bing, turn off alerts, stop scheduled reports, and change your cookie choices. On this website, “Cookie settings” at the bottom of every page changes or withdraws your cookie choice. You can reply STOP to any text message to stop SMS, and unsubscribe from emails. You can also email us to ask for access to, correction of, export of, or deletion of your information, including your contact-form messages and consent record. We answer within 30 days.
 
 If you are in the EEA or the UK, you may also restrict or object to processing, receive your data in a portable format, withdraw consent, and complain to your data protection authority. If you live in California or another U.S. state with a privacy law, you may know, correct, and delete the information we hold about you, and we will not discriminate against you for doing so.
 
