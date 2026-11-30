@@ -3,7 +3,8 @@
 // The Visifluent parts mirror the Privacy Policy published at visifluent.com/privacy
 // (last updated 9 November 2026): data collected, Google data use, providers,
 // retention, deletion, rights. The contact-form and SMS parts are specific to
-// this site and must match src/lib/contact.ts. The Hetzner row and section 10
+// this site and must match src/lib/contact.ts and src/lib/leads.ts (messages and
+// consent records are stored in the website's database). The Hetzner row and section 10
 // also cover this website's own server (Hetzner, Helsinki, Finland); update them
 // if the site moves. Keep the documents in sync when any changes, and change
 // `legalPagesUpdated.privacy` in src/config/company.ts. A word-for-word copy for
@@ -40,7 +41,7 @@ import { community, company, product, registeredAddress } from '../config/compan
   <h2>2. Information we collect</h2>
   <h3>On this website</h3>
   <p>
-    This website has no accounts or sign-ups. If you use the contact form, we collect what you enter: your name, email address, optional phone number, the service you are interested in, and your message. If you tick the consent box, we also keep a record of your consent: the date and time, the wording you saw, your IP address, and your browser type. We use this information only to answer you and to keep proof of your consent.
+    This website has no accounts or sign-ups. If you use the contact form, we collect what you enter: your name, email address, optional phone number, the service you are interested in, and your message. With every message we also record the date and time, the page you sent it from, your IP address, your browser type, and whether you ticked the consent box, together with the wording you saw. If you tick the box, this is our record of your consent. We store your message and this record in a database on this website’s server, which only we can open, and send a copy to our mailbox. We use this information only to answer you, to keep proof of your consent, and to protect the form from misuse.
   </p>
   <p>
     Like most web servers, the infrastructure that hosts this website may also record standard log data such as your IP address, browser type, the page requested, and the time of the request. This website uses Google Analytics only if you accept it in the cookie banner (see section 5), and it does not use advertising or social-media tracking scripts.
@@ -131,7 +132,7 @@ import { community, company, product, registeredAddress } from '../config/compan
       </tr>
       <tr>
         <th scope="row">Hetzner</th>
-        <td>Hosting: the server for this website (in Finland), and the servers and database for {product.name} (in Germany).</td>
+        <td>Hosting: the server for this website (in Finland), which also stores contact-form messages, and the servers and database for {product.name} (in Germany).</td>
       </tr>
       <tr>
         <th scope="row">Backblaze (EU)</th>

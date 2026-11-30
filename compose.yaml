@@ -19,6 +19,10 @@ services:
     read_only: true
     tmpfs:
       - /tmp
+    # The leads database (src/lib/db.ts). The one writable place in the app
+    # container; it survives rebuilds. Back it up: see the README.
+    volumes:
+      - app_data:/data
     cap_drop:
       - ALL
     security_opt:
@@ -52,5 +56,6 @@ services:
       - caddy_config:/config
 
 volumes:
+  app_data:
   caddy_data:
   caddy_config:

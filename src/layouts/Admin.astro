@@ -1,0 +1,134 @@
+---
+/**
+ * Layout for the password-protected admin area (/admin). No site header,
+ * footer, cookie banner, or analytics: only the company's own staff use it.
+ * The password check, no-store, and noindex headers are in src/middleware.ts.
+ */
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { company } from '../config/company';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | Admin | {company.legalName}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="admin">
+    <header class="admin-header theme-dark">
+      <div class="admin-wrap admin-header__inner">
+        <a class="admin-header__brand" href="/admin">{company.legalName} · Admin</a>
+        <nav aria-label="Admin">
+          <a href="/admin">Leads</a>
+          <a href="/admin/leads.csv">Export CSV</a>
+          <a href="/">View website</a>
+        </nav>
+      </div>
+    </header>
+    <main class="admin-wrap admin-main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .admin {
+    background: var(--paper);
+  }
+
+  .admin-wrap {
+    width: min(100% - 2.5rem, 80rem);
+    margin-inline: auto;
+  }
+
+  .admin-header {
+    background: var(--navy-950);
+  }
+
+  .admin-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+  }
+
+  .admin-header a {
+    color: var(--grey-300);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .admin-header a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  .admin-header__brand {
+    color: var(--white) !important;
+    font-weight: 600 !important;
+  }
+
+  .admin-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .admin-main {
+    padding-block: 2rem 4rem;
+  }
+
+  .admin-main h1 {
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  }
+
+  .admin-notice {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--blue-700);
+    border-left-width: 4px;
+    border-radius: var(--radius);
+    background: rgb(58 141 255 / 0.08);
+    color: var(--navy-900);
+  }
+
+  .admin-notice--error {
+    border-color: var(--error);
+    background: #fef3f2;
+    color: #912018;
+  }
+
+  .admin-badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--control-border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .admin-badge--new {
+    border-color: var(--blue-700);
+    color: var(--blue-700);
+  }
+
+  .admin-badge--warn {
+    border-color: var(--error);
+    color: var(--error);
+  }
+</style>

@@ -80,13 +80,16 @@ export interface SubmissionMeta {
   userAgent: string;
   pageUrl: string;
   submittedAt: Date;
+  /** Link to the saved lead in the admin area, when it was saved. */
+  leadUrl?: string;
 }
 
 export type SendResult = { ok: true } | { ok: false; reason: 'unconfigured' | 'failed' };
 
 /**
- * Emails a submission to the company mailbox through Resend. The email doubles
- * as the consent record: it carries the timestamp, wording, IP address and browser.
+ * Emails a submission to the company mailbox through Resend. The email carries
+ * the same consent record the leads database keeps (src/lib/leads.ts):
+ * timestamp, wording, IP address and browser, so it doubles as a copy.
  *
  * Configuration (environment variables, read at request time):
  *   RESEND_API_KEY  API key with sending access
@@ -119,6 +122,7 @@ export async function sendContactEmail(values: ContactValues, meta: SubmissionMe
     `IP address: ${meta.ip}`,
     `Browser: ${meta.userAgent.slice(0, 300)}`,
     `Page: ${meta.pageUrl}`,
+    ...(meta.leadUrl ? ['', `Saved in the admin area: ${meta.leadUrl}`] : []),
   ].join('\n');
 
   const subject = `Contact form: ${values.service} (${values.name})`.replace(/[\r\n]+/g, ' ').slice(0, 150);

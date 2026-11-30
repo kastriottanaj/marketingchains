@@ -13,6 +13,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 
+# local database (leads); the server keeps its own in a Docker volume
+data/
+
 # environment variables
 .env
 .env.production

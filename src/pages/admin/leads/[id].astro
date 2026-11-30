@@ -1,0 +1,257 @@
+---
+// Admin: one lead, with its consent record. Update its status and notes, or
+// delete it permanently (deletion requests, Privacy Policy section 9).
+// Password-protected by src/middleware.ts; cross-site form posts are refused
+// by Astro's origin check.
+import Admin from '../../../layouts/Admin.astro';
+import { deleteLead, emailStatusLabel, formatTime, getLead, isLeadStatus, leadStatuses, updateLead } from '../../../lib/leads';
+
+const id = Number(Astro.params.id);
+const lead = Number.isSafeInteger(id) && id > 0 ? getLead(id) : undefined;
+if (!lead) {
+  return new Response(null, { status: 404 });
+}
+
+let error = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData().catch(() => undefined);
+  const action = form?.get('action');
+  if (action === 'update') {
+    const status = form?.get('status');
+    const notes = String(form?.get('notes') ?? '').replace(/\r\n/g, '\n').slice(0, 5000);
+    if (isLeadStatus(status)) {
+      updateLead(lead.id, { status, notes });
+      return Astro.redirect(`/admin/leads/${lead.id}?saved=1`, 303);
+    }
+    error = 'Choose a status.';
+  } else if (action === 'delete') {
+    if (form?.get('confirm') === 'yes') {
+      deleteLead(lead.id);
+      return Astro.redirect('/admin?deleted=1', 303);
+    }
+    error = 'Tick the box to confirm the deletion.';
+  }
+  Astro.response.status = 400;
+}
+
+const saved = Astro.url.searchParams.get('saved') === '1';
+---
+
+<Admin title={`Lead #${lead.id}`}>
+  <p class="back"><a href="/admin">← All leads</a></p>
+  <h1>{lead.name}</h1>
+  <p class="meta">Lead #{lead.id} · received {formatTime(lead.created_at)}</p>
+
+  {saved && <p class="admin-notice" role="status">Saved.</p>}
+  {error && <p class="admin-notice admin-notice--error" role="alert">{error}</p>}
+
+  <div class="layout">
+    <div>
+      <section class="card" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="caption">Contact</h2>
+        <dl class="fields">
+          <div><dt>Email</dt><dd><a href={`mailto:${lead.email}`}>{lead.email}</a></dd></div>
+          <div><dt>Phone</dt><dd>{lead.phone ? <a href={`tel:${lead.phone.replace(/[^0-9+]/g, '')}`}>{lead.phone}</a> : '–'}</dd></div>
+          <div><dt>Service</dt><dd>{lead.service}</dd></div>
+          <div><dt>Sent from</dt><dd>{lead.page_url}</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="message-title">
+        <h2 id="message-title" class="caption">Message</h2>
+        <p class="message">{lead.message}</p>
+      </section>
+
+      <section class="card" aria-labelledby="consent-title">
+        <h2 id="consent-title" class="caption">Consent record</h2>
+        <dl class="fields">
+          <div><dt>SMS/email consent</dt><dd>{lead.consent ? `Yes, box ticked at ${formatTime(lead.created_at)}` : 'No, box not ticked'}</dd></div>
+          <div><dt>Wording shown</dt><dd>“{lead.consent_text}”</dd></div>
+          <div><dt>IP address</dt><dd>{lead.ip}</dd></div>
+          <div><dt>Browser</dt><dd class="small">{lead.user_agent}</dd></div>
+          <div><dt>Notification email</dt><dd>{emailStatusLabel[lead.email_status]}</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" aria-labelledby="follow-title">
+        <h2 id="follow-title" class="caption">Follow-up</h2>
+        <form method="post" class="form">
+          <input type="hidden" name="action" value="update" />
+          <label for="lead-status">Status</label>
+          <select id="lead-status" name="status">
+            {leadStatuses.map((s) => <option value={s} selected={s === lead.status}>{s[0].toUpperCase() + s.slice(1)}</option>)}
+          </select>
+          <label for="lead-notes">Notes (only visible here)</label>
+          <textarea id="lead-notes" name="notes" rows="8" maxlength="5000">{lead.notes}</textarea>
+          <button class="button" type="submit">Save</button>
+        </form>
+        {lead.updated_at !== lead.created_at && <p class="small updated">Last changed {formatTime(lead.updated_at)}</p>}
+      </section>
+
+      <section class="card card--danger" aria-labelledby="delete-title">
+        <h2 id="delete-title" class="caption">Delete</h2>
+        <p class="small">Deletes this lead and its consent record permanently, for example when the person asks for their information to be deleted. It cannot be undone. Copies in the company mailbox are not affected.</p>
+        <form method="post" class="form">
+          <input type="hidden" name="action" value="delete" />
+          <div class="confirm">
+            <input id="lead-confirm" type="checkbox" name="confirm" value="yes" />
+            <label for="lead-confirm">Yes, delete lead #{lead.id} permanently</label>
+          </div>
+          <button class="button button--danger" type="submit">Delete lead</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</Admin>
+
+<style>
+  .back a {
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  h1 {
+    margin-top: 0.75rem;
+  }
+
+  .meta {
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .card {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--sheet);
+  }
+
+  .card + .card {
+    margin-top: 1.25rem;
+  }
+
+  .card--danger {
+    border-color: #fda29b;
+  }
+
+  .fields {
+    margin-top: 0.75rem;
+  }
+
+  .fields > div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .fields dt {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .fields dd {
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .fields a {
+    color: var(--accent-text);
+  }
+
+  .message {
+    margin-top: 0.75rem;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .small {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .form {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .form label {
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .form select,
+  .form textarea {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: max(1rem, 1em);
+  }
+
+  .form textarea {
+    resize: vertical;
+  }
+
+  .form .button {
+    justify-self: start;
+    margin-top: 0.5rem;
+    cursor: pointer;
+  }
+
+  .confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .confirm input {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.2rem;
+    accent-color: var(--error);
+  }
+
+  .confirm label {
+    font-weight: 500;
+  }
+
+  .button.button--danger {
+    background: var(--error);
+    color: var(--white);
+  }
+
+  .button.button--danger:hover {
+    background: #912018;
+  }
+
+  .updated {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 56rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .fields > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

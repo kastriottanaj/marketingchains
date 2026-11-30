@@ -1,5 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { analyticsId, analyticsOrigins } from './lib/analytics';
+import { adminConfigured, checkAdmin, isAdminPath } from './lib/admin-auth';
 
 /**
  * Security headers for every response served by the Node backend.
@@ -45,12 +46,47 @@ const securityHeaders: Record<string, string> = {
 /** 128 random bits, base64-encoded, new for every response. */
 const createNonce = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
 
+/**
+ * The admin area (/admin) needs the admin password (src/lib/admin-auth.ts).
+ * Without ADMIN_PASSWORD_HASH it answers 404, as if it did not exist.
+ */
+async function guardAdmin(request: Request, clientAddress: () => string): Promise<Response | undefined> {
+  if (!adminConfigured) {
+    return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  let ip = 'unknown';
+  try {
+    ip = clientAddress();
+  } catch {
+    // Not every host exposes the visitor's address.
+  }
+  const result = await checkAdmin(request.headers.get('authorization'), ip);
+  if (result.ok) return undefined;
+  if (result.reason === 'limited') {
+    return new Response('Too many attempts. Try again later.', {
+      status: 429,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': String(result.retryAfter ?? 900) },
+    });
+  }
+  return new Response('Sign in to see the admin area.', {
+    status: 401,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'WWW-Authenticate': 'Basic realm="Marketing Chains admin", charset="UTF-8"' },
+  });
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   // Set before rendering, so CookieConsent.astro can put it on its <script>.
   const nonce = analyticsId ? createNonce() : undefined;
   context.locals.cspNonce = nonce;
 
-  const response = await next();
+  const admin = isAdminPath(context.url.pathname);
+  const response = (admin && (await guardAdmin(context.request, () => context.clientAddress))) || (await next());
+
+  // Admin pages hold personal data: never cache them, never index them.
+  if (admin) {
+    response.headers.set('Cache-Control', 'no-store');
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
 
   for (const [name, value] of Object.entries(securityHeaders)) {
     response.headers.set(name, value);

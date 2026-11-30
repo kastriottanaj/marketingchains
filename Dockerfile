@@ -28,6 +28,12 @@ COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 
+# The leads database lives in /data, a Docker volume (compose.yaml) that keeps
+# it across rebuilds. Owned by the unprivileged user that runs the app; a new
+# named volume copies this ownership on first use.
+RUN mkdir /data && chown node:node /data
+ENV DATA_DIR=/data
+
 USER node
 EXPOSE 4321
 CMD ["node", "./dist/server/entry.mjs"]

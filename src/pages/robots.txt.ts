@@ -10,6 +10,7 @@ export const GET: APIRoute = ({ site, url }) => {
   const body = `User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 Sitemap: ${new URL('/sitemap.xml', origin).href}
 `;
