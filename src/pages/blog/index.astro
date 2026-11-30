@@ -1,0 +1,149 @@
+---
+// Lists the published posts in src/content/blog, newest first. With no posts,
+// the page shows an empty state and asks search engines not to index it.
+// How to add a post: docs/content-guide.md.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { company } from '../../config/company';
+import { formatDate, isoDate, listPosts } from '../../lib/content';
+
+const posts = await listPosts();
+---
+
+<Base title={`Blog | ${company.legalName}`} description={`Articles from ${company.legalName}.`} path="/blog" noindex={posts.length === 0}>
+  <PageHero eyebrow="Blog" title="Blog">
+    <p>Articles from {company.legalName}.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="posts-title">
+    <div class="container">
+      <h2 id="posts-title" class="visually-hidden">Articles</h2>
+      {
+        posts.length === 0 ? (
+          <div class="empty sheet">
+            <h3>No articles yet</h3>
+            <p>Articles will be listed here once they are published.</p>
+          </div>
+        ) : (
+          <ul class="posts" role="list">
+            {posts.map((post) => (
+              <li class="post sheet">
+                <p class="post__meta">
+                  <time datetime={isoDate(post.data.publishedAt)}>{formatDate(post.data.publishedAt)}</time>
+                  <span aria-hidden="true"> · </span>
+                  {post.data.author}
+                  {post.data.draft && <span class="post__draft">Draft</span>}
+                </p>
+                <h3>
+                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                </h3>
+                <p>{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <ul class="tags" role="list" aria-label="Topics">
+                    {post.data.tags.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  <ContactCta />
+</Base>
+
+<style>
+  .empty {
+    max-width: 40rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .empty h3 {
+    font-size: 1.625rem;
+  }
+
+  .empty p {
+    margin-top: 0.75rem;
+  }
+
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* The whole card is clickable; the title link stays the accessible name. */
+  .post {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .post:hover {
+    border-color: var(--control-border);
+  }
+
+  .post__meta {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .post__draft {
+    margin-left: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--error);
+    border-radius: 999px;
+    color: var(--error);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .post h3 {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .post h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .post h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .post h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .post > p:not(.post__meta) {
+    margin-top: 0.75rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .tags li {
+    padding: 0.15rem 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 48rem) {
+    .posts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

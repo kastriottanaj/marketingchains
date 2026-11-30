@@ -80,6 +80,8 @@ On the Hetzner server, run `/opt/marketingchains/deploy/set-resend-key.sh`: it a
 | [src/pages/index.astro](src/pages/index.astro) | The landing page: markup and its styles together |
 | [src/pages/services.astro](src/pages/services.astro), [src/pages/platform.astro](src/pages/platform.astro), [src/pages/training.astro](src/pages/training.astro), [src/pages/pricing.astro](src/pages/pricing.astro), [src/pages/about.astro](src/pages/about.astro) | Inner pages. They restate facts and terms from the legal pages, so update them together |
 | [src/pages/contact.astro](src/pages/contact.astro) | Contact page: details beside the same form as the home page |
+| [src/content/](src/content), [src/content.config.ts](src/content.config.ts) | Blog posts and case studies, one Markdown file each (both empty for now). How to add them: [docs/content-guide.md](docs/content-guide.md) |
+| [src/pages/blog/](src/pages/blog), [src/pages/case-studies/](src/pages/case-studies) | The lists and the page templates for those entries |
 | [src/pages/terms.astro](src/pages/terms.astro), [src/pages/privacy.astro](src/pages/privacy.astro), [src/pages/refund.astro](src/pages/refund.astro) | Legal pages linked from the footer (`/refunds` redirects to `/refund`) |
 | [src/lib/contact.ts](src/lib/contact.ts), [src/lib/contact-form.ts](src/lib/contact-form.ts), [src/components/ContactForm.astro](src/components/ContactForm.astro) | The contact form (home page and /contact): validation, spam trap, consent wording, request handling, and email delivery |
 | [src/styles/global.css](src/styles/global.css) | Colour tokens, typography, shared components, print styles |

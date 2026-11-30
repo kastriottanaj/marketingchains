@@ -1,0 +1,62 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { founder } from './config/company';
+
+/*
+ * Blog posts and case studies, one Markdown file each, in src/content/blog and
+ * src/content/case-studies. A file's name becomes its address: blog/my-post.md
+ * is published at /blog/my-post. Templates and rules: docs/content-guide.md.
+ *
+ * Both folders start empty. Until the first entry is published, the index
+ * pages show an empty state and ask search engines not to index them. Astro
+ * logs "No files found matching" for an empty folder; that warning is expected.
+ */
+
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    /** One or two sentences: shown in the list and used as the search description. */
+    description: z.string().max(200),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    author: z.string().default(founder.name),
+    tags: z.array(z.string()).default([]),
+    /** Drafts are visible with `astro dev` but never published. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+const caseStudies = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/case-studies' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().max(200),
+    /** The client's name, or an anonymous description such as "A US home-services company". */
+    client: z.string(),
+    /** client-approved: the client agreed in writing to be named. anonymized: nothing identifies the client. */
+    permission: z.enum(['client-approved', 'anonymized']),
+    industry: z.string(),
+    location: z.string().optional(),
+    /** Only what Marketing Chains LLC sells (Terms & Conditions, sections 1 and 10). */
+    services: z.array(z.enum(['SEO', 'Website design and development', 'Consulting', 'Visifluent'])).min(1),
+    /** The period the results cover, e.g. "January to June 2026". */
+    period: z.string(),
+    /** Every number needs its source, e.g. "Google Search Console". */
+    results: z
+      .array(
+        z.object({
+          value: z.string(),
+          label: z.string(),
+          source: z.string(),
+        }),
+      )
+      .min(1)
+      .max(4),
+    publishedAt: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, caseStudies };

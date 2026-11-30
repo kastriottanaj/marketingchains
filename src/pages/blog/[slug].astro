@@ -1,0 +1,179 @@
+---
+// One blog post: src/content/blog/<slug>.md, published at /blog/<slug>.
+// Unknown addresses and (on the live site) drafts answer with the 404 page.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { company } from '../../config/company';
+import { findPost, formatDate, isoDate } from '../../lib/content';
+
+const post = await findPost(Astro.params.slug);
+if (!post) {
+  // An empty 404 makes Astro render the site's own 404 page.
+  return new Response(null, { status: 404 });
+}
+
+const { Content } = await render(post);
+const { title, description, publishedAt, updatedAt, author, tags, draft } = post.data;
+const path = `/blog/${post.id}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: isoDate(publishedAt),
+  ...(updatedAt ? { dateModified: isoDate(updatedAt) } : {}),
+  author: { '@type': 'Person', name: author },
+  publisher: { '@type': 'Organization', name: company.legalName },
+  ...(Astro.site ? { mainEntityOfPage: new URL(path, Astro.site).href } : {}),
+};
+---
+
+<Base title={`${title} | ${company.legalName}`} description={description} path={path} noindex={draft}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <header class="post-hero">
+    <div class="container">
+      <p class="eyebrow"><a href="/blog">Blog</a></p>
+      <h1>{title}</h1>
+      <p class="post-hero__lede">{description}</p>
+      <p class="post-hero__meta">
+        By {author}
+        <span aria-hidden="true"> · </span>
+        <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>
+        {
+          updatedAt && (
+            <>
+              <span aria-hidden="true"> · </span>
+              Updated <time datetime={isoDate(updatedAt)}>{formatDate(updatedAt)}</time>
+            </>
+          )
+        }
+        {draft && <span class="post-hero__draft">Draft: not published</span>}
+      </p>
+    </div>
+  </header>
+
+  <div class="post-body">
+    <div class="container">
+      <article class="prose sheet">
+        <Content />
+      </article>
+      {
+        tags.length > 0 && (
+          <ul class="tags" role="list" aria-label="Topics">
+            {tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="post-back no-print"><a href="/blog"><span aria-hidden="true">←</span> All articles</a></p>
+    </div>
+  </div>
+
+  <ContactCta />
+</Base>
+
+<style>
+  .post-hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(40rem 22rem at 95% -30%, rgb(58 141 255 / 0.12), transparent 65%),
+      var(--paper);
+  }
+
+  .post-hero .container,
+  .post-body .container {
+    max-width: 50rem;
+  }
+
+  .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .eyebrow a:hover {
+    text-decoration: underline;
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.25rem, 1.3rem + 3vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .post-hero__lede {
+    margin-top: 1.25rem;
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+    line-height: 1.6;
+  }
+
+  .post-hero__meta {
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .post-hero__draft {
+    margin-left: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--error);
+    border-radius: 999px;
+    color: var(--error);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .post-body {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+    background: var(--paper-deep);
+  }
+
+  .prose {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    font-size: 1.125rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tags li {
+    padding: 0.15rem 0.625rem;
+    border: 1px solid var(--control-border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .post-back {
+    margin-top: 2rem;
+  }
+
+  .post-back a {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  /* Phones: the text sheet runs edge to edge, as on the legal pages. */
+  @media (max-width: 40rem) {
+    .post-body {
+      padding-top: 0;
+    }
+
+    .prose {
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 2rem var(--gutter);
+      border-inline: 0;
+      border-top: 0;
+      border-radius: 0;
+    }
+  }
+</style>

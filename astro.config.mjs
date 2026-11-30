@@ -49,6 +49,13 @@ export default defineConfig({
   // which silently drops the space between adjacent inline elements.)
   compressHTML: true,
 
+  // Blog posts and case studies are Markdown. The default code highlighter
+  // writes inline style attributes, which the CSP forbids, so code blocks are
+  // left plain and styled by the site's own CSS (.prose pre in global.css).
+  markdown: {
+    syntaxHighlight: false,
+  },
+
   build: {
     // Always emit CSS as external files, so the CSP can forbid inline styles.
     inlineStylesheets: 'never',

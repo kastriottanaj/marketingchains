@@ -470,6 +470,76 @@
   .prose tbody tr:last-child > * {
     border-bottom: 1px solid var(--line);
   }
+
+  /* Markdown extras used by blog posts and case studies. */
+  .prose ol {
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+
+  .prose h4 {
+    margin-top: 1.5rem;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .prose blockquote {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--accent);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+  }
+
+  .prose code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--paper-deep);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  .prose pre {
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--navy-900);
+    color: var(--grey-300);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .prose pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .prose img {
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .prose hr {
+    margin-block: 2.5rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Hidden on screen, still read by screen readers. */
+  .visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ─────────────────── Print / PDF capture ───────────────────

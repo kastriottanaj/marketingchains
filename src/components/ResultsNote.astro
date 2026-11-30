@@ -1,0 +1,45 @@
+---
+/**
+ * Shown with every case study: the numbers are one client's, for a stated
+ * period and source, and nothing is guaranteed. The last two sentences repeat
+ * Terms & Conditions, section 10; keep them identical if that section changes.
+ */
+interface Props {
+  /** The period of a single case study; omitted on the list page. */
+  period?: string;
+}
+
+const { period } = Astro.props;
+---
+
+<div class="results-note">
+  <h2 class="caption">About these results</h2>
+  <p>
+    {
+      period
+        ? `These results are this client’s, for ${period}, measured with the sources named.`
+        : 'Each case study shows one client’s results, for the period stated, measured with the sources named.'
+    }
+    Search rankings, traffic, and revenue depend on factors outside our control, including search engines and AI assistants. We do not guarantee any ranking, traffic, or business result.
+  </p>
+  <p><a href="/terms#seo-and-website-services-consulting">Terms &amp; Conditions, section 10</a></p>
+</div>
+
+<style>
+  .results-note {
+    max-width: 50rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent);
+    background: var(--sheet);
+  }
+
+  p {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  a {
+    color: var(--accent-text);
+  }
+</style>

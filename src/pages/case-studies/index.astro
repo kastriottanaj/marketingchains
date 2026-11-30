@@ -1,0 +1,186 @@
+---
+// Lists the published case studies in src/content/case-studies, newest first.
+// With none, the page shows an empty state and asks search engines not to
+// index it. Rules for case studies (permission, sources, no promises):
+// docs/content-guide.md.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import ResultsNote from '../../components/ResultsNote.astro';
+import { company } from '../../config/company';
+import { listCaseStudies } from '../../lib/content';
+
+const studies = await listCaseStudies();
+---
+
+<Base
+  title={`Case Studies | ${company.legalName}`}
+  description={`Client projects by ${company.legalName}, with the period and the source behind every number.`}
+  path="/case-studies"
+  noindex={studies.length === 0}
+>
+  <PageHero eyebrow="Case studies" title="Case studies">
+    <p>Client projects by {company.legalName}, with the period and the source behind every number.</p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="studies-title">
+    <div class="container">
+      <h2 id="studies-title" class="visually-hidden">Case studies</h2>
+      {
+        studies.length === 0 ? (
+          <div class="empty sheet">
+            <h3>No case studies yet</h3>
+            <p>Case studies will be listed here once they are published.</p>
+          </div>
+        ) : (
+          <>
+            <ul class="studies" role="list">
+              {studies.map((study) => {
+                const headline = study.data.results[0];
+                return (
+                  <li class="study sheet">
+                    <p class="caption">
+                      {study.data.client}
+                      <span aria-hidden="true"> · </span>
+                      {study.data.industry}
+                      {study.data.draft && <span class="study__draft">Draft</span>}
+                    </p>
+                    <h3>
+                      <a href={`/case-studies/${study.id}`}>{study.data.title}</a>
+                    </h3>
+                    <p>{study.data.description}</p>
+                    <p class="study__metric">
+                      <span class="study__value">{headline.value}</span>
+                      <span class="study__label">
+                        {headline.label} <span class="study__source">({headline.source}, {study.data.period})</span>
+                      </span>
+                    </p>
+                    <ul class="tags" role="list" aria-label="Services">
+                      {study.data.services.map((service) => (
+                        <li>{service}</li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+            <ResultsNote />
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <ContactCta title="Talk to us about your project." />
+</Base>
+
+<style>
+  .empty {
+    max-width: 40rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .empty h3 {
+    font-size: 1.625rem;
+  }
+
+  .empty p {
+    margin-top: 0.75rem;
+  }
+
+  .studies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* The whole card is clickable; the title link stays the accessible name. */
+  .study {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .study:hover {
+    border-color: var(--control-border);
+  }
+
+  .study__draft {
+    margin-left: 0.75rem;
+    color: var(--error);
+  }
+
+  .study h3 {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .study h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .study h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .study h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .study > p:not(.caption) {
+    margin-top: 0.75rem;
+  }
+
+  .study .study__metric {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .study__value {
+    flex: none;
+    color: var(--accent-text);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 560;
+    line-height: 1;
+  }
+
+  .study__label {
+    color: var(--text);
+    font-size: 0.9375rem;
+  }
+
+  .study__source {
+    color: var(--text-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+
+  .tags li {
+    padding: 0.15rem 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 48rem) {
+    .studies {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
