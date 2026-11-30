@@ -1,14 +1,18 @@
 ---
 import Brand from './Brand.astro';
 
-// The current page gets aria-current="page".
+// The current page gets aria-current="page"; a page inside a section (a single
+// case study under /case-studies) marks that section with aria-current="true".
 const links = [
   { href: '/services', label: 'Services' },
   { href: '/platform', label: 'Platform' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/case-studies', label: 'Case Studies' },
   { href: '/about', label: 'About' },
 ];
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const currentState = (href: string) =>
+  href === current ? 'page' : current.startsWith(`${href}/`) ? 'true' : undefined;
 const onContact = current === '/contact' ? 'page' : undefined;
 ---
 
@@ -22,7 +26,7 @@ const onContact = current === '/contact' ? 'page' : undefined;
         {
           links.map((link) => (
             <li>
-              <a href={link.href} aria-current={link.href === current ? 'page' : undefined}>
+              <a href={link.href} aria-current={currentState(link.href)}>
                 {link.label}
               </a>
             </li>
@@ -37,9 +41,14 @@ const onContact = current === '/contact' ? 'page' : undefined;
 <style>
   /*
    * The site ships no JavaScript, so there is no menu button: every link stays
-   * visible at every width. Wide screens get one sticky row. Phones get two
-   * rows (logo and Contact, then the section links), and the header scrolls
-   * away with the page instead of covering it.
+   * visible at every width. From 54rem (864px) the header is one sticky row;
+   * the row needs about 765px, so tablets in portrait would not fit it. Below
+   * that, the logo and Contact share the first row, the section links follow,
+   * and the header scrolls away with the page instead of covering it. On
+   * phones the five links form a tidy three-column grid.
+   *
+   * The same 54rem breakpoint sets the scroll offset for the sticky header in
+   * src/styles/global.css; change both together.
    *
    * Only one of the two Contact links is ever displayed, so screen readers and
    * the Tab key meet it once, in the order it appears on screen.
@@ -80,8 +89,8 @@ const onContact = current === '/contact' ? 'page' : undefined;
     color: var(--text);
   }
 
-  /* Current page: darker text plus an underline, so it is not shown by colour alone. */
-  a[aria-current='page'] {
+  /* Current page or section: darker text plus an underline, so it is not shown by colour alone. */
+  a[aria-current] {
     color: var(--text);
     text-decoration: underline;
     text-decoration-color: var(--blue-700);
@@ -100,8 +109,8 @@ const onContact = current === '/contact' ? 'page' : undefined;
     background: transparent;
   }
 
-  /* Phones: section links on their own row, first link's text under the logo. */
-  @media (max-width: 45.99rem) {
+  /* Phones and tablets: section links on their own row, first link's text under the logo. */
+  @media (max-width: 53.99rem) {
     .site-header__inner {
       column-gap: 0.75rem;
     }
@@ -126,7 +135,16 @@ const onContact = current === '/contact' ? 'page' : undefined;
     }
   }
 
-  /* The narrowest phones (320px): slightly smaller text keeps both rows whole. */
+  /* Phones: five links don't fit one row, so they form an even grid of two rows. */
+  @media (max-width: 26.99rem) {
+    /* Equal columns where there is room, never narrower than a label. */
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    }
+  }
+
+  /* The narrowest phones (320px): slightly smaller text keeps every row whole. */
   @media (max-width: 22.4rem) {
     .site-header__inner {
       column-gap: 0.5rem;
@@ -152,7 +170,7 @@ const onContact = current === '/contact' ? 'page' : undefined;
     }
   }
 
-  @media (min-width: 46rem) {
+  @media (min-width: 54rem) {
     .site-header {
       position: sticky;
       inset-block-start: 0;
