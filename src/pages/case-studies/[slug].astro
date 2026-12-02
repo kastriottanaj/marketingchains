@@ -7,7 +7,8 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import ResultsNote from '../../components/ResultsNote.astro';
-import { company } from '../../config/company';
+import FounderWorkNote from '../../components/FounderWorkNote.astro';
+import { company, founder } from '../../config/company';
 import { findCaseStudy, formatDate, isoDate } from '../../lib/content';
 
 const study = await findCaseStudy(Astro.params.slug);
@@ -26,7 +27,7 @@ const jsonLd = {
   headline: d.title,
   description: d.description,
   datePublished: isoDate(d.publishedAt),
-  author: { '@type': 'Organization', name: company.legalName },
+  author: d.deliveredBy === 'founder' ? { '@type': 'Person', name: founder.name } : { '@type': 'Organization', name: company.legalName },
   publisher: { '@type': 'Organization', name: company.legalName },
   ...(Astro.site ? { mainEntityOfPage: new URL(path, Astro.site).href } : {}),
 };
@@ -42,6 +43,7 @@ const jsonLd = {
         <h1>{d.title}</h1>
         <p class="cs-hero__lede">{d.description}</p>
         {d.draft && <p class="cs-hero__draft">Draft: not published</p>}
+        {d.deliveredBy === 'founder' && <FounderWorkNote />}
       </div>
       <dl class="facts sheet">
         <div>
@@ -63,6 +65,10 @@ const jsonLd = {
         <div>
           <dt class="caption">Period</dt>
           <dd>{d.period}</dd>
+        </div>
+        <div>
+          <dt class="caption">Done and billed by</dt>
+          <dd>{d.deliveredBy === 'founder' ? `${founder.name}, personally` : company.legalName}</dd>
         </div>
         <div>
           <dt class="caption">Services</dt>

@@ -39,6 +39,14 @@ const caseStudies = defineCollection({
     permission: z.enum(['client-approved', 'anonymized']),
     industry: z.string(),
     location: z.string().optional(),
+    /**
+     * Who did and billed the work. company: Marketing Chains LLC. founder: the
+     * client was Kastriot Tanaj's own client from before the company was
+     * created, and Kastriot Tanaj did and billed the work personally, not the
+     * company. Founder work is labelled on every page that shows it, is written
+     * in the third person (never "we"), and is left out of the home page.
+     */
+    deliveredBy: z.enum(['company', 'founder']).default('company'),
     /** Only what Marketing Chains LLC sells (Terms & Conditions, sections 1 and 10). */
     services: z.array(z.enum(['SEO', 'Website design and development', 'Consulting', 'Visifluent'])).min(1),
     /** The period the results cover, e.g. "January to June 2026". */

@@ -60,8 +60,10 @@ const person = {
   worksFor: { '@type': 'Organization', name: company.legalName },
 };
 
-// The results section appears by itself once a case study is published.
-const studies = (await listCaseStudies()).slice(0, 3);
+// The results section appears by itself once a case study is published. It
+// shows the company's own work only: client work its founder did before the
+// company existed stays on /case-studies, where it is labelled.
+const studies = (await listCaseStudies()).filter((study) => study.data.deliveredBy === 'company').slice(0, 3);
 
 // Search engines and AI assistants Visifluent covers (see /platform).
 const engines = ['Google', 'Bing', 'ChatGPT', 'Perplexity', 'Claude', 'Gemini', 'Google AI Mode'];

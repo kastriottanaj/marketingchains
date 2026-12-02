@@ -1,0 +1,62 @@
+---
+/**
+ * The label on case studies of work the founder did for their own clients
+ * before creating Marketing Chains LLC (deliveredBy: founder in the case
+ * study's frontmatter). The full note on the case study page, a short label on
+ * the list. Keep the wording true to src/content.config.ts.
+ */
+import { company, founder } from '../config/company';
+
+interface Props {
+  /** The one-line label for the list of case studies. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+{
+  compact ? (
+    <p class="founder-work founder-work--compact">Before {company.legalName}: {founder.name}’s own client</p>
+  ) : (
+    <div class="founder-work">
+      <p class="founder-work__title">Before {company.legalName}</p>
+      <p>
+        This client was {founder.name}’s own client from before {founder.name} created {company.legalName}. {founder.name} did and billed this work personally; it was not sold or billed by {company.legalName}. {founder.name} then created {company.legalName}, which now sells and bills SEO and website services.
+      </p>
+    </div>
+  )
+}
+
+<style>
+  .founder-work {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--sheet);
+    font-size: 0.9375rem;
+  }
+
+  .founder-work__title {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .founder-work__title + p {
+    margin-top: 0.25rem;
+  }
+
+  .founder-work--compact {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 0.375rem;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+</style>

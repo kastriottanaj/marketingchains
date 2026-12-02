@@ -48,6 +48,7 @@ title: "What changed for the client, in one line"
 description: "One or two sentences for the list and for search results."
 client: "Client name, or for example: A US home-services company"
 permission: client-approved   # or: anonymized
+# deliveredBy: founder         # only for the founder's own earlier clients (rule 7)
 industry: "Home services"
 # location: "Texas, USA"      # optional
 services: ["SEO"]             # any of: SEO, Website design and development, Consulting, Visifluent
@@ -78,12 +79,13 @@ The page builds itself from that template:
 
 **Rules.** These protect the company with Stripe, banks, and US advertising law (the FTC's rules on endorsements and results claims):
 
-1. **Real clients, real numbers.** Never round up, estimate, or combine clients. Keep a screenshot of the source data (for example Search Console) for each number.
+1. **Real clients, real numbers.** Never round up, make your own estimates, or combine clients. A tool's own estimate, such as Semrush's or Ubersuggest's organic traffic, may be shown only when it is labelled as an estimate with the tool and the date, and next to the other tool's figure when they disagree. Google's own data (Search Console, Business Profile) comes first where it exists. Keep a screenshot of the source data (for example Search Console) for each number.
 2. **Permission.** Use `client-approved` only when the client has agreed in writing to be named, and keep that email. Otherwise use `anonymized`: no name, logo, website, or detail that identifies them. The page then labels the client as "name withheld".
 3. **Every number has a source and a period.** The build fails if a number has no `source`.
 4. **Only services the company sells.** The build rejects anything other than SEO, Website design and development, Consulting, or Visifluent. To add a service, change the Terms first.
 5. **Quotes.** Quote the client only if they said it and approved the wording. If they received anything for taking part, such as a discount or free work, say so next to the quote.
 6. **No promises.** Don't write "guaranteed", and don't suggest every client gets the same results. The note under each case study says so; leave it in place.
+7. **Who did the work.** By default a case study is the company's: Marketing Chains LLC did and billed the work, and the text says "we". For a client that was Kastriot Tanaj's own from before the company was created, where Kastriot Tanaj did and billed the work personally, set `deliveredBy: founder`. The text then says "Kastriot Tanaj", never "we"; the page and the list label it "Before Marketing Chains LLC"; and the home page leaves it out. Never present work the company did not sell and bill as the company's.
 
 ## Preview and publish
 

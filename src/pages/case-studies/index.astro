@@ -7,7 +7,8 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import ResultsNote from '../../components/ResultsNote.astro';
-import { company } from '../../config/company';
+import FounderWorkNote from '../../components/FounderWorkNote.astro';
+import { company, founder } from '../../config/company';
 import { listCaseStudies } from '../../lib/content';
 
 const studies = await listCaseStudies();
@@ -15,12 +16,12 @@ const studies = await listCaseStudies();
 
 <Base
   title={`Case Studies | ${company.legalName}`}
-  description={`Client projects by ${company.legalName}, with the period and the source behind every number.`}
+  description={`Client projects by ${company.legalName}, and earlier client work by its founder, ${founder.name}, with the period and the source behind every number.`}
   path="/case-studies"
   noindex={studies.length === 0}
 >
   <PageHero eyebrow="Case studies" title="Case studies">
-    <p>Client projects by {company.legalName}, with the period and the source behind every number.</p>
+    <p>Client projects by {company.legalName}, and earlier client work by its founder, {founder.name}, with the period and the source behind every number. The earlier work is labelled.</p>
   </PageHero>
 
   <section class="section" aria-labelledby="studies-title">
@@ -45,6 +46,7 @@ const studies = await listCaseStudies();
                       {study.data.industry}
                       {study.data.draft && <span class="study__draft">Draft</span>}
                     </p>
+                    {study.data.deliveredBy === 'founder' && <FounderWorkNote compact />}
                     <h3>
                       <a href={`/case-studies/${study.id}`}>{study.data.title}</a>
                     </h3>
