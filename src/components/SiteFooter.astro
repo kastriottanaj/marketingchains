@@ -2,6 +2,12 @@
 import Brand from './Brand.astro';
 import { company, product, registeredAddress } from '../config/company';
 import { analyticsId } from '../lib/analytics';
+import { listCaseStudies } from '../lib/content';
+
+// The company's own case studies, newest first, as on the home page. Earlier
+// client work by the founder (deliveredBy: founder) is labelled on
+// /case-studies and stays out of the footer.
+const caseStudies = (await listCaseStudies()).filter((study) => study.data.deliveredBy === 'company').slice(0, 3);
 ---
 
 <footer class="site-footer theme-dark">
@@ -20,10 +26,23 @@ import { analyticsId } from '../lib/analytics';
           </ul>
         </nav>
 
+        <nav aria-labelledby="footer-case-studies">
+          <p id="footer-case-studies" class="caption">Case studies</p>
+          <ul role="list">
+            {
+              caseStudies.map((study) => (
+                <li>
+                  <a href={`/case-studies/${study.id}`}>{study.data.client}</a>
+                </li>
+              ))
+            }
+            <li><a href="/case-studies">All case studies <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </nav>
+
         <nav aria-labelledby="footer-resources">
           <p id="footer-resources" class="caption">Resources</p>
           <ul role="list">
-            <li><a href="/case-studies">Case studies</a></li>
             <li><a href="/blog">Blog</a></li>
           </ul>
         </nav>
