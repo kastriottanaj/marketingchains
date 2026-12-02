@@ -27,7 +27,7 @@ It also says that Visifluent, training, and courses are delivered online and not
 Below is the body of [marketingchains.com/refund](https://marketingchains.com/refund), word for word, with its links. Links that start with “/” go to other pages on marketingchains.com. Section headings are one level smaller here than on the page.
 
 - **Browser tab title:** Refund & Cancellation Policy | Marketing Chains LLC
-- **Search description:** How to cancel a Visifluent subscription, refund terms for Visifluent, courses and SEO and website services, how long refunds take, and what to do about an incorrect charge.
+- **Search description:** How to cancel Visifluent, refunds for Visifluent, courses, and SEO and website services, how long refunds take, and what to do about a wrong charge.
 - **Page heading:** Refund & Cancellation Policy
 - **Under the heading:** Last updated: November 30, 2026
 

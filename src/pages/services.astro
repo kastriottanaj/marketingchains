@@ -8,6 +8,7 @@ import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { community, communityMonthlyFrom, company, product } from '../config/company';
 import { formatUsd } from '../config/packages';
+import { serviceNodes } from '../lib/structured-data';
 
 const services = [
   {
@@ -47,9 +48,11 @@ const steps = [
 ---
 
 <Base
-  title={`Services | ${company.legalName}`}
-  description="SEO, website design and development, and related consulting from Marketing Chains LLC for businesses and private clients, plus the Visifluent platform and training and courses."
+  title={`SEO, Websites & Consulting | ${company.legalName}`}
+  description="SEO, website design and development, and related consulting from Marketing Chains LLC for businesses and private clients, agreed in writing first."
   path="/services"
+  breadcrumbs={[{ name: 'Services', path: '/services' }]}
+  schema={serviceNodes({ descriptions: { seo: services[0].text, websites: services[1].text, consulting: services[2].text } })}
 >
   <PageHero eyebrow="Services" title="SEO, websites, and consulting">
     <p>

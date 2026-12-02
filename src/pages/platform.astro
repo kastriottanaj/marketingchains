@@ -9,6 +9,9 @@ import PageHero from '../components/PageHero.astro';
 import ContactCta from '../components/ContactCta.astro';
 import OwnershipChain from '../components/OwnershipChain.astro';
 import { company, product } from '../config/company';
+import { platformNode, ref } from '../lib/structured-data';
+
+const description = `${product.name}, the SaaS platform owned and operated by ${company.legalName}: website audits, daily Google keyword rankings, and brand visibility in AI search.`;
 
 const features = [
   {
@@ -61,8 +64,11 @@ const dataPoints = [
 
 <Base
   title={`Visifluent Platform | ${company.legalName}`}
-  description="Visifluent, the B2B SaaS platform owned, developed, operated, and billed by Marketing Chains LLC: website audits, daily Google keyword rankings, and brand visibility across AI search models."
+  description={description}
   path="/platform"
+  pageSchema={{ about: ref('/platform#visifluent') }}
+  schema={[platformNode(description)]}
+  breadcrumbs={[{ name: 'Platform', path: '/platform' }]}
 >
   <PageHero eyebrow="Platform" title={product.name}>
     <p>

@@ -7,6 +7,7 @@ import PageHero from '../components/PageHero.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { company, registeredAddress } from '../config/company';
 import { handleContactForm } from '../lib/contact-form';
+import { IDS, ref } from '../lib/structured-data';
 
 const contact = await handleContactForm(Astro, { path: '/contact', anchor: 'form' });
 if (contact instanceof Response) return contact;
@@ -15,9 +16,11 @@ const email = company.contactEmail;
 ---
 
 <Base
-  title={`Contact | ${company.legalName}`}
+  title={`Contact Us | ${company.legalName}`}
   description="Contact Marketing Chains LLC about Visifluent, SEO and website services, or training and courses. We reply within two business days."
   path="/contact"
+  pageSchema={{ '@type': 'ContactPage', mainEntity: ref(IDS.organization) }}
+  breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
 >
   <PageHero eyebrow="Contact" title="Contact Us">
     <p>

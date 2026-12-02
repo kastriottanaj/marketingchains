@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import { company } from '../config/company';
+import { legalDay } from '../lib/seo-files';
 
 interface Props {
   title: string;
@@ -53,7 +54,7 @@ const body = rendered.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (match, attribu
 });
 ---
 
-<Base title={`${title} | ${company.legalName}`} description={description} path={path}>
+<Base title={`${title} | ${company.legalName}`} description={description} path={path} modified={legalDay(updated)}>
   <section class="legal-hero">
     <div class="container">
       <p class="eyebrow">Legal</p>

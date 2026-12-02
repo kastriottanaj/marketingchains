@@ -13,7 +13,9 @@ Each entry is one Markdown file. Add the file, preview it, then commit and deplo
 ```markdown
 ---
 title: "The headline of the post"
-description: "One or two sentences. Shown in the list and in search results (200 characters at most)."
+description: "One or two sentences. Shown under the headline and in the list (200 characters at most)."
+# seoTitle: "Short headline | Marketing Chains LLC"   # needed when the title is long (see below)
+# seoDescription: "70 to 160 characters for search results." # needed when the description is over 160
 publishedAt: 2026-12-01
 # updatedAt: 2026-12-15      # optional, when you change a published post
 # author: "Kastriot Tanaj"   # optional, this is the default
@@ -27,6 +29,8 @@ The opening paragraph.
 
 Text, lists, links, and so on.
 ```
+
+**Search results** cut titles after about 60 characters and descriptions after about 160. The page's title in search is the post title followed by " | Marketing Chains LLC" (a case study adds " | Case Study" as well), and the description is `description`. When either would be too long, add `seoTitle` (the whole title, as search engines should show it, 60 characters at most) and `seoDescription` (70 to 160 characters). They change nothing on the page itself. The build stops with a message naming the file if one is missing or too long. Most case studies need both.
 
 **Writing notes:**
 
@@ -45,7 +49,9 @@ Text, lists, links, and so on.
 ```markdown
 ---
 title: "What changed for the client, in one line"
-description: "One or two sentences for the list and for search results."
+description: "One or two sentences, shown under the headline and in the list."
+seoTitle: "Client: the result in a few words | Case Study"   # 60 characters at most (see "Search results" above)
+seoDescription: "The same story in 70 to 160 characters, for search results."
 client: "Client name, or for example: A US home-services company"
 permission: client-approved   # or: anonymized
 # deliveredBy: founder         # only for the founder's own earlier clients (rule 7)

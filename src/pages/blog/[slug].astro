@@ -4,8 +4,10 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
-import { company } from '../../config/company';
+import { founder } from '../../config/company';
 import { findPost, formatDate, isoDate } from '../../lib/content';
+import { blogPostTitle, searchDescription } from '../../lib/search-snippet';
+import { IDS } from '../../lib/structured-data';
 
 const post = await findPost(Astro.params.slug);
 if (!post) {
@@ -17,21 +19,42 @@ const { Content } = await render(post);
 const { title, description, publishedAt, updatedAt, author, tags, draft } = post.data;
 const path = `/blog/${post.id}`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const published = isoDate(publishedAt);
+const modified = updatedAt ? isoDate(updatedAt) : undefined;
+
+// Joins the page's shared graph (Base.astro).
+const posting = {
   '@type': 'BlogPosting',
+  '@id': `${path}#article`,
   headline: title,
   description,
-  datePublished: isoDate(publishedAt),
-  ...(updatedAt ? { dateModified: isoDate(updatedAt) } : {}),
-  author: { '@type': 'Person', name: author },
-  publisher: { '@type': 'Organization', name: company.legalName },
-  ...(Astro.site ? { mainEntityOfPage: new URL(path, Astro.site).href } : {}),
+  datePublished: published,
+  ...(modified ? { dateModified: modified } : {}),
+  author:
+    author === founder.name
+      ? { '@type': 'Person', '@id': IDS.founder, name: founder.name, url: founder.websiteUrl }
+      : { '@type': 'Person', name: author },
+  publisher: { '@id': IDS.organization },
+  isPartOf: { '@id': path },
+  mainEntityOfPage: path,
+  inLanguage: 'en',
+  ...(tags.length > 0 ? { keywords: tags.join(', ') } : {}),
 };
 ---
 
-<Base title={`${title} | ${company.legalName}`} description={description} path={path} noindex={draft}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<Base
+  title={blogPostTitle(post.data)}
+  description={searchDescription(post.data)}
+  path={path}
+  noindex={draft}
+  article={{ published, modified }}
+  modified={modified ?? published}
+  schema={[posting]}
+  breadcrumbs={[
+    { name: 'Blog', path: '/blog' },
+    { name: title, path },
+  ]}
+>
 
   <header class="post-hero">
     <div class="container">

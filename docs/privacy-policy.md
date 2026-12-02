@@ -30,7 +30,7 @@ Across all four, personal information is never sold, and mobile numbers and SMS 
 Below is the body of [marketingchains.com/privacy](https://marketingchains.com/privacy), word for word, with its links and its table. Links that start with “/” go to other pages on marketingchains.com. Section headings are one level smaller here than on the page.
 
 - **Browser tab title:** Privacy Policy | Marketing Chains LLC
-- **Search description:** How Marketing Chains LLC handles personal information on its website, contact form, Visifluent platform, and courses: what we collect, who we share it with, retention, and your rights. Mobile numbers and SMS consent are never sold or shared for marketing.
+- **Search description:** How Marketing Chains LLC handles personal data from its website, contact form, Visifluent, and courses. Mobile numbers are never sold or shared for marketing.
 - **Page heading:** Privacy Policy
 - **Under the heading:** Last updated: November 30, 2026
 

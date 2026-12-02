@@ -1,6 +1,8 @@
 ---
 title: "A new website and local SEO for a construction firm: 344 Business Profile interactions"
 description: "We built the website and ran the local SEO for AT Bau, a construction and plant-hire firm in Remscheid, Germany. Its Google Business Profile recorded 344 interactions in under six months."
+seoTitle: "AT Bau: 344 Business Profile Interactions | Case Study"
+seoDescription: "We built the website and ran local SEO for AT Bau, a construction firm in Remscheid, Germany: 344 Business Profile interactions in under six months."
 client: "AT Bau"
 permission: client-approved
 industry: "Construction, landscaping, and plant hire"

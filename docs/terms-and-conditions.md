@@ -51,7 +51,7 @@ None of the three guarantees rankings, traffic, or income. Section 12 covers ema
 Below is the body of [marketingchains.com/terms](https://marketingchains.com/terms), word for word, with its links. Links that start with “/” go to other pages on marketingchains.com. Section headings are one level smaller here than on the page.
 
 - **Browser tab title:** Terms & Conditions | Marketing Chains LLC
-- **Search description:** Terms and conditions for Marketing Chains LLC: the Visifluent SaaS platform, SEO and web services, courses and training, SMS and email communications, refunds, and Delaware governing law.
+- **Search description:** Terms for Marketing Chains LLC: the Visifluent platform, SEO and website services, training and courses, SMS and email, refunds, and Delaware law.
 - **Page heading:** Terms & Conditions
 - **Under the heading:** Last updated: November 30, 2026
 

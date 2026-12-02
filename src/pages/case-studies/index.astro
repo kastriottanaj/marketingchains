@@ -10,14 +10,35 @@ import ResultsNote from '../../components/ResultsNote.astro';
 import FounderWorkNote from '../../components/FounderWorkNote.astro';
 import { company, founder } from '../../config/company';
 import { listCaseStudies } from '../../lib/content';
+import type { SchemaNode } from '../../lib/structured-data';
 
 const studies = await listCaseStudies();
+
+// The list, for the page's structured data (Base.astro).
+const pageSchema: SchemaNode = {
+  '@type': 'CollectionPage',
+  ...(studies.length > 0
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: studies.map((study, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `/case-studies/${study.id}`,
+            name: study.data.title,
+          })),
+        },
+      }
+    : {}),
+};
 ---
 
 <Base
   title={`Case Studies | ${company.legalName}`}
   description={`Client projects by ${company.legalName}, and earlier client work by its founder, ${founder.name}, with the period and the source behind every number.`}
   path="/case-studies"
+  pageSchema={pageSchema}
+  breadcrumbs={[{ name: 'Case studies', path: '/case-studies' }]}
   noindex={studies.length === 0}
 >
   <PageHero eyebrow="Case studies" title="Case studies">

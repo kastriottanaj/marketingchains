@@ -10,6 +10,8 @@ import ResultsNote from '../../components/ResultsNote.astro';
 import FounderWorkNote from '../../components/FounderWorkNote.astro';
 import { company, founder } from '../../config/company';
 import { findCaseStudy, formatDate, isoDate } from '../../lib/content';
+import { caseStudyTitle, searchDescription } from '../../lib/search-snippet';
+import { IDS } from '../../lib/structured-data';
 
 const study = await findCaseStudy(Astro.params.slug);
 if (!study) {
@@ -21,20 +23,40 @@ const { Content } = await render(study);
 const d = study.data;
 const path = `/case-studies/${study.id}`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const published = isoDate(d.publishedAt);
+
+// Joins the page's shared graph (Base.astro). Founder work is by the founder,
+// personally; the company's own work is by the company.
+const article = {
   '@type': 'Article',
+  '@id': `${path}#article`,
   headline: d.title,
   description: d.description,
-  datePublished: isoDate(d.publishedAt),
-  author: d.deliveredBy === 'founder' ? { '@type': 'Person', name: founder.name } : { '@type': 'Organization', name: company.legalName },
-  publisher: { '@type': 'Organization', name: company.legalName },
-  ...(Astro.site ? { mainEntityOfPage: new URL(path, Astro.site).href } : {}),
+  datePublished: published,
+  author:
+    d.deliveredBy === 'founder'
+      ? { '@type': 'Person', '@id': IDS.founder, name: founder.name, url: founder.websiteUrl }
+      : { '@type': 'Organization', '@id': IDS.organization, name: company.legalName, url: '/' },
+  publisher: { '@id': IDS.organization },
+  isPartOf: { '@id': path },
+  mainEntityOfPage: path,
+  inLanguage: 'en',
 };
 ---
 
-<Base title={`${d.title} | Case Study | ${company.legalName}`} description={d.description} path={path} noindex={d.draft}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<Base
+  title={caseStudyTitle(d)}
+  description={searchDescription(d)}
+  path={path}
+  noindex={d.draft}
+  article={{ published }}
+  modified={published}
+  schema={[article]}
+  breadcrumbs={[
+    { name: 'Case studies', path: '/case-studies' },
+    { name: d.client, path },
+  ]}
+>
 
   <header class="cs-hero">
     <div class="container cs-hero__layout">

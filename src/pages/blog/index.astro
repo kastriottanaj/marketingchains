@@ -5,13 +5,39 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ContactCta from '../../components/ContactCta.astro';
-import { company } from '../../config/company';
+import { company, product } from '../../config/company';
 import { formatDate, isoDate, listPosts } from '../../lib/content';
+import type { SchemaNode } from '../../lib/structured-data';
 
 const posts = await listPosts();
+
+// The list, for the page's structured data (Base.astro).
+const pageSchema: SchemaNode = {
+  '@type': 'CollectionPage',
+  ...(posts.length > 0
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: posts.map((post, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `/blog/${post.id}`,
+            name: post.data.title,
+          })),
+        },
+      }
+    : {}),
+};
 ---
 
-<Base title={`Blog | ${company.legalName}`} description={`Articles from ${company.legalName}.`} path="/blog" noindex={posts.length === 0}>
+<Base
+  title={`Blog: SEO, Websites and AI Search | ${company.legalName}`}
+  description={`Articles from ${company.legalName}, the company behind ${product.name}, on SEO, websites, and being found in Google and in AI search.`}
+  path="/blog"
+  noindex={posts.length === 0}
+  pageSchema={pageSchema}
+  breadcrumbs={[{ name: 'Blog', path: '/blog' }]}
+>
   <PageHero eyebrow="Blog" title="Blog">
     <p>Articles from {company.legalName}.</p>
   </PageHero>

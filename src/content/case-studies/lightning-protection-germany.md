@@ -1,6 +1,8 @@
 ---
 title: "Content-led SEO for a lightning-protection specialist in Germany"
 description: "A technical knowledge hub and sector pages for a German lightning-protection specialist that drew almost no search traffic. Semrush estimates 178 monthly organic visits by July 2026."
+seoTitle: "Lightning-Protection Firm: Content-Led SEO | Case Study"
+seoDescription: "Content-led SEO for a German lightning-protection firm that drew almost no search traffic. Semrush estimates 178 organic visits a month by July 2026."
 client: "A lightning-protection specialist in Germany"
 permission: anonymized
 deliveredBy: founder

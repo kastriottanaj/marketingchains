@@ -26,39 +26,11 @@ import { community, company, founder, product, registeredAddress } from '../conf
 import { formatUsd, seoPackages } from '../config/packages';
 import { handleContactForm } from '../lib/contact-form';
 import { listCaseStudies } from '../lib/content';
+import { faqEntities } from '../lib/structured-data';
 
 // ── Contact form: posts back to this page. ────────────────────────────────
 const contact = await handleContactForm(Astro, { path: '/', anchor: 'contact' });
 if (contact instanceof Response) return contact;
-
-// Machine-readable identity for crawlers and compliance tooling.
-// Built only from the facts in src/config/company.ts.
-const organization = {
-  '@type': 'Organization',
-  name: company.legalName,
-  legalName: company.legalName,
-  ...(Astro.site ? { url: Astro.site.href } : {}),
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: company.address.street,
-    addressLocality: company.address.city,
-    addressRegion: company.address.region,
-    postalCode: company.address.postalCode,
-    addressCountry: company.address.country,
-  },
-  brand: { '@type': 'Brand', name: product.name, url: product.url },
-  ...(company.contactEmail
-    ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: company.contactEmail } }
-    : {}),
-};
-
-const person = {
-  '@type': 'Person',
-  name: founder.name,
-  url: founder.websiteUrl,
-  sameAs: [founder.linkedinUrl],
-  worksFor: { '@type': 'Organization', name: company.legalName },
-};
 
 // The results section appears by itself once a case study is published. It
 // shows the company's own work only: client work its founder did before the
@@ -162,11 +134,11 @@ const faqs = [
   title="Marketing Chains LLC | Search & AI Analytics"
   description="Marketing Chains LLC designs, builds, and operates advanced data platforms for search and AI visibility. Sole owner and operator of Visifluent (visifluent.com)."
   path="/"
+  pageSchema={{ '@type': ['WebPage', 'FAQPage'], mainEntity: faqEntities(faqs) }}
 >
   <Fragment slot="head">
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, person] })} />
   </Fragment>
 
   <div class="home">

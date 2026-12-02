@@ -11,6 +11,7 @@ import ContactCta from '../components/ContactCta.astro';
 import SkoolTiers from '../components/SkoolTiers.astro';
 import { community, communityMonthlyFrom, communityTierNames, company } from '../config/company';
 import { formatUsd } from '../config/packages';
+import { trainingNode } from '../lib/structured-data';
 
 const priceFrom = formatUsd(communityMonthlyFrom);
 
@@ -46,6 +47,8 @@ const terms = [
   title={`Training & Courses | ${company.legalName}`}
   description={`Training and courses from Marketing Chains LLC in the Skool community AI SEO - Marketing Hub, from ${priceFrom} a month: how payment, refunds, and access work.`}
   path="/training"
+  schema={[trainingNode({ prices: true })]}
+  breadcrumbs={[{ name: 'Training', path: '/training' }]}
 >
   <PageHero eyebrow="Training" title="Training and courses">
     <p>

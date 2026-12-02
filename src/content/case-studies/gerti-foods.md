@@ -1,6 +1,8 @@
 ---
 title: "A food producer with no search presence, at an average position of 7.7 in Google"
 description: "On-page and technical SEO for Gerti Foods, a food producer in Kosovo: 1.8K Google impressions in the 28 days to 26 August 2026, 67% more than the 28 days before."
+seoTitle: "Gerti Foods: Average Position 7.7 in Google | Case Study"
+seoDescription: "On-page and technical SEO for Gerti Foods, a food producer in Kosovo: 1.8K Google impressions in the 28 days to 26 August 2026, up 67%."
 client: "Gerti Foods"
 permission: client-approved
 deliveredBy: founder

@@ -1,6 +1,8 @@
 ---
 title: "An estate agency Google could barely see: from 11 to 46 indexed pages"
 description: "Technical, on-page, and local SEO for AS Real Estate, an estate agency in Kosovo. Indexed pages went from 11 to 46, at an average position of 6.8 in Google over three months."
+seoTitle: "AS Real Estate: From 11 to 46 Indexed Pages | Case Study"
+seoDescription: "Technical, on-page, and local SEO for AS Real Estate in Kosovo: indexed pages rose from 11 to 46, at an average position of 6.8 in Google."
 client: "AS Real Estate"
 permission: client-approved
 industry: "Real estate agency"

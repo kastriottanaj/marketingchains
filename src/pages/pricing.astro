@@ -14,6 +14,7 @@ import ContactCta from '../components/ContactCta.astro';
 import SkoolTiers from '../components/SkoolTiers.astro';
 import { community, communityMonthlyFrom, communityTierNames, company, product } from '../config/company';
 import { formatUsd, seoPackages } from '../config/packages';
+import { faqEntities, serviceNodes, trainingNode } from '../lib/structured-data';
 
 const seoFrom = formatUsd(Math.min(...seoPackages.map((p) => p.price)));
 const trainingFrom = formatUsd(communityMonthlyFrom);
@@ -111,7 +112,10 @@ const faqs = [
 
 <Base
   title={`Pricing & Billing | ${company.legalName}`}
-  description={`Prices and billing at Marketing Chains LLC: SEO packages from ${seoFrom} a month, training and courses from ${trainingFrom} a month, and Visifluent subscriptions. US dollars, cancellation, and the 14-day refund.`}
+  description={`Pricing at ${company.legalName}: SEO from ${seoFrom} a month, training from ${trainingFrom} a month, and ${product.name} plans. US dollars, cancellation, and refunds.`}
+  pageSchema={{ '@type': ['WebPage', 'FAQPage'], mainEntity: faqEntities(faqs) }}
+  schema={[...serviceNodes({ prices: true }), trainingNode({ prices: true })]}
+  breadcrumbs={[{ name: 'Pricing', path: '/pricing' }]}
   path="/pricing"
 >
   <PageHero eyebrow="Pricing" title="Pricing and billing">

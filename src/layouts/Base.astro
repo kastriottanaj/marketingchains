@@ -5,6 +5,18 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { company } from '../config/company';
+import pageDates from '../config/page-dates.json';
+import {
+  absolutize,
+  breadcrumbNode,
+  jsonLdScript,
+  organizationNode,
+  ref,
+  websiteNode,
+  IDS,
+  type Crumb,
+  type SchemaNode,
+} from '../lib/structured-data';
 // Preload the two font files every page needs (body text and headings), so
 // text never flashes in a fallback face.
 import plexSansLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
@@ -17,12 +29,54 @@ interface Props {
   path: string;
   /** Keep the page out of search indexes (used for the 404 page). */
   noindex?: boolean;
+  /**
+   * Structured data (src/lib/structured-data.ts). `false` leaves it out (the
+   * 404 page); otherwise extra nodes for this page, added to the shared graph.
+   */
+  schema?: SchemaNode[] | false;
+  /** Fields merged into this page's WebPage node, e.g. { '@type': 'AboutPage' }. */
+  pageSchema?: SchemaNode;
+  /** The breadcrumb trail after Home, ending with this page. Default: the title up to " | ". */
+  breadcrumbs?: Crumb[];
+  /** An article (case study or blog post): its Open Graph type and dates. */
+  article?: { published: string; modified?: string };
+  /** The page's last change (yyyy-mm-dd). Default: src/config/page-dates.json. */
+  modified?: string;
 }
 
-const { title, description, path, noindex = false } = Astro.props;
+const { title, description, path, noindex = false, schema = [], pageSchema = {}, breadcrumbs, article } = Astro.props;
+const modified = Astro.props.modified ?? (pageDates as Record<string, { updated: string } | undefined>)[path]?.updated;
 
 // Absolute URLs need a known origin: set SITE_URL when building (see astro.config.mjs).
-const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : undefined;
+const site = Astro.site;
+const canonical = !noindex && site ? new URL(path, site).href : undefined;
+
+// The picture shown when a page is shared (1200 x 630), made by scripts/share-images.mjs.
+const shareImage = site ? new URL('/og-image.png', site).href : undefined;
+const shareImageAlt = `${company.legalName}: Building the Future of Search & AI Analytics. SEO, websites, and AI search visibility.`;
+
+// One graph per page: the company, the website, this page, its breadcrumbs, and the page's own nodes.
+let graph: string | undefined;
+if (site && schema !== false) {
+  const isHome = path === '/';
+  const trail = breadcrumbs ?? [{ name: title.split(' | ')[0], path }];
+  const webPage: SchemaNode = {
+    '@type': 'WebPage',
+    '@id': path,
+    url: path,
+    name: title,
+    description,
+    isPartOf: ref(IDS.website),
+    inLanguage: 'en',
+    primaryImageOfPage: { '@type': 'ImageObject', url: shareImage, width: 1200, height: 630 },
+    ...(isHome ? { about: ref(IDS.organization) } : { breadcrumb: ref(`${path}#breadcrumb`) }),
+    ...(modified ? { dateModified: modified } : {}),
+    ...pageSchema,
+  };
+  graph = jsonLdScript(
+    absolutize([organizationNode(), websiteNode(), webPage, ...(isHome ? [] : [breadcrumbNode(path, trail)]), ...schema], site),
+  );
+}
 ---
 
 <!doctype html>
@@ -43,11 +97,26 @@ const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : unde
     <link rel="preload" href={sourceSerifLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={company.legalName} />
-    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="twitter:card" content="summary" />
+    {
+      shareImage && (
+        <>
+          <meta property="og:image" content={shareImage} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={shareImageAlt} />
+        </>
+      )
+    }
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article?.modified && <meta property="article:modified_time" content={article.modified} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+    {graph && <script is:inline type="application/ld+json" set:html={graph} />}
 
     <slot name="head" />
   </head>

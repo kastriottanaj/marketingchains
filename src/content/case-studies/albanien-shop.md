@@ -1,6 +1,8 @@
 ---
 title: "A Shopify catalogue back on Google Shopping: 304 of 306 products approved"
 description: "A Merchant Center flag kept a family-run Shopify store's whole catalogue off Google Shopping. We cleared it, then fixed the product data, collection pages, and mobile speed."
+seoTitle: "Albanien.Shop: 304 of 306 Products Approved | Case Study"
+seoDescription: "A Merchant Center flag kept Albanien.Shop off Google Shopping. We cleared it: 304 of 306 products approved and 43.1% more Merchant Center clicks."
 client: "Albanien.Shop"
 permission: client-approved
 industry: "E-commerce (Shopify store)"

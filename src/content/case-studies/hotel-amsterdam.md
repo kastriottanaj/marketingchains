@@ -1,6 +1,8 @@
 ---
 title: "Local search and Google Business Profile work for a hotel in Amsterdam"
 description: "Local SEO and Google Business Profile optimisation for a hotel in Amsterdam. From January to April 2025, its Business Profile recorded 3,525 interactions and 170 booking-link clicks."
+seoTitle: "Hotel in Amsterdam: 3,525 Profile Interactions | Case Study"
+seoDescription: "Local SEO and Google Business Profile work for a hotel in Amsterdam: 3,525 profile interactions and 170 booking-link clicks, January to April 2025."
 client: "A hotel in Amsterdam"
 permission: anonymized
 deliveredBy: founder

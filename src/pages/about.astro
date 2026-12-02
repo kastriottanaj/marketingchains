@@ -9,6 +9,7 @@ import ContactCta from '../components/ContactCta.astro';
 import FounderCard from '../components/FounderCard.astro';
 import { community, communityMonthlyFrom, company, founder, product, registeredAddress } from '../config/company';
 import { formatUsd } from '../config/packages';
+import { IDS, ref } from '../lib/structured-data';
 
 const commitments = [
   {
@@ -45,9 +46,11 @@ const commitments = [
 ---
 
 <Base
-  title={`About | ${company.legalName}`}
-  description="Marketing Chains LLC is a limited liability company registered in Delaware, USA. It owns, develops, operates, and bills Visifluent, and provides SEO, website design and development, and related consulting."
+  title={`About ${company.legalName} | Owner of ${product.name}`}
+  description="Marketing Chains LLC, registered in Delaware, USA, owns, develops, operates, and bills Visifluent, and provides SEO, website, and consulting services."
   path="/about"
+  pageSchema={{ '@type': 'AboutPage', mainEntity: ref(IDS.organization) }}
+  breadcrumbs={[{ name: 'About', path: '/about' }]}
 >
   <PageHero eyebrow="About" title={`About ${company.legalName}`}>
     <p>

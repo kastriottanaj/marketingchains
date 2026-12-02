@@ -2,6 +2,26 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { founder } from './config/company';
+import { blogPostTitle, caseStudyTitle, searchDescription, snippetProblems, SEARCH_TITLE_MAX, SEARCH_DESCRIPTION_MAX } from './lib/search-snippet';
+
+/**
+ * Optional shorter versions of the title and description for search results
+ * (src/lib/search-snippet.ts). Required when the page's own would be cut off.
+ */
+const searchFields = {
+  /** The whole <title>, used as written, e.g. "Client: the result | Case Study". */
+  seoTitle: z.string().max(SEARCH_TITLE_MAX).optional(),
+  seoDescription: z.string().max(SEARCH_DESCRIPTION_MAX).optional(),
+};
+
+/** Refuses an entry whose search title or description would be cut off or too thin. */
+const checkSnippet =
+  (pageTitle: (data: { title: string; description: string; seoTitle?: string }) => string) =>
+  (data: { title: string; description: string; seoTitle?: string; seoDescription?: string }, ctx: z.RefinementCtx) => {
+    for (const problem of snippetProblems(pageTitle(data), searchDescription(data))) {
+      ctx.addIssue({ code: 'custom', path: [problem.field], message: problem.message });
+    }
+  };
 
 /*
  * Blog posts and case studies, one Markdown file each, in src/content/blog and
@@ -25,7 +45,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     /** Drafts are visible with `astro dev` but never published. */
     draft: z.boolean().default(false),
-  }),
+    ...searchFields,
+  }).superRefine(checkSnippet(blogPostTitle)),
 });
 
 const caseStudies = defineCollection({
@@ -64,7 +85,8 @@ const caseStudies = defineCollection({
       .max(4),
     publishedAt: z.coerce.date(),
     draft: z.boolean().default(false),
-  }),
+    ...searchFields,
+  }).superRefine(checkSnippet(caseStudyTitle)),
 });
 
 export const collections = { blog, caseStudies };
