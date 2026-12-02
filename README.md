@@ -114,7 +114,7 @@ Unset, the site has no banner and no JavaScript, and keeps the stricter policy. 
 | [src/pages/index.astro](src/pages/index.astro) | The landing page: markup and its styles together |
 | [src/pages/services.astro](src/pages/services.astro), [src/pages/platform.astro](src/pages/platform.astro), [src/pages/training.astro](src/pages/training.astro), [src/pages/pricing.astro](src/pages/pricing.astro), [src/pages/about.astro](src/pages/about.astro) | Inner pages. They restate facts and terms from the legal pages, so update them together |
 | [src/pages/contact.astro](src/pages/contact.astro) | Contact page: details beside the same form as the home page |
-| [src/content/](src/content), [src/content.config.ts](src/content.config.ts) | Blog posts and case studies, one Markdown file each (both empty for now). How to add them: [docs/content-guide.md](docs/content-guide.md) |
+| [src/content/](src/content), [src/content.config.ts](src/content.config.ts) | Blog posts and case studies, one Markdown file each (the blog is still empty). How to add them: [docs/content-guide.md](docs/content-guide.md) |
 | [src/pages/blog/](src/pages/blog), [src/pages/case-studies/](src/pages/case-studies) | The lists and the page templates for those entries |
 | [src/pages/terms.astro](src/pages/terms.astro), [src/pages/privacy.astro](src/pages/privacy.astro), [src/pages/refund.astro](src/pages/refund.astro) | Legal pages linked from the footer (`/refunds` redirects to `/refund`) |
 | [src/lib/db.ts](src/lib/db.ts), [src/lib/leads.ts](src/lib/leads.ts), [src/lib/admin-auth.ts](src/lib/admin-auth.ts), [src/pages/admin/](src/pages/admin) | The leads database and the password-protected admin area |
